@@ -1,0 +1,75 @@
+# History in layers
+
+An interactive timeline that sets thirteen accounts of the human past side by side on one scale, from 950 billion years ago to AD 4230. Every entry names its source, with a page, session, line or file number where there is one.
+
+An entry records what a source says. It is not a statement that the event happened. Each layer is marked as one of four kinds:
+
+| Kind | Layers |
+|---|---|
+| Evidence and science | Archaeology and science, Precession of the equinoxes |
+| Ancient text or tradition | Sumerian and Akkadian texts, Plato, Hopi tradition |
+| Modern claim | Theosophy, Edgar Cayce, Emerald Tablets of Thoth, Zecharia Sitchin, The Ra Material, UFO literature, Ashayana Deane |
+| Fiction | The Atman Files |
+
+All summaries are written in our own words. No text or images are copied from the books, films or readings.
+
+## Run it
+
+There is no build step. The page loads its data with `fetch`, so it needs a web server:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+To put it online with GitHub Pages, go to Settings, Pages, choose "Deploy from a branch", then the `main` branch and the root folder.
+
+## Files
+
+```
+index.html        page structure
+style.css         layout, light and dark colours
+app.js            drawing, zoom, search, threads, details
+data/index.json   order of the layers, and the threads that link them
+data/<layer>.json one file per source
+check.mjs         checks the data files: node check.mjs
+```
+
+## Add an event
+
+Add an object to `events` in the layer's file:
+
+```json
+{
+  "id": "cayce-10",
+  "title": "Short name of the event",
+  "when": "About 10,500 BC",
+  "from": -10500,
+  "to": -10000,
+  "ref": "Reading 378-16",
+  "url": "https://example.org/source",
+  "text": "One to three sentences in your own words.",
+  "threads": ["pyramid"],
+  "weight": 1
+}
+```
+
+- `from` and `to` are calendar years. Negative means BC. For "years ago", subtract from 2000. Leave out `to` for a single date.
+- `when` is the date as the source gives it.
+- `threads` uses the `key` values in `data/index.json`.
+- `weight` decides which labels show first: 1 is major, 2 is normal and can be left out, 3 is minor.
+
+If a source gives an order but no dates, put its steps in `sequence` instead of `events`. They appear under "Stories without dates".
+
+## Add a layer
+
+Copy an existing file in `data/`, change its `id`, set `kind` to `evidence`, `tradition`, `claim` or `fiction`, and add the id to `layers` in `data/index.json`. Run `node check.mjs` before you commit.
+
+## Known limits
+
+- Near Eastern dates follow the Middle Chronology.
+- Page numbers for *Voyagers II* refer to the second edition (2002). Pages 1 to 77, 96 to 99 and 317 to 330 have been read so far.
+- Cayce's three dates for Atlantis follow Joscelyn Godwin's summary of the readings.
+- The date when the Emerald Tablets first appeared is disputed.
+- Hopi clans tell the story of the four worlds in different ways. This layer follows Frank Waters' 1963 book.
