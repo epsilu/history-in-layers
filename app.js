@@ -39,12 +39,29 @@ const GROUPS = [[-Infinity,'Before 1 million years ago'],[-999999,'1 million to 
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 const narrow = matchMedia('(max-width:1080px)');
 
-let LAYERS = [], EV = [], THREADS = [], byId = {}, LANE = {}, ECHO = {};
-const S = {view:'timeline', u0:0, u1:1, hidden:new Set(), thread:null, hover:null, event:null, solo:null, back:null, q:'', lines:true, est:true};
+let LAYERS = [], EV = [], THREADS = [], byId = {}, LANE = {}, ECHO = {}, PICS = {}, READ = {}, BOOKS = [];
+const S = {view:'timeline', u0:0, u1:1, hidden:new Set(), thread:null, hover:null, event:null, solo:null, back:null, q:'', lines:true, est:true, open:new Set()};
 const BMIN = baseU(-950e9) - .35, BMAX = baseU(7550) + .5, UMIN = BMIN, DMIN = .05;
 let UMAX = BMAX;
 
 const link = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+// pictures: a copy in img/ if this site ships one, otherwise straight from Wikimedia Commons
+const HOSTED = !/\.github\.io$/.test(location.hostname);
+const commons = (f, w) => `https://commons.wikimedia.org/wiki/${w ? 'Special:FilePath' : 'File'}/${encodeURIComponent(f)}${w ? '?width=' + w : ''}`;
+const img = (e, w, alt) => { const p = e.pic, far = commons(p[0], w), near = `img/${p.key}.jpg`; return `<img src="${esc(HOSTED ? near : far)}"${HOSTED ? ` data-far="${esc(far)}"` : ''} alt="${esc(alt)}" loading="lazy" decoding="async">`; };
+const figure = e => { const p = e.pic; return p ? `<figure>${img(e, 500, p[1])}<figcaption>${esc(p[1])}.${/claim|fiction/.test(e.layer.kind) ? ' Shown for orientation, not as evidence.' : ''} <a href="${esc(commons(p[0]))}" target="_blank" rel="noopener">${esc(p[2])}, ${esc(p[3])}</a></figcaption></figure>` : ''; };
+document.addEventListener('error', ev => {
+  const i = ev.target; if (i.tagName !== 'IMG') return;
+  if (i.dataset.far){ i.src = i.dataset.far; delete i.dataset.far; } else (i.closest('figure') || i).remove();
+}, true);
+// where to read on: the source itself, a page about it, or the library record of the book
+const more = e => [READ[e.id], ...BOOKS.filter(b => e.ref.includes(b[0])).map(b => [b[1], b[2]])].filter(Boolean);
+const film = u => (u || '').match(/youtube\.com\/watch\?v=([\w-]+)/)?.[1];
+const where = e => {
+  const m = more(e), v = film(e.url);
+  return `<div><dt>Where it says so</dt><dd>${link(e.ref, e.url)}</dd></div>` + (m.length ? `<div><dt>Read more</dt><dd>${m.map(x => link(x[0], x[1])).join('<br>')}</dd></div>` : e.url ? '' : '<div><dt>Read more</dt><dd>This text is not free to read online. Look it up in the book at the page or entry given.</dd></div>') +
+    (v ? `<div class="film"><a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener"${HOSTED ? '' : ` data-film="${v}"`}>${HOSTED ? 'Watch the film on YouTube' : 'Play the film here'}</a></div>` : '');
+};
 const sw = k => `<span class="sw" data-k="${k}"></span>`;
 const visible = l => S.solo ? l.id === S.solo : !S.hidden.has(l.id);
 const only = () => LAYERS.find(l => l.id === S.solo);
@@ -79,8 +96,8 @@ function buildLanes(){
   for (const l of LAYERS){
     const d = document.createElement('div');
     d.className = 'lane'; d.dataset.k = l.kind;
-    d.innerHTML = `<button type="button" class="lname" data-solo="${l.id}" title="Open ${esc(l.name)} alone"><b>${esc(l.name)}<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></b><small>${sw(l.kind)}${esc(l.written)}</small></button><div class="lplot"></div>`;
-    const plot = d.lastChild;
+    d.innerHTML = `<button type="button" class="lname" data-solo="${l.id}" title="Open ${esc(l.name)} alone"><b>${esc(l.name)}<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></b><small>${sw(l.kind)}${esc(l.written)}</small></button><div class="lplot"></div><button type="button" class="btn fewer" data-row="${l.id}" hidden>Show fewer</button>`;
+    const plot = d.children[1];
     for (const e of l.events){
       const b = document.createElement('button');
       b.type = 'button'; b.dataset.ev = e.id; b.className = 'ev' + (e.weight === 1 ? ' w1' : '') + (e.est ? ' est' : '');
@@ -88,7 +105,7 @@ function buildLanes(){
       b.innerHTML = `<i></i><span>${esc(e.title)}<em>${esc(short(e))}</em></span>`;
       e.el = b; plot.append(b);
     }
-    LANE[l.id] = {row:d, plot, more:[]};
+    LANE[l.id] = {row:d, plot, more:[], fewer:d.lastChild};
     root.append(d);
   }
   $('#srcnav').innerHTML = `<button type="button" data-solo="">All sources</button>` + LAYERS.map(l => `<button type="button" data-solo="${l.id}">${sw(l.kind)}<span>${esc(l.name)}</span></button>`).join('');
@@ -103,18 +120,18 @@ function put(e, r, lab, flip, RH, filtering){
   const left = e.isSpan ? Math.max(e.x0, -6) : e.x0;
   e.el.style.transform = `translate(${left.toFixed(1)}px,${e.pos.y}px)`;
   if (e.isSpan){
-    const w = Math.min(e.x1, W + 6) - left, over = S.solo ? Math.min(W - e.lw2 - left, 0) : 0;
+    const w = Math.min(e.x1, W + 6) - left, over = S.solo || S.open.has(e.layer.id) ? Math.min(W - (S.solo ? e.lw2 : e.lw) - left, 0) : 0;
     e.el.style.width = w + 'px'; e.el.style.setProperty('--w', w + 'px');
     e.el.style.setProperty('--sl', (left < 4 ? 4 - left : over) + 'px');
   } else e.el.style.width = '';
 }
-// one source alone: every event gets a label, on as many rows as that takes
+// one source alone, or a row that was expanded: every event gets a label, on as many rows as that takes
 function paintOne(l, RH, filtering){
   const L = LANE[l.id], occ = []; let rows = 1;
   for (const m of L.more) m.hidden = true;
   for (const e of l.events){
     e.pos = e.at = null;
-    const x0 = px(e.u0), x1 = px(e.u1), w = e.lw2;
+    const x0 = px(e.u0), x1 = px(e.u1), w = S.solo ? e.lw2 : e.lw;
     if (!shown(e) || x0 > W + 4){ e.el.hidden = true; continue; }
     e.x0 = x0; e.x1 = x1; e.isSpan = x1 - x0 >= 14; e.hit = !filtering || matches(e);
     const gone = x1 < -4, a = e.isSpan ? Math.max(x0, 0) : x0, flip = !gone && !e.isSpan && x0 + w > W && x0 - w > 0;
@@ -124,21 +141,27 @@ function paintOne(l, RH, filtering){
     if (gone){ e.el.hidden = true; continue; }
     put(e, r, true, flip, RH, filtering); rows = Math.max(rows, r + 1);
   }
-  L.plot.style.height = rows * RH + 18 + 'px';
+  L.plot.style.height = rows * RH + (S.solo ? 18 : 12) + 'px';
 }
 function paint(){
   if (S.view !== 'timeline') return;
   W = $('#axplot').clientWidth || W;
   const css = getComputedStyle(document.documentElement), RH = parseFloat(css.getPropertyValue(S.solo ? '--rs' : '--rh')) || 26;
-  const filtering = !!(activeThread() || S.q);
+  const filtering = !!(activeThread() || S.q), need = partners();
   for (const l of LAYERS){
     const L = LANE[l.id]; L.row.hidden = !visible(l);
     if (L.row.hidden) continue;
-    if (S.solo){ paintOne(l, RH, filtering); continue; }
-    const R = rowsFor(l), strip = l.events.length > 2 ? 24 : 0;
-    L.plot.style.height = R * RH + strip + 10 + 'px';
+    const wide = !S.solo && S.open.has(l.id); L.row.classList.toggle('wide', wide); L.fewer.hidden = !wide;
+    if (S.solo || wide){ paintOne(l, RH, filtering); continue; }
+    let R = rowsFor(l); const strip = l.events.length > 2 ? 24 : 0;
     const occ = Array.from({length:R}, () => []);
     const free = (r, a, b) => occ[r].every(o => b <= o[0] || a >= o[1]);
+    const fits = (e, r) => { // room for the mark and its name, right of the mark or left of it
+      const a = Math.max(e.x0, e.isSpan ? 0 : -10), s = e.isSpan ? a - 3 : e.x0 - 8, t = Math.max(e.isSpan ? e.x1 : e.x0 + 8, a + e.lw) + 6;
+      if (a + e.lw <= W && free(r, s, t)) return {box:[s, t], flip:false};
+      if (!e.isSpan && a + e.lw > W && e.x0 - e.lw > 0 && free(r, e.x0 - e.lw - 6, e.x0 + 8)) return {box:[e.x0 - e.lw - 6, e.x0 + 8], flip:true};
+      return null;
+    };
     const todo = [];
     for (const e of l.events){
       e.pos = e.at = null;
@@ -149,16 +172,15 @@ function paint(){
       e.hit = !filtering || matches(e);
       todo.push(e);
     }
-    todo.sort((a, b) => (b.id === S.event) - (a.id === S.event) || b.hit - a.hit || a.weight - b.weight || a.x0 - b.x0);
+    todo.sort((a, b) => (b.id === S.event) - (a.id === S.event) || need.has(b) - need.has(a) || b.hit - a.hit || a.weight - b.weight || a.x0 - b.x0);
     const over = [];
     for (const e of todo){
-      let done = false;
+      const must = need.has(e); let done = false;
+      // an event at the end of a line is never folded into a count: the row grows instead
+      if (must && !occ.some((o, r) => fits(e, r))){ occ.push([]); R++; }
       if (e.hit){
-        const a = Math.max(e.x0, e.isSpan ? 0 : -10);
         for (let r = 0; r < R && !done; r++){
-          const s = e.isSpan ? a - 3 : e.x0 - 8, t = Math.max(e.isSpan ? e.x1 : e.x0 + 8, a + e.lw) + 6;
-          if (a + e.lw <= W && free(r, s, t)){ occ[r].push([s, t]); put(e, r, true, false, RH, filtering); done = true; }
-          else if (!e.isSpan && a + e.lw > W && e.x0 - e.lw > 0 && free(r, e.x0 - e.lw - 6, e.x0 + 8)){ occ[r].push([e.x0 - e.lw - 6, e.x0 + 8]); put(e, r, true, true, RH, filtering); done = true; }
+          const f = fits(e, r); if (f){ occ[r].push(f.box); put(e, r, true, f.flip, RH, filtering); done = true; }
         }
       }
       for (let r = 0; r < R && !done; r++){
@@ -167,6 +189,7 @@ function paint(){
       }
       if (!done){ e.el.hidden = true; if (e.hit) over.push(e); }
     }
+    L.plot.style.height = R * RH + strip + 10 + 'px';
     // events with no room are counted, not dropped
     const bins = [];
     over.sort((a, b) => a.x0 - b.x0).forEach(e => {
@@ -177,8 +200,8 @@ function paint(){
     L.more.forEach((m, i) => {
       const b = bins[i]; m.hidden = !b; if (!b) return;
       for (const e of b.list) e.at = [b.x, L.plot.clientHeight - 13];
-      m.textContent = '+' + b.list.length; m.style.left = b.x + 'px'; m._list = b.list;
-      m.setAttribute('aria-label', `${b.list.length} more in ${l.name}. Zoom in.`);
+      m.textContent = '+' + b.list.length; m.style.left = b.x + 'px'; 
+      m.dataset.row = l.id; m.title = 'Expand this row to show all of them'; m.setAttribute('aria-label', `${b.list.length} more in ${l.name}. Expand the row.`);
     });
   }
   axis(); lines();
@@ -219,6 +242,17 @@ function axis(){
   const off = LANE[LAYERS[0].id] ? firstPlot().offsetLeft : 0;
   $('#grid').innerHTML = out.map(o => `<line${o.y === NOW ? ' class="now"' : ''} x1="${(off + o.x).toFixed(1)}" x2="${(off + o.x).toFixed(1)}" y1="0" y2="100%"/>`).join('');
 }
+// the events that lines lead to: the parallels of the selected event, or every event of the thread being followed
+function partners(){
+  const t = activeThread(), sel = byId[S.event];
+  if (S.solo) return new Set();
+  if (t) return new Set(EV.filter(e => (e.threads || []).includes(t)));
+  if (!sel) return new Set();
+  const to = new Set((sel.threads || []).flatMap(k => nearest(k, sel)));
+  if (sel.est) to.add(byId[sel.est.basis]);
+  for (const e of EV) if (e.est && e.est.basis === sel.id) to.add(e);
+  return to;
+}
 const firstPlot = () => (LAYERS.map(l => LANE[l.id]).find(L => !L.row.hidden) || LANE[LAYERS[0].id]).plot;
 // thin lines join parallel events; the ones that belong to the selection are drawn stronger
 function lines(){
@@ -242,12 +276,7 @@ function lines(){
     for (const e of EV) if (e.est && e.pos && byId[e.est.basis].pos) dash += join(e, byId[e.est.basis]);
   }
   if (t) hot = chain(t);
-  else if (sel){
-    const to = new Set((sel.threads || []).flatMap(k => nearest(k, sel)));
-    if (sel.est) to.add(byId[sel.est.basis]);
-    for (const e of EV) if (e.est && e.est.basis === sel.id) to.add(e);
-    for (const e of to) hot += join(sel, e);
-  }
+  else if (sel) for (const e of partners()) hot += join(sel, e);
   // vertical guide at the date of the selected event, through every layer
   let guide = '';
   if (sel && shown(sel)){
@@ -343,7 +372,7 @@ function list(){
   for (const e of es){
     let i = GROUPS.length - 1; while (i > 0 && e.from < GROUPS[i][0]) i--;
     if (i !== g){ g = i; html += `<h3>${GROUPS[i][1]}</h3>`; }
-    html += `<button type="button" class="item${e.id === S.event ? ' sel' : ''}" data-ev="${e.id}"><span class="d">${esc(when(e))}</span><span class="t">${esc(e.title)}<small>${esc(e.ref)}</small></span><span class="s">${sw(e.layer.kind)}${esc(e.layer.name)}</span></button>`;
+    html += `<button type="button" class="item${e.id === S.event ? ' sel' : ''}" data-ev="${e.id}">${e.pic ? img(e, 120, '') : '<i></i>'}<span class="d">${esc(when(e))}</span><span class="t">${esc(e.title)}<small>${esc(e.ref)}</small></span><span class="s">${sw(e.layer.kind)}${esc(e.layer.name)}</span></button>`;
   }
   $('#listv').innerHTML = html || '<p class="none">Nothing to list. Clear the search or show more sources.</p>';
 }
@@ -366,14 +395,14 @@ function panel(open){
   const p = $('#panel'); let h;
   if (S.event){
     const e = byId[S.event], l = e.layer, i = l.events.indexOf(e), ts = (e.threads || []).map(k => THREADS.find(t => t.key === k));
-    h = bar(true) + `<div class="src">${sw(l.kind)}<span>${esc(l.name)}</span></div><h2>${esc(e.title)}</h2><p class="when">${esc(when(e))}</p><p class="txt">${esc(e.text)}</p>${e.est ? basis(e) : ''}
-    <dl><div><dt>Where it says so</dt><dd>${link(e.ref, e.url)}</dd></div><div><dt>Kind of source</dt><dd>${KINDS[l.kind].one}. ${KINDS[l.kind].note}</dd></div></dl>` + around(e) + echoes(e) +
+    h = bar(true) + `<div class="src">${sw(l.kind)}<span>${esc(l.name)}</span></div><h2>${esc(e.title)}</h2><p class="when">${esc(when(e))}</p>${figure(e)}<p class="txt">${esc(e.text)}</p>${e.est ? basis(e) : ''}
+    <dl>${where(e)}<div><dt>Kind of source</dt><dd>${KINDS[l.kind].one}. ${KINDS[l.kind].note}</dd></div></dl>` + around(e) + echoes(e) +
     ts.map(t => { const rs = nearest(t.key, e); return rs.length ? `<h3>${esc(t.title)} in other layers</h3><ul class="cmp">${rs.map(x => row(x)).join('')}</ul>${`<p><button type="button" class="btn" data-thread="${t.key}">Follow this thread</button></p>`}` : ''; }).join('') +
     `<div class="nav"><button type="button" data-ev="${l.events[i - 1]?.id || ''}"${i ? '' : ' disabled'}>Earlier in this layer</button><button type="button" data-ev="${l.events[i + 1]?.id || ''}"${l.events[i + 1] ? '' : ' disabled'}>Later</button></div>`;
   } else if (S.solo){
     const l = only();
     h = bar(true) + `<div class="src">${sw(l.kind)}<span>${KINDS[l.kind].one}</span></div><h2>${esc(l.name)}</h2><p class="when">${esc(l.written)}</p><p class="muted">${esc(l.by)}</p><p class="txt">${esc(l.about)}</p><p class="txt muted">${esc(l.limits)}</p>
-    <h3>Sources</h3><ul>${l.sources.map(s => `<li>${link(s[0], s[1])}</li>`).join('')}</ul>
+    <h3>Sources</h3><ul>${l.sources.map(s => `<li>${link(s[0], s[1] || BOOKS.find(b => s[0].includes(b[0]))?.[2])}</li>`).join('')}</ul>
     <h3>Events</h3><ul class="cmp">${l.events.filter(shown).map(x => row(x)).join('')}</ul>`;
   } else if (S.thread){
     const t = THREADS.find(x => x.key === S.thread), es = inThread(t.key);
@@ -385,6 +414,16 @@ function panel(open){
   }
   p.innerHTML = h; p.scrollTop = 0; p.classList.toggle('open', !!open);
 }
+// redraw at once and scroll by as much as rows above the given element have grown
+function hold(el, change){
+  const y = el.getBoundingClientRect().top; change(); paint();
+  const d = el.getBoundingClientRect().top - y; if (Math.abs(d) > 1) window.scrollBy(0, d);
+}
+function expand(id, on){
+  const L = LANE[id];
+  hold(L.row, () => on ? S.open.add(id) : S.open.delete(id));
+  if (on) L.fewer.focus({preventScroll:true}); else { const t = L.row.getBoundingClientRect().top; if (t < 70) window.scrollBy(0, t - 80); L.row.firstChild.focus({preventScroll:true}); }
+}
 function pick(id, from){
   const e = byId[id]; if (!e) return;
   if (S.solo && e.layer.id !== S.solo) setSolo(null, true);
@@ -394,7 +433,7 @@ function pick(id, from){
   if (S.thread && !(e.threads || []).includes(S.thread)) setThread(null);
   panel(true); hash();
   if (S.view === 'list'){ document.querySelectorAll('.item').forEach(n => n.classList.toggle('sel', n.dataset.ev === id)); }
-  else if (from === 'plot') draw(); else reveal(e);
+  else if (from === 'plot') hold(e.el, () => {}); else reveal(e);
 }
 // open one source alone, or go back to all of them
 function setSolo(id, quiet){
@@ -417,7 +456,7 @@ function setSolo(id, quiet){
   } else { scrollTo({top:S.back || 0}); if (S.view === 'timeline') LANE[was].row.firstChild.focus({preventScroll:true}); }
 }
 const HINT = {
-  all:'Select a source name to open it alone. Drag to move. Pinch, or hold Ctrl or ⌘ and scroll, to zoom. The scale is compressed: each step to the left covers far more time than the one before it. Thin lines join parallel events. Select an event to see its own.',
+  all:'Select a source name to open it alone. Drag to move. Pinch, or hold Ctrl or ⌘ and scroll, to zoom. The scale is compressed: each step to the left covers far more time than the one before it. Thin lines join parallel events. Select an event to see its own. A number such as +5 counts events that did not fit: select it to expand the row.',
   one:'Drag to move. Pinch, or hold Ctrl or ⌘ and scroll, to zoom. The scale is stretched where this source has many events, so equal distances are not equal spans of time. Select an event for its text, its page and its parallels in other sources.'
 };
 function setThread(k){ S.thread = k || null; $('#threadSel').value = k || ''; }
@@ -428,7 +467,7 @@ function follow(k){
   if (S.view === 'list') list(); else if (k){ fit(inThread(k).filter(e => visible(e.layer))); if (narrow.matches) $('#stage').scrollIntoView(); } else draw();
 }
 function home(){ setThread(null); S.event = null; panel(!narrow.matches); hash(); refresh(); }
-function hash(){ try { history.replaceState(null, '', S.solo ? '#source-' + S.solo + (S.event ? '/' + S.event : '') : S.event ? '#' + S.event : S.thread ? '#' + THREADS.find(t => t.key === S.thread).id : location.pathname + location.search); } catch {} }
+function hash(){ try { history.replaceState(null, '', S.solo ? '#source-' + (S.event || S.solo) : S.event ? '#' + S.event : S.thread ? '#' + THREADS.find(t => t.key === S.thread).id : location.pathname + location.search); } catch {} }
 function setMode(v){
   S.view = v; $('#board').hidden = v !== 'timeline'; $('#listv').hidden = v !== 'list'; $('#eras').hidden = v !== 'timeline';
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
@@ -439,22 +478,21 @@ function setMode(v){
 const compare = s => s.compare ? `<div class="like"><span>Compare with</span>${s.compare.map(c => `<p><button type="button" data-ev="${c.id}">${esc(byId[c.id].title)}</button>${esc(byId[c.id].when)}. ${esc(c.why)}</p>`).join('')}</div>` : '';
 function lower(){
   $('#seqs').innerHTML = LAYERS.filter(l => l.sequence).map(l => `<div class="seq" data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.sequenceNote)}</p><ol class="steps">${l.sequence.map(s => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><p class="ref">${link(s.ref, s.url)}</p>${s.est ? `<p class="estd"><button type="button" data-ev="${s.id}">Estimated: ${esc(s.est.when.replace(/^About/, 'about'))}</button></p>` : ''}${compare(s)}</li>`).join('')}</ol></div>`).join('');
-  $('#srcs').innerHTML = LAYERS.map(l => `<article data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.about)}</p><p class="muted">${esc(l.limits)}</p><ul>${l.sources.map(s => `<li>${link(s[0], s[1])}</li>`).join('')}</ul></article>`).join('');
+  $('#srcs').innerHTML = LAYERS.map(l => `<article data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.about)}</p><p class="muted">${esc(l.limits)}</p><ul>${l.sources.map(s => `<li>${link(s[0], s[1] || BOOKS.find(b => s[0].includes(b[0]))?.[2])}</li>`).join('')}</ul></article>`).join('');
   $('#undated').hidden = $('#sources').hidden = false;
 }
 
 /* ---------- input ---------- */
 let suppress = false;
 document.addEventListener('click', ev => {
+  const f = ev.target.closest('[data-film]');
+  if (f){ ev.preventDefault(); f.parentNode.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.film}?autoplay=1" title="Film" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`; return; }
   const b = ev.target.closest('button'); const pop = $('#layersPop');
   if (!ev.target.closest('.pop') && !pop.hidden){ pop.hidden = true; $('#layersBtn').setAttribute('aria-expanded', 'false'); }
   if (!b) return;
   if (suppress && b.closest('.lanes')) return;
   const d = b.dataset;
-  if (b.classList.contains('more')){
-    const l = b._list, a = Math.min(...l.map(e => e.u0)), z = Math.max(...l.map(e => e.u0));
-    if (S.u1 - S.u0 <= DMIN * 1.5) pick(l[0].id); else { const w = Math.max((z - a) * 1.6, Math.min((S.u1 - S.u0) / 4, .5), DMIN), m = (a + z) / 2; setView(m - w / 2, m + w / 2, true); }
-  }
+  if (d.row) expand(d.row, b.classList.contains('more'));
   else if (d.ev) pick(d.ev, b.closest('.lplot') ? 'plot' : '');
   else if (d.solo !== undefined){ if (b.closest('#layersPop')){ pop.hidden = true; $('#layersBtn').setAttribute('aria-expanded', 'false'); } setSolo(d.solo); }
   else if (d.about){ S.event = null; panel(true); hash(); draw(); }
@@ -507,7 +545,7 @@ function bind(){
       else if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)){ ev.preventDefault(); const d = ev.deltaX / W * (S.u1 - S.u0); setView(S.u0 + d, S.u1 + d); }
     }, {passive:false});
     el.addEventListener('pointerdown', ev => {
-      if (ev.button || ev.target.closest('.lname')) return;
+      if (ev.button || ev.target.closest('.lname,.fewer')) return;
       pts.set(ev.pointerId, ev.clientX); suppress = false; grab();
     });
     const grab = () => { const xs = [...pts.values()]; start = {xs, u0:S.u0, u1:S.u1, moved:start?.moved && pts.size > 1}; };
@@ -535,8 +573,8 @@ function bind(){
 }
 function fromHash(){
   const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
-  const o = h.match(/^source-([\w-]+?)(?:\/(.+))?$/);
-  if (o && LAYERS.some(l => l.id === o[1])){ setSolo(o[1]); if (byId[o[2]]) pick(o[2]); return; }
+  const o = h.match(/^source-([a-z]+)(?:\/\1)?(?:-(\w+))?$/);
+  if (o && LAYERS.some(l => l.id === o[1])){ setSolo(o[1]); if (byId[o[1] + '-' + o[2]]) pick(o[1] + '-' + o[2]); return; }
   const t = THREADS.find(x => x.id === h);
   if (byId[h]) pick(h); else if (t) follow(t.key);
 }
@@ -547,7 +585,9 @@ const get = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p 
   try {
     const ix = await get('data/index.json');
     THREADS = ix.threads;
-    LAYERS = await Promise.all(ix.layers.map(id => get(`data/${id}.json`)));
+    const [pics, links, ...ls] = await Promise.all(['images', 'links', ...ix.layers].map(id => get(`data/${id}.json`)));
+    LAYERS = ls; READ = links.read; BOOKS = links.books;
+    for (const [key, p] of Object.entries(pics)) for (const id of p[4]) PICS[id] = Object.assign(p, {key});
   } catch (err){
     $('#stage').innerHTML = `<p class="fail">The data files could not be loaded (${esc(err.message)}). Reload the page. If you opened index.html straight from a folder, start a local web server first, as the README describes.</p>`;
     return;
@@ -555,7 +595,7 @@ const get = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p 
   for (const l of LAYERS){
     for (const s of l.sequence || []) if (s.est) l.events.push({...s, ...s.est, est:s.est, weight:1});
     for (const e of l.events){
-      e.layer = l; e.weight ??= 2; e.u0 = e.b0 = baseU(e.from); e.u1 = e.b1 = baseU(e.to ?? e.from);
+      e.layer = l; e.pic = PICS[e.id]; e.weight ??= 2; e.u0 = e.b0 = baseU(e.from); e.u1 = e.b1 = baseU(e.to ?? e.from);
       e.hay = [e.title, e.when, e.text, e.ref, l.name].join(' ').toLowerCase(); byId[e.id] = e; EV.push(e);
     }
     l.events.sort((a, b) => a.from - b.from);

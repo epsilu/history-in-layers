@@ -4,9 +4,9 @@ const read = f => JSON.parse(readFileSync(new URL(`data/${f}`, import.meta.url))
 const errors = [], bad = (where, what) => errors.push(`${where}: ${what}`);
 const index = read('index.json'), keys = new Set(index.threads.map(t => t.key)), ids = new Set(), used = new Set();
 const kinds = ['evidence', 'tradition', 'claim', 'fiction'];
-const files = readdirSync(new URL('data/', import.meta.url)).filter(f => f !== 'index.json').map(f => f.replace('.json', ''));
+const files = readdirSync(new URL('data/', import.meta.url)).filter(f => !['index.json', 'images.json', 'links.json'].includes(f)).map(f => f.replace('.json', ''));
 for (const f of files) if (!index.layers.includes(f)) bad(f, 'not listed in data/index.json');
-let events = 0, steps = 0; const compare = [];
+let events = 0, steps = 0; const compare = [], links = read('links.json'), pics = read('images.json'), pictured = new Set();
 for (const id of index.layers){
   const l = read(`${id}.json`);
   if (l.id !== id) bad(id, 'id does not match the file name');
@@ -16,6 +16,7 @@ for (const id of index.layers){
   for (const e of [...l.events, ...(l.sequence || [])]){
     if (ids.has(e.id)) bad(e.id, 'id used twice'); ids.add(e.id);
     for (const k of ['title', 'ref', 'text']) if (!e[k]) bad(e.id, `missing ${k}`);
+    if (!e.url && !links.read[e.id] && !links.books.some(b => e.ref.includes(b[0])) && !/\bp{1,2}\. ?\d|\bpage |entry “/.test(e.ref)) bad(e.id, 'needs a link, or a book with its page');
     if (e.url && !/^https:\/\//.test(e.url)) bad(e.id, 'url must start with https://');
     for (const c of e.compare || []) compare.push([e.id, c]);
     if (e.est){ compare.push([e.id, {id:e.est.basis, why:e.est.why}]); if (typeof e.est.from !== 'number' || !e.est.when) bad(e.id, 'est needs from and when'); }
@@ -30,6 +31,11 @@ for (const id of index.layers){
   steps += (l.sequence || []).length;
 }
 for (const [id, c] of compare) if (!ids.has(c.id) || !c.why) bad(id, `compare "${c.id}" needs a known event id and a why`);
+for (const [id, l] of Object.entries(links.read)) if (!ids.has(id) || !/^https:\/\//.test(l[1])) bad('links.json', `"${id}" needs a known event id and an https link`);
+for (const [key, p] of Object.entries(pics)){
+  if (p.length !== 5 || p.some(x => !x?.length)) bad('images.json', `"${key}" needs a file, caption, author, licence and events`);
+  for (const id of p[4]) !ids.has(id) ? bad('images.json', `"${key}" names unknown event "${id}"`) : pictured.has(id) ? bad('images.json', `"${id}" has two pictures`) : pictured.add(id);
+}
 for (const k of keys) if (!used.has(k)) bad('index.json', `thread "${k}" has no events`);
 if (errors.length){ console.error(errors.join('\n')); process.exit(1); }
-console.log(`${index.layers.length} layers, ${events} dated events, ${steps} undated steps, ${keys.size} threads. No problems found.`);
+console.log(`${index.layers.length} layers, ${events} dated events, ${steps} undated steps, ${keys.size} threads, ${Object.keys(pics).length} pictures on ${pictured.size} entries. No problems found.`);

@@ -13,6 +13,16 @@ An entry records what a source says. It is not a statement that the event happen
 
 All summaries are written in our own words. No text or images are copied from the books, films or readings.
 
+## Pictures and links
+
+138 pictures illustrate 276 of the 365 entries. They show a real place, object, map or artwork that the entry names or that is close to it. They are not evidence that the event happened. All come from Wikimedia Commons, are in the public domain or under a free licence, and carry their author, licence and a link to the file page. Entries about treaties, energies or beings that nobody can photograph have no picture.
+
+Every entry has a link, or the book and the page or entry where it stands if the text is not free to read online.
+
+## Expand a row
+
+A number such as +5 counts events that did not fit in a row. Select it and the row grows until each of them has its own line. "Show fewer" closes it. When you select an event, the events its lines lead to are always shown one by one.
+
 ## Open one source
 
 Select a source name on the timeline to open it alone. All its events then show with their dates, on a scale stretched where that source has many events. "All sources" brings the others back. A source has its own link, for example `#source-atman` or `#source-deane`; the ids are the file names in `data/`.
@@ -37,6 +47,8 @@ style.css         layout, light and dark colours
 app.js            drawing, zoom, search, threads, details
 data/index.json   order of the layers, and the threads that link them
 data/<layer>.json one file per source
+data/images.json  pictures: file on Wikimedia Commons, caption, author, licence, entries
+data/links.json   pages to read on, for entries whose own source is a printed book
 check.mjs         checks the data files: node check.mjs
 ```
 
@@ -62,6 +74,8 @@ Add an object to `events` in the layer's file:
 - `from` and `to` are calendar years. Negative means BC. For "years ago", subtract from 2000. Leave out `to` for a single date.
 - `when` is the date as the source gives it.
 - `threads` uses the `key` values in `data/index.json`.
+- `url` is the page of the source. If there is none, give the page or entry in `ref`, or add a page to read on in `data/links.json`.
+- To add a picture, add the event's `id` to an entry in `data/images.json`, or add a new entry with a freely licensed file. If a folder `img/` holds `<key>.jpg`, copies of the site outside GitHub Pages use that file first.
 - `weight` decides which labels show first: 1 is major, 2 is normal and can be left out, 3 is minor.
 
 If a source gives an order but no dates, put its steps in `sequence` instead of `events`. They appear under "Stories without dates". A step can have a `compare` list with the `id` of a dated event it echoes and a short `why`. If a matching event has a date, add `est` with `from`, `to`, `when`, `basis` (the id of that event) and `why`: the step then also appears on the timeline, marked as an estimate.
