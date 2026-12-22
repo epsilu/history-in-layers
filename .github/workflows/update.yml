@@ -1,0 +1,96 @@
+name: Update
+on:
+  push:
+    paths: ['.github/workflows/update.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/add.py <<'PY'
+          import json
+          P='./'
+          L=lambda n:json.load(open(P+'data/'+n+'.json'))
+          def W(n,d): json.dump(d,open(P+'data/'+n+'.json','w'),ensure_ascii=False,indent=1)
+          d=L('deane')
+          I={e['id']:e for e in d['events']}; n=158; made={}
+          YT='https://www.youtube.com/watch?v=HqWuvkf4-jw&t='
+          def add(key,title,when,a,b,ref,text,th=(),w=2,at=None):
+              global n; n+=1; e={'id':f'deane-{n}','title':title,'when':when,'from':a}
+              if b is not None: e['to']=b
+              e['ref']=ref
+              if at:
+                  h,m,s=map(int,at.split(':')); e['url']=YT+f'{h*3600+m*60+s}s'; e['ref']=ref.replace('@',at+' in the audiobook')
+              e['text']=text
+              if th: e['threads']=list(th)
+              if w!=2: e['weight']=w
+              d['events'].append(e); made[key]=e['id']
+          AP='APIN Systems manual (2011), '; V1='Voyagers I (2001), '
+          add('lion','The Great White Lion and Golden Eagle APINs','5.5 million years ago',-5500000,None,AP+'pp. 4, 5 and 30','Guardians set two networks of crystal implants into the Earth to steady it after the Electric Wars. On a map they look like a lion and an eagle. Raiders disable the Lion in 208,216 BC.',['apin'])
+          add('serpent','The Serpent and Dove APINs','25,500 BC',-25500,None,AP+'pp. 5, 7 and 30','Two Anunnaki groups build rival networks during the Lucifer Rebellion: the Serpent, and the Dove and Olive Branch. The Golden Eagle is captured and turned into the White Eagle.',['apin','anunnaki'],3)
+          add('oxen','The Blue Oxen APIN','22,500 BC',-22500,None,AP+'pp. 7 and 30','Guardians build this network alongside the Four Faces. Centaurs capture it in 10,500 BC.',['apin'],3)
+          add('falcon','The Falcon and Phoenix APINs','10,500 BC',-10500,None,AP+'pp. 7, 8 and 30','Zetas build the Falcon and Anunnaki the Phoenix, each tied to one of the two wormholes. For the Phoenix the manual prints 10,500 BC as a heading and 25,500 BC in the text below it.',['apin','anunnaki'],3)
+          add('phoenix','The Phoenix wormhole is opened','1972',1972,None,AP+'p. 30','After trying since 1951, Anunnaki groups open the second passage and switch on the White Eagle, Dove and Phoenix. Page 7 gives other dates: the 1700s for the Serpent and the 1950s for the Dove.',['apin','contact','anunnaki'],3)
+          add('link','The Falcon and Dragon APINs are linked','1980 to 1983',1980,1983,AP+'p. 30','Zetas and Drakonians join their networks. The Montauk Project of 1983 then ties them to the White Eagle.',['apin','contact'],3)
+          add('cap','The Falcon wormhole is closed and reopened','1992 to 1998',1992,1998,AP+'p. 30','Guardians and Anunnaki close it together between 1992 and 1994. Anunnaki who change sides open it again in 1998 and cut off the Guardians’ messages.',['apin','contact','anunnaki'],3)
+          add('on','The Lion and Eagle are to wake','April to December 2003',2003.27,2003.95,AP+'pp. 4 to 6','The manual expects the Lion to start in April, the Four Faces to finish in August and the Eagle to be won back in December. In 2010 Deane said that Earth’s main gates were lost in this same year.',['apin','harvest'],3)
+          add('budhara','The Budhara wormhole','27 May 2004',2004.4,None,AP+'p. 20','A passage opens inside a triangle drawn between Alaska, Hawaii and California. It is meant to work together with the Falcon.',['apin','contact'],3)
+          add('starburst','The Starburst cycles','2005 to 2017',2005,2017,'Kathara Level 4 manual (2005), pp. 32 to 33 of the file','Doorways in the planet’s energy body are to open in stages. A leap to a better timeline becomes possible from 2012.',['harvest'],3)
+          add('arcturus','The Sirian-Arcturian Coalition','554 million years ago',-554000000,None,V1+'chapter 8, @','Some Anunnaki groups accept an amnesty and join the Guardians. In September 2000, the book says, some of them tried to seize its star gate.',['anunnaki'],3,'9:37:56')
+          add('maldek','Maldek is destroyed','848,000 BC',-848000,None,V1+'chapter 8, @; Keylontic Dictionary (2009), page M-4','The planet is lost in the Thousand Years’ War. The dictionary spells it Maldak or Maldek and says that its remains became the asteroid belt.',['maldek'],2,'10:26:41')
+          add('double','Earth trades places with its double','13,474 to 4622 BC',-13474,-4622,V1+'introduction, @','Earth spends 8,852 years in a parallel universe. Finds dated to this time are said to come from the other Earth. That would include Göbekli Tepe and the first farming villages.',['cycle'],2,'0:46:11')
+          add('talks','Talks with the government begin','1934',1934,None,V1+'chapter 1, @','The visitors tell readers that the government has known about them since 1926 and has negotiated since 1934.',['contact'],3,'2:07:10')
+          add('child','Deane’s first encounters','1969 to January 1983',1969,1983.04,V1+'introduction, @','Deane writes that a small grey being took her from her driveway when she was four. After a near-death experience at 18 she is again in clear contact with the Guardians.',['contact'],3,'0:55:27')
+          add('watchers','The Watchers step in','Mid-1980s',1985,None,V1+'chapter 4, @','Beings who observe Earth decide that people have matured enough to be helped against the Zetas.',['contact'],3,'4:26:45')
+          add('message','The Voyagers message is received','December 1996 to June 1998',1996.95,1998.48,V1+'introduction, @','Deane takes down the first text by February 1997. Nearly 200 pages follow in June 1998. Together they become the two Voyagers books.',['contact'],3,'1:10:10')
+          add('inserts','The threat of planted visions','1997 to 2097',1997,2097,V1+'chapter 5, @','The Zetas could take control of people through false holographic scenes. The danger is greatest until 2047.',['contact'],3,'6:15:24')
+          add('roll','A parallel Earth rolls over','November 2000 to 2009',2000.87,2009,V1+'chapter 8, @','A double of our planet begins a slow pole shift. It is to end with a sudden turn in 2009.',(),3,'10:46:23')
+          add('return','Jesheua is to return as a child','2007 to 2012',2007,2012,V1+'introduction, @','He is to be born again before the gates open in 2012, provided that great Earth changes are prevented.',['jesus','harvest'],3,'1:32:25')
+          add('hybrids','Hybrids are to meet Earth','400 to 500 years from the 1990s',2397,2497,V1+'chapter 3, @','Zetas breed part-human beings in another band of time for a meeting with a future Earth.',['contact'],3,'3:38:19')
+          I['deane-78'].update(title='The Dragon APIN',ref='Voyagers II (2002), pp. 377 and 518; '+AP+'pp. 8 and 30',threads=['apin'])
+          I['deane-87'].update(title='The Four Faces of Man',ref='Voyagers II (2002), pp. 371 to 373; '+AP+'p. 6',text='Guardians set four great faces into the Earth’s grid to prepare for the coming star-gate cycle. Deane says the Easter Island heads recall them. Those statues were carved after about AD 1200.',threads=['cycle','apin'])
+          I['deane-123'].update(ref='Voyagers II (2002), p. 519; '+AP+'p. 30',text='Zetas from a parallel Earth reopen an Atlantean passage off South Carolina and begin to switch on the Falcon.',threads=['contact','apin'])
+          d['events'].sort(key=lambda e:e['from'])
+          d['sources'].insert(0,['Deane, Voyagers I (2001): The Sleeping Abductees, 2nd ed., searched through the automatic transcript of an audiobook',None])
+          d['sources'].insert(2,['Deane, APIN Systems manual, Sarasota (2011)',None])
+          i=[k for k,s in enumerate(d['sources']) if 'Doorways' in s[0]][0]
+          d['sources'][i][0]='Deane, Doorways Through Time (2009), Sliders-4 (2009), Ascension Mechanics (2009) and Kathara Level 4 (2005) handbooks'
+          W('deane',d)
+          x=L('index')
+          m=[t for t in x['threads'] if t['key']=='maldek'][0]
+          m['subtitle']='Three sources, three dates'
+          m['note']='Ra’s sessions of 1981 say a planet destroyed itself 705,000 years ago. Deane sets its loss in a war of 848,000 BC. On Gaia, Corey Goode says 500,000 years ago. The whole asteroid belt weighs about 3 percent of the Moon, far too little for a lost planet.'
+          x['threads'].append({'id':'apin-grids','key':'apin','title':'The APIN grids','subtitle':'Lion, Eagle, Dragon, Serpent, Dove, Faces, Oxen, Falcon, Phoenix','note':'APIN stands for Atlantean Pylon Implant Network. Deane says rival groups planted these networks of crystals in the Earth, and that each forms a figure when drawn on a map. She is the only source for them, and no such crystals have been found.'})
+          W('index',x)
+          p=P+'data/links.json'; s=open(p).read(); a='["Voyagers II",'; assert s.count(a)==1
+          s=s.replace(a,'["Voyagers I (","Voyagers I: The Sleeping Abductees (library record)","https://openlibrary.org/books/OL8720965M"],\n'+a); json.loads(s); open(p,'w').write(s)
+          p=P+'data/images.json'; s=open(p).read(); im=json.loads(s)
+          for key,ev in {'sphinx':['lion'],'moai':['deane-87'],'gobekli':['double'],'ida':['maldek'],'sirius':['arcturus'],'wormhole':['phoenix','cap','budhara'],'montauk':['link'],'reticulum':['talks','hybrids'],'bluemarble':['roll'],'christ':['return']}.items():
+              old=json.dumps(im[key],ensure_ascii=False,separators=(',',':')); assert s.count(old)==1,key
+              im[key][4]+=[made.get(v,v) for v in ev]; s=s.replace(old,json.dumps(im[key],ensure_ascii=False,separators=(',',':')))
+          json.loads(s); open(p,'w').write(s)
+          p=P+'app.js'; s=open(p).read()
+          def sub(a,b):
+              global s; assert s.count(a)==1,a; s=s.replace(a,b)
+          sub(r"youtube\.com\/watch\?v=([\w-]+)/)",r"youtube\.com\/watch\?v=([\w-]+)$/)")
+          sub("""{ const rs = nearest(t.key, e); return rs.length ? `<h3>${esc(t.title)} in other layers</h3>""","""{ let rs = nearest(t.key, e); const own = !rs.length; if (own) rs = inThread(t.key).filter(x => x !== e); return rs.length ? `<h3>${esc(t.title)}${own ? ': other entries' : ' in other layers'}</h3>""")
+          sub("""  if (t) hot = chain(t);""","""  // a thread told by one source only runs from event to event
+            if (t && new Set(inThread(t).map(e => e.layer)).size === 1) inThread(t).forEach((e, i, all) => { if (i) hot += join(all[i - 1], e); });
+            else if (t) hot = chain(t);""")
+          open(p,'w').write(s)
+          p=P+'README.md'; s=open(p).read()
+          sub("Deane's scanned manuals without readable text, and *Voyagers I*, were not searched.","*Voyagers I* was searched through the automatic transcript of an audiobook, so its entries give a chapter and a time in place of a page. Two of Deane's manuals, *Masters Templar Stewardship* and *Dance for Life*, were too large to open and were not searched.")
+          sub('276 of the 365','289 of the 386')
+          open(p,'w').write(s)
+          PY
+          python3 /tmp/add.py
+          node --check app.js && node check.mjs
+          test "$(LC_ALL=C sha256sum app.js style.css index.html check.mjs README.md data/*.json | sha256sum | cut -c1-16)" = "e914ff804717adbb"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the APIN grids, Voyagers I and Kathara 4 dates"
+          git push
