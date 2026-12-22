@@ -47,7 +47,7 @@ let UMAX = BMAX;
 const link = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 // pictures: a copy in img/ if this site ships one, otherwise straight from Wikimedia Commons
 const HOSTED = !/\.github\.io$/.test(location.hostname);
-const commons = (f, w) => `https://commons.wikimedia.org/wiki/${w ? 'Special:FilePath' : 'File'}/${encodeURIComponent(f)}${w ? '?width=' + w : ''}`;
+const commons = (f, w) => `https://commons.wikimedia.org/wiki/${w ? 'Special:FilePath/' : 'File:'}${encodeURIComponent(f)}${w ? '?width=' + w : ''}`;
 const img = (e, w, alt) => { const p = e.pic, far = commons(p[0], w), near = `img/${p.key}.jpg`; return `<img src="${esc(HOSTED ? near : far)}"${HOSTED ? ` data-far="${esc(far)}"` : ''} alt="${esc(alt)}" loading="lazy" decoding="async">`; };
 const figure = e => { const p = e.pic; return p ? `<figure>${img(e, 500, p[1])}<figcaption>${esc(p[1])}.${/claim|fiction/.test(e.layer.kind) ? ' Shown for orientation, not as evidence.' : ''} <a href="${esc(commons(p[0]))}" target="_blank" rel="noopener">${esc(p[2])}, ${esc(p[3])}</a></figcaption></figure>` : ''; };
 document.addEventListener('error', ev => {
