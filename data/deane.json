@@ -20,6 +20,10 @@
    null
   ],
   [
+   "Deane, Masters Templar Stewardship Initiative manual (2001), 294 scanned pages read with text recognition",
+   null
+  ],
+  [
    "Deane, Dance For Handbook (2002)",
    null
   ],
@@ -54,12 +58,20 @@
    "title": "The life-wave is seeded",
    "when": "950 billion years ago",
    "from": -950000000000.0,
-   "ref": "Angelic Realities (2001), introduction",
-   "text": "Three founder races appear in Lyra: feline, avian and aquatic. About 70 times the age of the universe.",
+   "ref": "Angelic Realities (2001), introduction; Masters Templar Stewardship manual (2001), p. 5",
+   "text": "Three founder races appear in Lyra: feline, avian and aquatic. About 70 times the age of the universe. The later manual says 954 billion.",
    "threads": [
     "humans"
    ],
    "weight": 1
+  },
+  {
+   "id": "deane-180",
+   "title": "The Emerald Covenant",
+   "when": "930 billion years ago",
+   "from": -930000000000,
+   "ref": "Masters Templar Stewardship manual (2001), p. 6; Dance For Handbook (2002), p. 136",
+   "text": "The founder races make the peace agreement that later peoples are asked to join. It is restated on Earth when the twelve discs arrive."
   },
   {
    "id": "deane-56",
@@ -521,6 +533,15 @@
    "weight": 3
   },
   {
+   "id": "deane-181",
+   "title": "The shields come back to Earth",
+   "when": "About 200,000 years ago",
+   "from": -198000,
+   "ref": "Masters Templar Stewardship manual (2001), pp. 203 to 204",
+   "text": "Twelve shields that open the star gates return from Sirius B, where they were kept safe after the pole shift. Six of the discs that switch them on follow about 73,000 years ago.",
+   "weight": 3
+  },
+  {
    "id": "deane-19",
    "title": "Homo sapiens by “upgrades”",
    "when": "155,000 to 148,000 BC",
@@ -540,6 +561,18 @@
    "from": -150000,
    "ref": "Dance For Handbook (2002), p. 147",
    "text": "Two rival groups try to seize Earth. The sky’s water canopy collapses and an ice age begins."
+  },
+  {
+   "id": "deane-182",
+   "title": "The Sun’s gate is handed over",
+   "when": "148,004 BC",
+   "from": -148004,
+   "ref": "Masters Templar Stewardship manual (2001), p. 9",
+   "text": "A council of the Pleiades puts the rulers of Nibiru in charge of the star gate in the Sun. They break with the Guardians in 25,500 BC.",
+   "threads": [
+    "anunnaki"
+   ],
+   "weight": 3
   },
   {
    "id": "deane-20",
@@ -976,6 +1009,18 @@
    "weight": 1
   },
   {
+   "id": "deane-183",
+   "title": "Thoth leaves Egypt for the Maya",
+   "when": "8550 to 3115 BC",
+   "from": -8550,
+   "to": -3115,
+   "ref": "Masters Templar Stewardship manual (2001), pp. 206 to 207",
+   "text": "Thoth rules Egypt from time to time, then goes to lead and teach the Maya. The Maya calendar starts its long count in 3114 BC.",
+   "threads": [
+    "thoth"
+   ]
+  },
+  {
    "id": "deane-34",
    "title": "Invasion of Egypt",
    "when": "8400 BC",
@@ -1294,8 +1339,8 @@
    "title": "John the Baptist is born in Rome",
    "when": "21 December 46 BC",
    "from": -46,
-   "ref": "The Real Christmas Story (2001), p. 5",
-   "text": "John is born to a Greek and Roman family, long before Jesus. The book opens the “Christ period” with him and ends it in AD 37.",
+   "ref": "The Real Christmas Story (2001), p. 5; Masters Templar Stewardship manual (2001), p. 209",
+   "text": "John is born to a Greek and Roman family, long before Jesus. The book opens the “Christ period” with him and ends it in AD 37. The manual gives 42 BC.",
    "threads": [
     "jesus"
    ],
@@ -1362,6 +1407,19 @@
    "threads": [
     "jesus"
    ]
+  },
+  {
+   "id": "deane-184",
+   "title": "The second Jesus goes to France",
+   "when": "AD 25 to 47",
+   "from": 25,
+   "to": 47,
+   "ref": "Masters Templar Stewardship manual (2001), p. 209",
+   "text": "He is sent into exile with his family. Deane says that another man was crucified in AD 26 to draw attention away from him.",
+   "threads": [
+    "jesus"
+   ],
+   "weight": 3
   },
   {
    "id": "deane-44",
@@ -1672,6 +1730,18 @@
    ]
   },
   {
+   "id": "deane-185",
+   "title": "Seven vortices open in turn",
+   "when": "January 1988 to June 2017",
+   "from": 1988,
+   "to": 2017.45,
+   "ref": "Masters Templar Stewardship manual (2001), p. 108",
+   "text": "The order is the Painted Desert, Jerusalem, the Himalayas, Giza, Lake Titicaca, the Caucasus and Machu Picchu. They are to close in reverse order by June 2047.",
+   "threads": [
+    "harvest"
+   ]
+  },
+  {
    "id": "deane-165",
    "title": "The Falcon wormhole is closed and reopened",
    "when": "1992 to 1998",
@@ -1762,6 +1832,18 @@
    ]
   },
   {
+   "id": "deane-186",
+   "title": "Earth’s core reaches full spin",
+   "when": "June 1998",
+   "from": 1998.45,
+   "ref": "Masters Templar Stewardship manual (2001), p. 213",
+   "text": "The field in the core turns fast enough for a star-gate cycle. Until then nobody knew whether the cycle would begin.",
+   "threads": [
+    "harvest"
+   ],
+   "weight": 3
+  },
+  {
    "id": "deane-51",
    "title": "Voyagers I and II are published",
    "when": "1999",
@@ -1783,6 +1865,18 @@
     "harvest"
    ],
    "weight": 1
+  },
+  {
+   "id": "deane-187",
+   "title": "The quarantine is lifted",
+   "when": "1 January 2000",
+   "from": 2000.0,
+   "ref": "Masters Templar Stewardship manual (2001), pp. 206 and 222",
+   "text": "The frequency fence of 9540 BC is released, so that human DNA can recover. A chart later in the manual gives 1986 instead.",
+   "threads": [
+    "harvest"
+   ],
+   "weight": 3
   },
   {
    "id": "deane-138",
@@ -1814,6 +1908,32 @@
    "from": 2001.37,
    "ref": "Voyagers II (2002), pp. 538 to 540",
    "text": "After the Edict of War, a crisis plan brings the opening forward at a gathering in Kauai, Hawaii.",
+   "threads": [
+    "harvest"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-188",
+   "title": "Twenty-two seals are released",
+   "when": "May 2001 to August 2003",
+   "from": 2001.37,
+   "to": 2003.61,
+   "ref": "Masters Templar Stewardship manual (2001), p. 226",
+   "text": "Seals on Earth’s energy grid open in stages. Seven of them have names from the Book of Revelation, such as the White Horseman.",
+   "threads": [
+    "harvest"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-189",
+   "title": "Twelve pillars are switched on",
+   "when": "November 2002 to December 2012",
+   "from": 2002.85,
+   "to": 2012.97,
+   "ref": "Dance For Handbook (2002), p. 228",
+   "text": "One pillar of energy starts each year from 2003, and the last three together in 2012.",
    "threads": [
     "harvest"
    ],
@@ -1868,6 +1988,18 @@
    ]
   },
   {
+   "id": "deane-190",
+   "title": "The Hall of Records begins to send",
+   "when": "21 to 22 December 2003",
+   "from": 2003.97,
+   "ref": "Masters Templar Stewardship manual (2001), p. 256",
+   "text": "Earth enters a holographic beam nine years earlier than planned.",
+   "threads": [
+    "harvest"
+   ],
+   "weight": 3
+  },
+  {
    "id": "deane-167",
    "title": "The Budhara wormhole",
    "when": "27 May 2004",
@@ -1888,6 +2020,19 @@
    "to": 2017,
    "ref": "Kathara Level 4 manual (2005), pp. 32 to 33 of the file",
    "text": "Doorways in the planet’s energy body are to open in stages. A leap to a better timeline becomes possible from 2012.",
+   "threads": [
+    "harvest"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-191",
+   "title": "The Night of the Two Moons",
+   "when": "June to December 2006",
+   "from": 2006.42,
+   "to": 2006.99,
+   "ref": "Masters Templar Stewardship manual (2001), p. 256",
+   "text": "Matter is to change for three days while Earth lines up with the beam. This had been planned for May and June 2017.",
    "threads": [
     "harvest"
    ],
@@ -1933,6 +2078,19 @@
    ]
   },
   {
+   "id": "deane-192",
+   "title": "A last takeover is planned",
+   "when": "2011",
+   "from": 2011,
+   "ref": "Masters Templar Stewardship manual (2001), pp. 256 to 257",
+   "text": "Raiders want to merge the Falcon and Phoenix wormholes. A shield kept in the year 6520 is to stop them.",
+   "threads": [
+    "apin",
+    "contact"
+   ],
+   "weight": 3
+  },
+  {
    "id": "deane-142",
    "title": "The window for ascension",
    "when": "2012 to 2022",
@@ -1973,7 +2131,7 @@
    "when": "2022 to 2047",
    "from": 2022,
    "to": 2047.5,
-   "ref": "Voyagers II (2002), pp. 229 and 437",
+   "ref": "Voyagers II (2002), pp. 229 and 437; Masters Templar Stewardship manual (2001), p. 108",
    "text": "Seven energy centres shut one by one, from the Andes to Arizona.",
    "threads": [
     "harvest"
