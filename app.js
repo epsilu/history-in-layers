@@ -4,16 +4,16 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const KINDS = {
   evidence:  {name:'Evidence and science', one:'Evidence', note:'Rests on finds and measurements that others can check.'},
   tradition: {name:'Ancient text or tradition', one:'Ancient text or tradition', note:'Shows what people told or wrote. The story itself need not have happened.'},
-  claim:     {name:'Modern claim', one:'Modern claim', note:'Known only from this source. No independent evidence supports it.'},
+  claim:     {name:'Modern claim', one:'Modern claim', note:'Rests on the word of its author or channel. No independent evidence supports it.'},
   fiction:   {name:'Fiction', one:'Fiction', note:'Presented by its maker as an AI-generated story.'}
 };
 const NOW = 2026, C = 60;
 const uOf = y => { const a = NOW - y; return -Math.sign(a) * Math.log10(1 + Math.abs(a) / C); };
 const yOf = u => { const a = C * (Math.pow(10, Math.abs(u)) - 1); return NOW + Math.sign(u) * a; };
 const ERAS = [
-  ['Everything', -950e9, 4230], ['Before humans', -950e9, -1e6], ['First humans', -900000, -30000],
+  ['Everything', -950e9, 7550], ['Before humans', -950e9, -1e6], ['First humans', -900000, -30000],
   ['Ice Age and Atlantis', -62000, -6500], ['Sumer and Egypt', -4300, -1000],
-  ['After AD 1', -60, 1900], ['Since 1850', 1850, 2032], ['Forecasts', 1990, 4400]
+  ['After AD 1', -60, 1900], ['Since 1850', 1850, 2032], ['Forecasts', 1990, 7600]
 ];
 const GROUPS = [[-Infinity,'Before 1 million years ago'],[-999999,'1 million to 50,000 years ago'],[-48000,'50,000 to 10,000 BC'],[-9999,'10,000 to 3000 BC'],[-2999,'3000 BC to AD 1'],[1,'AD 1 to 1800'],[1801,'1800 to today'],[NOW + 1,'Still to come']];
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
@@ -21,7 +21,7 @@ const narrow = matchMedia('(max-width:1080px)');
 
 let LAYERS = [], EV = [], THREADS = [], byId = {}, LANE = {}, ECHO = {};
 const S = {view:'timeline', u0:0, u1:1, hidden:new Set(), thread:null, hover:null, event:null, layer:null, q:'', lines:true, est:true};
-const UMIN = uOf(-950e9) - .35, UMAX = uOf(4230) + .5, DMIN = .05;
+const UMIN = uOf(-950e9) - .35, UMAX = uOf(7550) + .5, DMIN = .05;
 
 const link = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 const sw = k => `<span class="sw" data-k="${k}"></span>`;

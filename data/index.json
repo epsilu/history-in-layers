@@ -12,6 +12,7 @@
   "sitchin",
   "ra",
   "ufo",
+  "gaia",
   "deane",
   "atman"
  ],
@@ -20,7 +21,7 @@
    "id": "great-pyramid",
    "key": "pyramid",
    "title": "The Great Pyramid",
-   "subtitle": "Six accounts across 44,000 years",
+   "subtitle": "From 46,459 BC to the papyri of 2600 BC",
    "note": "Papyri, gang marks, radiocarbon and the builders’ town all give about 2600 to 2560 BC. The 10,500 BC date starts with Cayce in 1932, and later authors move it or repeat it."
   },
   {
@@ -63,7 +64,7 @@
    "key": "anunnaki",
    "title": "The Anunnaki",
    "subtitle": "From “offspring of An” to rival star houses",
-   "note": "In the tablets the word is a collective name for the great gods. As a visiting race they first appear in Sitchin in 1976. Deane splits them into factions, and The Atman Files turns them into Houses."
+   "note": "In the tablets the word is a collective name for the great gods. As a visiting race they first appear in Sitchin in 1976. Gaia repeats his dates, Deane splits them into factions, and The Atman Files turns them into Houses."
   },
   {
    "id": "sumer",
@@ -105,7 +106,7 @@
    "key": "cycle",
    "title": "The 26,000-year cycle",
    "subtitle": "A real motion turned into a deadline",
-   "note": "Precession takes about 25,772 years and has no start or end. Ra rounds it to 25,000 years, Deane gives 26,556, and both attach a harvest or ascension to its close."
+   "note": "Precession takes about 25,772 years and has no start or end. Ra rounds it to 25,000 years and Deane gives 26,556. In 2009 Deane explained the gap: three artificial speed-ups, the last of which lands on 25,772."
   },
   {
    "id": "harvest",
@@ -119,7 +120,14 @@
    "key": "contact",
    "title": "UFO names that travel",
    "subtitle": "Ashtar, Semjase, Montauk, Majestic 12",
-   "note": "Each name can be followed from its first appearance in UFO writing to its place in Deane’s books."
+   "note": "Each name can be followed from its first appearance in UFO writing to its place in Deane’s books and on Gaia."
+  },
+  {
+   "id": "maldek",
+   "key": "maldek",
+   "title": "Maldek, the planet that broke",
+   "subtitle": "Two channels, two dates",
+   "note": "Ra’s sessions of 1981 say a planet destroyed itself 705,000 years ago. On Gaia, Corey Goode says 500,000. The whole asteroid belt weighs about 3 percent of the Moon, far too little for a lost planet."
   }
  ]
 }

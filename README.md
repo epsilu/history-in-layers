@@ -1,6 +1,6 @@
 # History in layers
 
-An interactive timeline that sets fourteen accounts of the human past side by side on one scale, from 950 billion years ago to AD 4230. Every entry names its source, with a page, session, line or file number where there is one.
+An interactive timeline that sets fifteen accounts of the human past side by side on one scale, from 950 billion years ago to AD 7549. Every entry names its source, with a page, session, line or file number where there is one.
 
 An entry records what a source says. It is not a statement that the event happened. Each layer is marked as one of four kinds:
 
@@ -8,7 +8,7 @@ An entry records what a source says. It is not a statement that the event happen
 |---|---|
 | Evidence and science | Archaeology and science, Precession of the equinoxes |
 | Ancient text or tradition | Sumerian and Akkadian texts, Other ancient texts, Plato, Hopi tradition |
-| Modern claim | Theosophy, Edgar Cayce, Emerald Tablets of Thoth, Zecharia Sitchin, The Ra Material, UFO literature, Ashayana Deane |
+| Modern claim | Theosophy, Edgar Cayce, Emerald Tablets of Thoth, Zecharia Sitchin, The Ra Material, UFO literature, Gaia, Ashayana Deane |
 | Fiction | The Atman Files |
 
 All summaries are written in our own words. No text or images are copied from the books, films or readings.
@@ -69,7 +69,9 @@ Copy an existing file in `data/`, change its `id`, set `kind` to `evidence`, `tr
 ## Known limits
 
 - Near Eastern dates follow the Middle Chronology.
-- Page numbers for *Voyagers II* refer to the second edition (2002). Pages 1 to 77, 96 to 99 and 317 to 330 have been read so far.
+- Page numbers for *Voyagers II* refer to the second edition (2002). The whole book was searched for dates. Deane's scanned manuals without readable text, and *Voyagers I*, were not searched.
+- Claims that blame hidden bloodlines or groups for wars, attacks, epidemics and named disasters are left out.
+- The Gaia layer rests on public show pages, episode summaries and articles. The episodes were not watched.
 - Cayce's three dates for Atlantis follow Joscelyn Godwin's summary of the readings.
 - The date when the Emerald Tablets first appeared is disputed.
 - Hopi clans tell the story of the four worlds in different ways. This layer follows Frank Waters' 1963 book.

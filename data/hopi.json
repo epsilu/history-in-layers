@@ -52,7 +52,13 @@
     "from": -550000000.0,
     "basis": "deane-05",
     "why": "No other layer has a world ended by fire. Deane equates her destruction of Tara with the end of the First World."
-   }
+   },
+   "compare": [
+    {
+     "id": "deane-04",
+     "why": "Deane (p. 462) sets the First World on Tara, 560 to 550.75 million years ago."
+    }
+   ]
   },
   {
    "id": "hopi-s02",
@@ -66,7 +72,13 @@
     "to": -17000,
     "basis": "record-12",
     "why": "The end by ice matches the peak of the last Ice Age."
-   }
+   },
+   "compare": [
+    {
+     "id": "deane-06",
+     "why": "Deane’s Second World is the parallel Earth of 250 to 25 million years ago."
+    }
+   ]
   },
   {
    "id": "hopi-s03",
@@ -84,14 +96,26 @@
     "to": -5000,
     "basis": "record-13",
     "why": "The end by water matches the rise of the seas after the Ice Age."
-   }
+   },
+   "compare": [
+    {
+     "id": "deane-66",
+     "why": "Deane’s Third World is her First Seeding, which ends in the Electric Wars 5.5 million years ago."
+    }
+   ]
   },
   {
    "id": "hopi-s04",
    "title": "Fourth World, Tuwaqachi",
    "ref": "Waters 1963, part one",
    "url": "https://curioustaxonomy.net/home/FloodMyths/21NASW/hopi.html",
-   "text": "The present world. The clans migrate to the four directions before gathering in Arizona."
+   "text": "The present world. The clans migrate to the four directions before gathering in Arizona.",
+   "compare": [
+    {
+     "id": "deane-10",
+     "why": "Deane starts the Fourth World 3.7 million years ago. Gaia’s Hopi episode says we stand at its end."
+    }
+   ]
   }
  ]
 }

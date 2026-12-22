@@ -25,7 +25,10 @@
    "ref": "Session 10.1",
    "url": "https://www.lawofone.info/timeline.php",
    "text": "A planet between Mars and Jupiter is lost to war, and its people are caught in a knot of fear.",
-   "weight": 1
+   "weight": 1,
+   "threads": [
+    "maldek"
+   ]
   },
   {
    "id": "ra-02",
@@ -36,7 +39,8 @@
    "url": "https://www.lawofone.info/timeline.php",
    "text": "They take animal-like bodies to work off what they did.",
    "threads": [
-    "humans"
+    "humans",
+    "maldek"
    ]
   },
   {
