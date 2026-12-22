@@ -12,7 +12,7 @@
   --tradition:light-dark(#0b8f7b,#17a08b);
   --claim:light-dark(#c46a00,#c97f1e);
   --fiction:light-dark(#b0379b,#cf62c2);
-  --lab:196px;--rh:26px;--pad:clamp(16px,2.4vw,32px);
+  --lab:196px;--rh:26px;--rs:40px;--pad:clamp(16px,2.4vw,32px);
   --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 :root[data-theme="light"]{color-scheme:light}
@@ -54,12 +54,16 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 .popbox label{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 6px;border-radius:8px;cursor:pointer}
 .popbox label:hover{background:var(--surface)}
 .popbox input{width:18px;height:18px;accent-color:var(--ink);flex:none}
-.popbox small{margin-left:auto;color:var(--ink2);font-size:13px;white-space:nowrap}
+.popbox small{color:var(--ink2);font-size:13px;white-space:nowrap}
+.prow{display:flex;align-items:center;gap:4px}
+.prow label{flex:1;min-width:0;line-height:1.25}
+.prow button{border:0;background:none;padding:0 6px;min-height:44px;font-size:14px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 
 .eras{gap:6px}
 .era{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:22px;padding:0 14px;font-size:15px;white-space:nowrap}
 .era:not([aria-pressed="true"]):hover{border-color:var(--line2);background:var(--raised)}
 .legend{gap:4px 18px}
+.legend[hidden]{display:none}
 .kindbtn{display:inline-flex;gap:8px;align-items:center;min-height:44px;border:0;background:none;padding:0;font-size:15px}
 .kindbtn[aria-pressed="false"]{color:var(--ink2);text-decoration:line-through}
 .kindbtn[aria-pressed="false"] .sw{background:transparent}
@@ -103,6 +107,9 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 .lname b{display:block;font-weight:600;font-size:15px;line-height:1.25}
 .lname small{display:flex;gap:7px;align-items:center;color:var(--ink2);font-size:13px;line-height:1.3;margin-top:3px}
 .lname .sw{width:9px;height:9px}
+.lname b{position:relative;padding-right:20px}
+.go{position:absolute;right:0;top:1px;width:16px;height:16px;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lname:hover .go,.lname:focus-visible .go{stroke:var(--ink)}
 .lplot{position:relative;z-index:1;overflow:hidden;touch-action:pan-y;min-width:0}
 .ev{position:absolute;left:0;top:0;height:var(--rh);border:0;background:none;padding:0;margin:0;font-size:13px;line-height:1;white-space:nowrap;font-stretch:92%;text-align:left;cursor:pointer}
 .ev::before{content:"";position:absolute;left:-13px;top:0;width:26px;height:100%}
@@ -124,6 +131,31 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 .ev.flip span{left:auto;right:10px}
 .ev.sel i{outline:2px solid var(--ink);outline-offset:2px}
 .ev.dim{opacity:.28}
+.ev em{display:none;font-style:normal;font-weight:400;color:var(--ink2)}
+
+/* one source alone */
+.lanes.solo{display:grid;grid-template-columns:var(--lab) minmax(0,1fr)}
+.solo .lane{display:block;grid-column:2;grid-row:1;border:0}
+.solo .lname{display:none}
+.srcnav{grid-column:1;grid-row:1;position:sticky;top:59px;align-self:start;max-height:calc(100vh - 59px);overflow:auto;z-index:3;padding:6px 0 10px;cursor:default}
+.lanes.solo::before{content:"";grid-column:1;grid-row:1;border-right:1px solid var(--line);background:var(--surface);z-index:2}
+.srcnav button{display:flex;gap:9px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:7px 10px 7px var(--pad);min-height:32px;font-size:14px;line-height:1.25}
+.srcnav button:first-child{font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:40px;align-items:center}
+.srcnav button:hover{background:var(--raised)}
+.srcnav button:focus-visible{outline-offset:-2px}
+.srcnav .sw{width:9px;height:9px}
+.srcnav [aria-current]{background:var(--ink);color:var(--ground);font-weight:600}
+.srcnav [aria-current]:hover{background:var(--ink)}
+.solo .ev{height:var(--rs)}
+.solo .ev i{top:6px}
+.solo .ev.est i{top:5px}
+.solo .ev span{height:auto;top:3px;display:block;line-height:16px}
+.solo .ev em{display:block}
+.solo .ev.est.w1 span{font-weight:600;font-style:normal}
+.solo .ev.span i{top:auto;bottom:3px}
+.solo .ev.span span{height:auto;top:0}
+.solo .ev.flip span{text-align:right}
+.solo .ev.sel span{display:block;height:auto;top:0;padding:3px 8px}
 .more{position:absolute;left:0;bottom:2px;height:22px;min-width:26px;padding:0 6px;border:1px solid var(--line2);border-radius:11px;background:var(--raised);font-size:13px;line-height:1;color:var(--ink2);transform:translateX(-50%);font-variant-numeric:tabular-nums}
 .more:hover{color:var(--ink);border-color:var(--ink)}
 .more::before{content:"";position:absolute;inset:-8px -4px}
@@ -197,7 +229,7 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 .srcgrid li{margin:5px 0}
 .fail{padding:32px var(--pad)}
 
-@media (pointer:coarse){:root{--rh:32px}}
+@media (pointer:coarse){:root{--rh:32px;--rs:44px}.srcnav button{min-height:44px;align-items:center}}
 @media (max-width:1080px){
   .stage{grid-template-columns:minmax(0,1fr)}
   .panel{position:fixed;inset:auto 0 0 0;height:auto;max-height:50vh;border:0;border-top:1px solid var(--line2);border-radius:16px 16px 0 0;box-shadow:0 -10px 36px rgb(0 0 0/.24);z-index:40;padding:16px var(--pad) 24px;display:none}
@@ -214,6 +246,14 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
   .lname{border-right:0;padding:8px var(--pad) 4px;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;min-height:44px;align-content:center}
   .lname small{margin:0}
   .field select{max-width:none}
+  .lname{position:relative}
+  .lname b{position:static;padding-right:0}
+  .lname .go{right:var(--pad);top:14px}
+  .lanes.solo{grid-template-columns:minmax(0,1fr)}
+  .lanes.solo::before{display:none}
+  .solo .lane{grid-column:1;grid-row:2}
+  .srcnav{position:sticky;left:0;top:85px;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:8px var(--pad);background:var(--surface);border-bottom:1px solid var(--line);scrollbar-width:none}
+  .srcnav button,.srcnav button:first-child{width:auto;flex:none;white-space:nowrap;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;text-decoration:none;font-size:15px}
   .pop{order:1;margin-left:auto}.field{order:2}.field.grow{order:3;flex:1 1 130px}.field.th{flex:1 1 150px}
   .legend{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:0 14px}
   .kindbtn{white-space:nowrap;font-size:14px}

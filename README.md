@@ -13,6 +13,10 @@ An entry records what a source says. It is not a statement that the event happen
 
 All summaries are written in our own words. No text or images are copied from the books, films or readings.
 
+## Open one source
+
+Select a source name on the timeline to open it alone. All its events then show with their dates, on a scale stretched where that source has many events. "All sources" brings the others back. A source has its own link, for example `#source-atman` or `#source-deane`; the ids are the file names in `data/`.
+
 ## Run it
 
 There is no build step. The page loads its data with `fetch`, so it needs a web server:

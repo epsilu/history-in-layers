@@ -26,7 +26,7 @@
     <label class="field grow"><span class="vh">Search events</span><input id="q" type="search" placeholder="Search events and sources" autocomplete="off"></label>
     <label class="field th"><span class="vh">Follow one event</span><select id="threadSel"><option value="">Follow one event</option></select></label>
     <div class="pop">
-      <button type="button" id="layersBtn" class="btn" aria-expanded="false" aria-controls="layersPop">Layers <span id="layersN"></span></button>
+      <button type="button" id="layersBtn" class="btn" aria-expanded="false" aria-controls="layersPop">Sources <span id="layersN"></span></button>
       <div id="layersPop" class="popbox" hidden></div>
     </div>
   </div>
@@ -47,8 +47,9 @@
     <div class="lanes" id="lanes">
       <svg class="grid" id="grid" aria-hidden="true"></svg>
       <svg class="thread" id="threadSvg" aria-hidden="true"></svg>
+      <nav class="srcnav" id="srcnav" aria-label="Sources" hidden></nav>
     </div>
-    <p class="hint">Drag to move. Pinch, or hold Ctrl or ⌘ and scroll, to zoom. The scale is compressed: each step to the left covers far more time than the one before it. Thin lines join parallel events. Select an event to see its own.</p>
+    <p class="hint" id="hint">Select a source name to open it alone. Drag to move. Pinch, or hold Ctrl or ⌘ and scroll, to zoom. The scale is compressed: each step to the left covers far more time than the one before it. Thin lines join parallel events. Select an event to see its own.</p>
   </section>
   <section class="listv" id="listv" aria-label="List of events" hidden></section>
   <aside class="panel" id="panel" aria-label="Details" tabindex="-1"></aside>
@@ -56,7 +57,7 @@
 
 <section class="undated" id="undated" hidden>
   <h2>Stories without dates</h2>
-  <p class="intro">These three accounts give an order of events but no years. Where another layer has a matching event, the step also sits on the timeline at an estimated date, drawn with a dashed outline.</p>
+  <p class="intro">Some accounts give an order of events but no years. Where another source has a matching event, the step also sits on the timeline at an estimated date, drawn with a dashed outline.</p>
   <div id="seqs"></div>
 </section>
 
