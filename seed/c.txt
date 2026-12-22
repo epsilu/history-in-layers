@@ -1,0 +1,757 @@
+=== seed/extra.py
+import json
+E={
+'sumer':{
+1:(-313000,None,'About 315,000 years ago','record-10','The oldest known fossils of our species.'),
+2:(-5400,None,'About 5400 BC','record-17','The first shrine at Eridu, the city where the list begins.'),
+3:(-5400,-2900,'About 5400 to 2900 BC','record-17','From the first shrine at Eridu to the flood at Shuruppak. The 241,200 years are not counted.'),
+4:(-2900,None,'About 2900 BC','record-21','The flood layer at Shuruppak, the last city before the flood in the list.'),
+5:(-2900,-2700,'About 2900 to 2700 BC','sumer-01','After the Shuruppak flood and up to Enmebaragesi, the first king of Kish known from an object of his own time.'),
+6:(-2700,None,'About 2700 BC','sumer-01','Tradition makes Gilgamesh a contemporary of Enmebaragesi and his son.'),
+7:(-2700,-1800,'About 2700 to 1800 BC','sumer-12','From the first attested king to the copy of the list that ends with Isin.')},
+'hopi':{
+1:(-550e6,None,'550 million years ago','deane-05','No other layer has a world ended by fire. Deane equates her destruction of Tara with the end of the First World.'),
+2:(-24500,-17000,'About 24,500 to 17,000 BC','record-12','The end by ice matches the peak of the last Ice Age.'),
+3:(-14500,-5000,'About 14,500 to 5000 BC','record-13','The end by water matches the rise of the seas after the Ice Age.')},
+'atman':{
+1:(-18618728,None,'18.6 million years ago','theosophy-02','Blavatsky counts this number of years from the start of the age of Manu, the forefather of mankind.'),
+2:(-22340,None,'22,340 BC','deane-26','The only other account in which Thoth breaks with his own order.'),
+3:(-298000,None,'300,000 years ago','sitchin-05','The closest account of people bred as a workforce by houses of gods.'),
+4:(-2900,None,'About 2900 BC','record-21','The film names Ziusudra, king of Shuruppak. This is the real flood layer in his city.'),
+6:(-23000,None,'25,000 years ago','ra-08','The latest harvest of souls that the Ra Material places in the past.'),
+7:(-2605,-2560,'About 2600 to 2560 BC','record-23','The date the evidence gives for the largest pyramid. The way it is raised in the film matches Ra, not the evidence.'),
+8:(-3100,None,'About 3100 BC','record-18','The hearing seems to follow the loss of the fleet in File 373, so it sits just after that step.'),
+9:(-8970,None,'8970 BC','sitchin-12','The closest account of a war between two houses of gods.'),
+10:(-3500,-3100,'About 3500 to 3100 BC','record-18','The time when people first learn to write.'),
+11:(-8670,None,'8670 BC','sitchin-13','The closest account of a peace made between rival houses.'),
+12:(-2900,None,'About 2900 BC','record-21','In the Gnostic text Norea lives in the time of Noah, so she shares the date of the flood.'),
+13:(-2700,None,'About 2700 BC','sumer-01','The rebels are Gilgamesh and Enkidu. Gilgamesh is usually placed about 2700 BC.'),
+14:(-2700,None,'About 2700 BC','sumer-01','Gilgamesh is usually placed about 2700 BC, in the time of Enmebaragesi.'),
+15:(-2700,None,'About 2700 BC','sumer-01','Filmed right after the step before it, with the same two people.')},
+}
+N={'sumer':'The King List and the creation poems describe a past before any date that can be checked. The estimates take the date of the nearest find.',
+'hopi':'The worlds follow one another in order, with no dates. The estimates are ours and not part of the tradition.'}
+for l,m in E.items():
+    p=f'data/{l}.json'; d=json.load(open(p))
+    for n,(a,b,w,i,y) in m.items():
+        e={'when':w,'from':a}
+        if b is not None:e['to']=b
+        e.update(basis=i,why=y); d['sequence'][n-1]['est']=e
+    if l in N:d['sequenceNote']=N[l]
+    if l=='atman':d['sequenceNote']=d['sequenceNote'].replace(' Placed at those dates, the steps would fall out of order.',' The estimated dates put some steps out of order, which is one more sign that the story is woven from separate sources.')
+    json.dump(d,open(p,'w'),ensure_ascii=False,indent=1)
+def sub(f,prs):
+    s=open(f).read()
+    for a,b in prs:
+        assert a in s,(f,a); s=s.replace(a,b)
+    open(f,'w').write(s)
+sub('index.html',[('than the one before it.</p>','than the one before it. Thin lines join parallel events. Select an event to see its own.</p>'),
+('but no years, so they are not placed on the scale.','but no years. Where another layer has a matching event, the step also sits on the timeline at an estimated date, drawn with a dashed outline.')])
+sub('check.mjs',[('    for (const t of e.threads || [])',"    if (e.est){ compare.push([e.id, {id:e.est.basis, why:e.est.why}]); if (typeof e.est.from !== 'number' || !e.est.when) bad(e.id, 'est needs from and when'); }\n    for (const t of e.threads || [])")])
+sub('README.md',[('a short `why`.','a short `why`. If a matching event has a date, add `est` with `from`, `to`, `when`, `basis` (the id of that event) and `why`: the step then also appears on the timeline, marked as an estimate.')])
+=== style.css
+:root{
+  color-scheme:light dark;
+  --ground:light-dark(#eef2f0,#121716);
+  --surface:light-dark(#f7f9f8,#1a201f);
+  --raised:light-dark(#ffffff,#232a29);
+  --ink:light-dark(#17211f,#e8eeec);
+  --ink2:light-dark(#4c5a57,#a9b6b3);
+  --line:light-dark(#d3dbd8,#36403e);
+  --line2:light-dark(#aab6b2,#55625f);
+  --focus:light-dark(#17211f,#ffffff);
+  --evidence:light-dark(#1f55c9,#5b8af0);
+  --tradition:light-dark(#0b8f7b,#17a08b);
+  --claim:light-dark(#c46a00,#c97f1e);
+  --fiction:light-dark(#b0379b,#cf62c2);
+  --lab:196px;--rh:26px;--pad:clamp(16px,2.4vw,32px);
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.top{padding:28px var(--pad) 16px;display:grid;grid-template-columns:auto minmax(0,58ch);gap:8px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spacing:-.02em}
+.lede{color:var(--ink2);font-size:17px}
+#counts{color:var(--ink);font-weight:600}
+
+.tools{padding:0 var(--pad) 12px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn,.seg button,.field input,.field select{min-height:44px;border:1px solid var(--line);background:var(--raised);border-radius:8px;padding:0 14px;font-size:15px}
+.btn:hover,.seg button:hover,.field input:hover,.field select:hover{border-color:var(--line2)}
+.btn.sq{width:44px;padding:0;font-size:20px;line-height:1}
+.seg{display:flex}
+.seg button{border-radius:0;margin-left:-1px}
+.seg button:first-child{border-radius:8px 0 0 8px;margin:0}
+.seg button:last-child{border-radius:0 8px 8px 0}
+[aria-pressed="true"].era,.seg [aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.field{display:block;min-width:0}
+.field.grow{flex:1 1 220px}
+.field input,.field select{width:100%}
+.field select{max-width:260px}
+.pop{position:relative}
+#layersN{color:var(--ink2);font-variant-numeric:tabular-nums}
+.popbox{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(340px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:var(--raised);border:1px solid var(--line2);border-radius:12px;padding:12px;box-shadow:0 12px 32px rgb(0 0 0/.18)}
+.popbox .acts{display:flex;gap:8px;margin-bottom:6px}
+.popbox label{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 6px;border-radius:8px;cursor:pointer}
+.popbox label:hover{background:var(--surface)}
+.popbox input{width:18px;height:18px;accent-color:var(--ink);flex:none}
+.popbox small{margin-left:auto;color:var(--ink2);font-size:13px;white-space:nowrap}
+
+.eras{gap:6px}
+.era{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:22px;padding:0 14px;font-size:15px;white-space:nowrap}
+.era:not([aria-pressed="true"]):hover{border-color:var(--line2);background:var(--raised)}
+.legend{gap:4px 18px}
+.kindbtn{display:inline-flex;gap:8px;align-items:center;min-height:44px;border:0;background:none;padding:0;font-size:15px}
+.kindbtn[aria-pressed="false"]{color:var(--ink2);text-decoration:line-through}
+.kindbtn[aria-pressed="false"] .sw{background:transparent}
+.sw{width:12px;height:12px;border-radius:50%;flex:none;background:var(--k);border:2px solid var(--k);display:inline-block}
+.sw[data-k=tradition]{border-radius:3px}
+.sw[data-k=claim]{border-radius:2px;transform:rotate(45deg) scale(.85)}
+.sw[data-k=fiction]{background:transparent}
+[data-k=evidence]{--k:var(--evidence)}[data-k=tradition]{--k:var(--tradition)}[data-k=claim]{--k:var(--claim)}[data-k=fiction]{--k:var(--fiction)}
+.sw.dashed{background:transparent;border:1.5px dashed var(--ink)}
+.lsw{width:20px;height:12px;flex:none}.lsw path{fill:none;stroke:var(--ink);stroke-width:1.5}
+.kindbtn[aria-pressed="false"] .lsw{opacity:.4}
+.status{color:var(--ink2);font-size:15px}
+.status:empty{display:none}
+.status button{border:0;background:none;padding:0 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;border-block:1px solid var(--line);background:var(--surface)}
+.board,.listv{min-width:0}
+.axis{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:var(--lab) minmax(0,1fr);background:var(--surface);border-bottom:1px solid var(--line2)}
+.axlab{display:flex;gap:6px;align-items:center;padding:6px 10px 6px var(--pad)}
+.axplot{position:relative;height:58px;overflow:hidden;cursor:grab;touch-action:pan-y}
+.tick{position:absolute;bottom:0;left:0;padding:0 0 8px 6px;font-size:13px;line-height:1.2;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums;height:30px;display:flex;align-items:flex-end;border-left:1px solid var(--line2)}
+.tick.now{color:var(--ink);font-weight:600;border-color:var(--ink);height:54px;align-items:flex-start}
+.lanes{position:relative;cursor:grab;user-select:none;-webkit-user-select:none}
+.lanes.drag,.lanes.drag *{cursor:grabbing!important}
+.grid,.thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.grid,.thread{z-index:0}
+.grid line{stroke:var(--line);stroke-width:1}
+.grid line.now{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 4}
+.thread path{fill:none;stroke:var(--ink)}
+.thread .faint{stroke-width:1;opacity:.17}
+.thread .dash{stroke-dasharray:3 3;opacity:.32}
+.thread .low{opacity:.07}
+.thread .hot{stroke-width:1.5;opacity:.8}
+.thread .guide{stroke:var(--ink);stroke-width:1.5}
+.thread .band{fill:var(--ink);opacity:.07}
+.pin{position:absolute;top:4px;background:var(--ink);color:var(--ground);font-size:13px;font-weight:600;line-height:22px;padding:0 8px;white-space:nowrap;border-radius:0 5px 5px 0;z-index:2}
+.pin.r{border-radius:5px 0 0 5px}
+.lane{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--k) 5%,transparent)}
+.lname{position:relative;z-index:3;text-align:left;border:0;background:none;padding:9px 10px 9px var(--pad);display:block;border-right:1px solid var(--line);background:color-mix(in srgb,var(--k) 5%,var(--surface));touch-action:pan-y}
+.lname:hover b{text-decoration:underline;text-underline-offset:3px}
+.lname b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.lname small{display:flex;gap:7px;align-items:center;color:var(--ink2);font-size:13px;line-height:1.3;margin-top:3px}
+.lname .sw{width:9px;height:9px}
+.lplot{position:relative;z-index:1;overflow:hidden;touch-action:pan-y;min-width:0}
+.ev{position:absolute;left:0;top:0;height:var(--rh);border:0;background:none;padding:0;margin:0;font-size:13px;line-height:1;white-space:nowrap;font-stretch:92%;text-align:left;cursor:pointer}
+.ev::before{content:"";position:absolute;left:-13px;top:0;width:26px;height:100%}
+.ev i{position:absolute;left:-5px;top:calc(var(--rh)/2 - 5px);width:10px;height:10px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px var(--surface)}
+[data-k=tradition] .ev i{border-radius:2px}
+[data-k=claim] .ev i{border-radius:1px;transform:rotate(45deg) scale(.86)}
+[data-k=fiction] .ev i{background:var(--surface);border:2.5px solid var(--k)}
+.ev span{position:absolute;left:10px;top:0;height:var(--rh);display:flex;align-items:center;padding-right:4px;color:var(--ink);text-shadow:0 0 2px var(--surface),0 0 3px var(--surface),0 0 4px var(--surface)}
+.ev.w1 span{font-weight:600}
+.ev.span i{left:0;top:auto;bottom:2px;width:var(--w);height:4px;border-radius:2px;transform:none;box-shadow:none;border:0;background:var(--k)}
+.ev.span span{left:var(--sl,0px);height:calc(var(--rh) - 5px);padding-left:2px}
+.ev.est i,[data-k] .ev.est i{background:var(--surface);border:1.5px dashed var(--k);border-radius:50%;transform:none;width:12px;height:12px;left:-6px;top:calc(var(--rh)/2 - 6px)}
+.ev.est.w1 span{font-weight:400;font-style:italic}
+[data-k] .ev.est.span i{border:0;border-radius:0;width:var(--w);height:4px;left:0;top:auto;background:repeating-linear-gradient(90deg,var(--k) 0 5px,transparent 5px 9px)}
+.ev.nolab span{display:none}
+.ev:hover span,.ev:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+.ev.nolab:hover,.ev.nolab:focus-visible,.ev.sel{z-index:5}
+.ev.nolab:hover span,.ev.nolab:focus-visible span,.ev.sel span{display:flex;background:var(--raised);padding:0 8px;border-radius:5px;box-shadow:0 1px 5px rgb(0 0 0/.28);height:calc(var(--rh) - 4px);top:2px}
+.ev.flip span{left:auto;right:10px}
+.ev.sel i{outline:2px solid var(--ink);outline-offset:2px}
+.ev.dim{opacity:.28}
+.more{position:absolute;left:0;bottom:2px;height:22px;min-width:26px;padding:0 6px;border:1px solid var(--line2);border-radius:11px;background:var(--raised);font-size:13px;line-height:1;color:var(--ink2);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.more:hover{color:var(--ink);border-color:var(--ink)}
+.more::before{content:"";position:absolute;inset:-8px -4px}
+.hint{padding:10px var(--pad) 14px;color:var(--ink2);font-size:14px;max-width:78ch}
+
+.panel{border-left:1px solid var(--line);background:var(--raised);padding:20px 22px 28px;position:sticky;top:0;align-self:start;height:100vh;overflow:auto;min-width:0}
+.panel:focus{outline:none}
+.panel .bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:-6px 0 8px}
+.panel .bar button,.nav button{border:0;background:none;padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.src{display:flex;gap:8px;align-items:center;font-size:15px}
+.panel h2{font-size:25px;font-weight:650;margin:10px 0 8px;letter-spacing:-.01em}
+.when{font-size:17px;font-weight:600;font-stretch:92%}
+.panel .txt{margin:12px 0}
+.panel dl{margin:14px 0;display:grid;gap:10px;font-size:15px}
+.panel dt{color:var(--ink2);font-size:14px}
+.panel dd{margin:0}
+.panel h3{font-size:16px;font-weight:600;margin:22px 0 6px}
+.muted{color:var(--ink2)}
+.panel h3+.muted{margin-bottom:10px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:14px;border-top:1px solid var(--line)}
+.nav button:disabled{opacity:.35;cursor:default;text-decoration:none}
+.cmp,.tidx{list-style:none;margin:0;padding:0}
+.cmp button,.tidx button{width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:9px 0;min-height:44px;display:grid;gap:1px}
+.cmp button{grid-template-columns:18px 1fr;align-items:baseline}
+.cmp button .sw{width:10px;height:10px}
+.cmp button>span:nth-child(n+3){grid-column:2}
+.cmp button:hover b,.tidx button:hover b{text-decoration:underline;text-underline-offset:3px}
+.cmp b,.tidx b{font-weight:600;font-size:15px;line-height:1.3}
+.cmp span,.tidx span{font-size:14px;line-height:1.35;color:var(--ink2)}
+.cmp [aria-current=true]{background:var(--surface)}
+.close{display:none}
+@media (min-width:1081px){.field.th{display:none}}
+
+.listv{padding:0 0 24px}
+.listv h3{position:sticky;top:0;background:var(--surface);z-index:2;padding:18px var(--pad) 8px;font-size:18px;font-weight:650;border-bottom:1px solid var(--line2)}
+.item{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr) minmax(150px,210px);gap:4px 20px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px var(--pad);min-height:44px;align-items:baseline}
+.item:hover{background:var(--raised)}
+.item.sel{background:var(--raised);box-shadow:inset 0 0 0 2px var(--ink)}
+.item .d{font-size:15px;color:var(--ink2);font-stretch:92%}
+.item .t{font-weight:600}
+.item .t small{display:block;font-weight:400;font-size:14px;color:var(--ink2)}
+.item .s{display:flex;gap:8px;align-items:baseline;font-size:14px}
+.item .sw{width:10px;height:10px}
+.none{padding:32px var(--pad);color:var(--ink2)}
+
+.undated,.sources{padding:44px var(--pad) 8px}
+.undated h2,.sources h2{font-size:30px;font-weight:650;letter-spacing:-.01em}
+.intro{color:var(--ink2);margin-top:8px;max-width:64ch}
+.seq{margin-top:28px}
+.seq h3{display:flex;gap:10px;align-items:center;font-size:19px;font-weight:650}
+.seq>p{color:var(--ink2);font-size:15px;margin-top:4px;max-width:70ch}
+.steps{list-style:none;counter-reset:s;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 28px}
+.steps li{counter-increment:s;border-top:1px solid var(--line2);padding:12px 0 20px;display:grid;grid-template-columns:28px 1fr;align-content:start}
+.steps li::before{content:counter(s);color:var(--ink2);font-size:15px;font-variant-numeric:tabular-nums}
+.steps li>*{grid-column:2}
+.steps li>b{font-weight:600;grid-row:1;line-height:1.35}
+.steps p{font-size:15px;margin:4px 0}
+.steps .ref{font-size:14px;color:var(--ink2)}
+.like{margin-top:10px;font-size:14px}
+.like>span{color:var(--ink2)}
+.estd{font-size:14px}
+.steps .estd button{border:0;background:none;padding:6px 0;font-size:14px;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.steps .like p{font-size:14px;margin:0 0 6px}
+.like button{display:block;border:0;background:none;padding:6px 0 1px;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.sources{padding-bottom:56px}
+.srcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 40px;margin-top:16px}
+.srcgrid article{border-top:1px solid var(--line2);padding:16px 0 26px;font-size:15px}
+.srcgrid h3{display:flex;gap:9px;align-items:center;font-size:18px;font-weight:650}
+.srcgrid p{margin-top:6px}
+.srcgrid ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.srcgrid li{margin:5px 0}
+.fail{padding:32px var(--pad)}
+
+@media (pointer:coarse){:root{--rh:32px}}
+@media (max-width:1080px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .panel{position:fixed;inset:auto 0 0 0;height:auto;max-height:50vh;border:0;border-top:1px solid var(--line2);border-radius:16px 16px 0 0;box-shadow:0 -10px 36px rgb(0 0 0/.24);z-index:40;padding:16px var(--pad) 24px;display:none}
+  .panel.open{display:block}
+  .close{display:inline-block}
+}
+@media (max-width:760px){
+  .top{grid-template-columns:minmax(0,1fr);padding-top:20px}
+  .lede{font-size:16px}
+  .axis,.lane{grid-template-columns:minmax(0,1fr)}
+  .axlab{position:absolute;right:0;top:0;z-index:2;padding:4px 8px}
+  .axplot{height:84px}
+  .tick.now{height:34px;align-items:flex-end;font-weight:600}
+  .lname{border-right:0;padding:8px var(--pad) 4px;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;min-height:44px;align-content:center}
+  .lname small{margin:0}
+  .field select{max-width:none}
+  .pop{order:1;margin-left:auto}.field{order:2}.field.grow{order:3;flex:1 1 130px}.field.th{flex:1 1 150px}
+  .legend{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:0 14px}
+  .kindbtn{white-space:nowrap;font-size:14px}
+  .eras{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scrollbar-width:none}
+  .item{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+=== app.js
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KINDS = {
+  evidence:  {name:'Evidence and science', one:'Evidence', note:'Rests on finds and measurements that others can check.'},
+  tradition: {name:'Ancient text or tradition', one:'Ancient text or tradition', note:'Shows what people told or wrote. The story itself need not have happened.'},
+  claim:     {name:'Modern claim', one:'Modern claim', note:'Known only from this source. No independent evidence supports it.'},
+  fiction:   {name:'Fiction', one:'Fiction', note:'Presented by its maker as an AI-generated story.'}
+};
+const NOW = 2026, C = 60;
+const uOf = y => { const a = NOW - y; return -Math.sign(a) * Math.log10(1 + Math.abs(a) / C); };
+const yOf = u => { const a = C * (Math.pow(10, Math.abs(u)) - 1); return NOW + Math.sign(u) * a; };
+const ERAS = [
+  ['Everything', -950e9, 4230], ['Before humans', -950e9, -1e6], ['First humans', -900000, -30000],
+  ['Ice Age and Atlantis', -62000, -6500], ['Sumer and Egypt', -4300, -1000],
+  ['After AD 1', -60, 1900], ['Since 1850', 1850, 2032], ['Forecasts', 1990, 4400]
+];
+const GROUPS = [[-Infinity,'Before 1 million years ago'],[-999999,'1 million to 50,000 years ago'],[-48000,'50,000 to 10,000 BC'],[-9999,'10,000 to 3000 BC'],[-2999,'3000 BC to AD 1'],[1,'AD 1 to 1800'],[1801,'1800 to today'],[NOW + 1,'Still to come']];
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const narrow = matchMedia('(max-width:1080px)');
+
+let LAYERS = [], EV = [], THREADS = [], byId = {}, LANE = {}, ECHO = {};
+const S = {view:'timeline', u0:0, u1:1, hidden:new Set(), thread:null, hover:null, event:null, layer:null, q:'', lines:true, est:true};
+const UMIN = uOf(-950e9) - .35, UMAX = uOf(4230) + .5, DMIN = .05;
+
+const link = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+const sw = k => `<span class="sw" data-k="${k}"></span>`;
+const visible = l => !S.hidden.has(l.id);
+const shown = e => visible(e.layer) && (S.est || !e.est);
+const when = e => e.est ? 'Estimated: ' + e.when.replace(/^About/, 'about') : e.when;
+const activeThread = () => S.hover || S.thread;
+function matches(e){
+  const t = activeThread();
+  if (t && !(e.threads || []).includes(t)) return false;
+  return !S.q || e.hay.includes(S.q);
+}
+
+/* ---------- drawing ---------- */
+let W = 800, raf = 0, ctx = document.createElement('canvas').getContext('2d');
+const draw = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
+const px = u => (u - S.u0) / (S.u1 - S.u0) * W;
+
+function measure(){
+  for (const e of EV){
+    ctx.font = `${e.weight === 1 ? 600 : 400} 13px Archivo, system-ui, sans-serif`;
+    e.lw = ctx.measureText(e.title).width * (document.fonts?.check?.('13px Archivo') ? .97 : 1) + 18;
+  }
+}
+function buildLanes(){
+  const root = $('#lanes');
+  root.querySelectorAll('.lane').forEach(n => n.remove());
+  for (const l of LAYERS){
+    const d = document.createElement('div');
+    d.className = 'lane'; d.dataset.k = l.kind;
+    d.innerHTML = `<button type="button" class="lname" data-layer="${l.id}"><b>${esc(l.name)}</b><small>${sw(l.kind)}${esc(l.written)}</small></button><div class="lplot"></div>`;
+    const plot = d.lastChild;
+    for (const e of l.events){
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.ev = e.id; b.className = 'ev' + (e.weight === 1 ? ' w1' : '') + (e.est ? ' est' : '');
+      b.setAttribute('aria-label', `${e.title}. ${when(e)}. ${l.name}.`);
+      b.innerHTML = `<i></i><span>${esc(e.title)}</span>`;
+      e.el = b; plot.append(b);
+    }
+    LANE[l.id] = {row:d, plot, more:[]};
+    root.append(d);
+  }
+}
+const rowsFor = l => l.events.length > 30 ? 4 : l.events.length > 12 ? 3 : 2;
+
+function paint(){
+  if (S.view !== 'timeline') return;
+  W = $('#axplot').clientWidth || W;
+  const RH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rh')) || 26;
+  const filtering = !!(activeThread() || S.q);
+  for (const l of LAYERS){
+    const L = LANE[l.id]; L.row.hidden = !visible(l);
+    if (L.row.hidden) continue;
+    const R = rowsFor(l), strip = l.events.length > 2 ? 24 : 0;
+    L.plot.style.height = R * RH + strip + 10 + 'px';
+    const occ = Array.from({length:R}, () => []);
+    const free = (r, a, b) => occ[r].every(o => b <= o[0] || a >= o[1]);
+    const todo = [];
+    for (const e of l.events){
+      e.pos = e.at = null;
+      if (!shown(e)){ e.el.hidden = true; continue; }
+      const x0 = px(e.u0), x1 = px(e.u1);
+      if (x1 < -4 || x0 > W + 4){ e.el.hidden = true; continue; }
+      e.x0 = x0; e.x1 = x1; e.isSpan = x1 - x0 >= 14;
+      e.hit = !filtering || matches(e);
+      todo.push(e);
+    }
+    todo.sort((a, b) => (b.id === S.event) - (a.id === S.event) || b.hit - a.hit || a.weight - b.weight || a.x0 - b.x0);
+    const over = [];
+    const put = (e, r, lab, flip) => {
+      e.pos = {r, y:5 + r * RH}; e.at = [Math.max(e.x0, 0), e.pos.y + (e.isSpan ? RH - 4 : RH / 2)]; e.el.hidden = false;
+      const c = e.el.classList;
+      c.toggle('span', e.isSpan); c.toggle('nolab', !lab); c.toggle('flip', !!flip);
+      c.toggle('dim', filtering && !e.hit); c.toggle('sel', e.id === S.event);
+      const left = e.isSpan ? Math.max(e.x0, -6) : e.x0;
+      e.el.style.transform = `translate(${left.toFixed(1)}px,${e.pos.y}px)`;
+      if (e.isSpan){
+        const w = Math.min(e.x1, W + 6) - left;
+        e.el.style.width = w + 'px'; e.el.style.setProperty('--w', w + 'px');
+        e.el.style.setProperty('--sl', (left < 4 ? 4 - left : 0) + 'px');
+      } else e.el.style.width = '';
+    };
+    for (const e of todo){
+      let done = false;
+      if (e.hit){
+        const a = Math.max(e.x0, e.isSpan ? 0 : -10);
+        for (let r = 0; r < R && !done; r++){
+          const s = e.isSpan ? a - 3 : e.x0 - 8, t = Math.max(e.isSpan ? e.x1 : e.x0 + 8, a + e.lw) + 6;
+          if (a + e.lw <= W && free(r, s, t)){ occ[r].push([s, t]); put(e, r, true); done = true; }
+          else if (!e.isSpan && a + e.lw > W && e.x0 - e.lw > 0 && free(r, e.x0 - e.lw - 6, e.x0 + 8)){ occ[r].push([e.x0 - e.lw - 6, e.x0 + 8]); put(e, r, true, true); done = true; }
+        }
+      }
+      for (let r = 0; r < R && !done; r++){
+        const s = e.x0 - 8, t = Math.max(e.x1, e.x0 + 8) + 2;
+        if (free(r, s, t)){ occ[r].push([s, t]); put(e, r, false, e.x0 + e.lw > W); done = true; }
+      }
+      if (!done){ e.el.hidden = true; if (e.hit) over.push(e); }
+    }
+    // events with no room are counted, not dropped
+    const bins = [];
+    over.sort((a, b) => a.x0 - b.x0).forEach(e => {
+      const x = Math.min(Math.max(e.x0, 16), W - 16), b = bins[bins.length - 1];
+      if (b && x - b.x < 40){ b.list.push(e); } else bins.push({x, list:[e]});
+    });
+    while (L.more.length < bins.length){ const m = document.createElement('button'); m.type = 'button'; m.className = 'more'; L.plot.append(m); L.more.push(m); }
+    L.more.forEach((m, i) => {
+      const b = bins[i]; m.hidden = !b; if (!b) return;
+      for (const e of b.list) e.at = [b.x, L.plot.clientHeight - 13];
+      m.textContent = '+' + b.list.length; m.style.left = b.x + 'px'; m._list = b.list;
+      m.setAttribute('aria-label', `${b.list.length} more in ${l.name}. Zoom in.`);
+    });
+  }
+  axis(); lines();
+}
+function fmtTick(y){
+  if (y === NOW) return 'Today';
+  if (y > 0) return y < 1000 ? 'AD ' + y : String(y);
+  const a = -y;
+  if (a >= 1e12) return (a / 1e12).toLocaleString('en') + ' trillion years ago';
+  if (a >= 1e9) return (a / 1e9).toLocaleString('en') + ' billion years ago';
+  if (a >= 1e6) return (a / 1e6).toLocaleString('en') + ' million years ago';
+  return (a >= 10000 ? a.toLocaleString('en') : a) + ' BC';
+}
+function axis(){
+  const out = [], y0 = yOf(S.u0), y1 = yOf(S.u1);
+  const tryAdd = y => {
+    if (y < y0 || y > y1 || y === 0) return;
+    const x = px(uOf(y)), t = fmtTick(y), w = t.length * 7 + 18;
+    if (out.some(o => x < o.x + o.w && o.x < x + w)) return;
+    if (x + w > W + 6) return;
+    out.push({x, w, y, t});
+  };
+  tryAdd(NOW);
+  for (const m of [1, 5, 2]) for (const n of [12, 9, 6, 4, 11, 10, 8, 7, 5, 3]) tryAdd(-m * 10 ** n);
+  for (const y of [1000, 1, 1500, 3000, 4000, 1800, 1900]) tryAdd(y);
+  const K = W / ((S.u1 - S.u0) * Math.LN10 * 90);
+  for (let n = 9; n >= 0; n--) for (const m of [5, 2, 1]){
+    const s = m * 10 ** n, reach = s * K - C; if (reach <= 0) continue;
+    const a = Math.max(y0, NOW - reach), b = Math.min(y1, NOW + reach);
+    let i = 0; for (let y = Math.ceil(a / s) * s; y <= b && i < 200; y += s, i++) tryAdd(y);
+  }
+  $('#axplot').innerHTML = out.map(o => `<div class="tick${o.y === NOW ? ' now' : ''}" style="transform:translateX(${o.x.toFixed(1)}px)">${o.t}</div>`).join('');
+  const off = LANE[LAYERS[0].id] ? firstPlot().offsetLeft : 0;
+  $('#grid').innerHTML = out.map(o => `<line${o.y === NOW ? ' class="now"' : ''} x1="${(off + o.x).toFixed(1)}" x2="${(off + o.x).toFixed(1)}" y1="0" y2="100%"/>`).join('');
+}
+const firstPlot = () => (LAYERS.map(l => LANE[l.id]).find(L => !L.row.hidden) || LANE[LAYERS[0].id]).plot;
+// thin lines join parallel events; the ones that belong to the selection are drawn stronger
+function lines(){
+  const svg = $('#threadSvg'), t = activeThread(), sel = byId[S.event];
+  const at = e => e && e.at && shown(e) ? [LANE[e.layer.id].plot.offsetLeft + e.at[0], LANE[e.layer.id].plot.offsetTop + e.at[1]] : null;
+  const curve = (a, b) => { const y = (a[1] + b[1]) / 2; return `M${a.map(n => n.toFixed(1)).join(' ')}C${a[0].toFixed(1)} ${y.toFixed(1)} ${b[0].toFixed(1)} ${y.toFixed(1)} ${b.map(n => n.toFixed(1)).join(' ')}`; };
+  const join = (a, b) => { a = at(a); b = at(b); return a && b ? curve(a, b) : ''; };
+  const chain = (k, seen) => {
+    let d = '', prev = null;
+    for (const l of LAYERS){
+      let es = l.events.filter(e => (e.threads || []).includes(k) && at(e) && (!seen || e.pos)); if (!es.length) continue;
+      const w = Math.min(...es.map(e => e.weight)); es = es.filter(e => e.weight === w).sort((a, b) => a.u0 - b.u0);
+      if (prev) for (const e of es) d += join(prev, e);
+      prev = es[es.length - 1];
+    }
+    return d;
+  };
+  let faint = '', dash = '', hot = '';
+  if (S.lines && !S.q && !t){
+    for (const k of THREADS) faint += chain(k.key, true);
+    for (const e of EV) if (e.est && e.pos && byId[e.est.basis].pos) dash += join(e, byId[e.est.basis]);
+  }
+  if (t) hot = chain(t);
+  else if (sel){
+    const to = new Set((sel.threads || []).flatMap(k => nearest(k, sel)));
+    if (sel.est) to.add(byId[sel.est.basis]);
+    for (const e of EV) if (e.est && e.est.basis === sel.id) to.add(e);
+    for (const e of to) hot += join(sel, e);
+  }
+  // vertical guide at the date of the selected event, through every layer
+  let guide = '';
+  if (sel && shown(sel)){
+    const off = firstPlot().offsetLeft, a = px(sel.u0), b = px(sel.u1);
+    if (b >= 0 && a <= W){
+      const x0 = off + Math.max(a, 0), x1 = off + Math.min(b, W);
+      if (x1 - x0 > 3) guide += `<rect class="band" x="${x0.toFixed(1)}" width="${(x1 - x0).toFixed(1)}" y="0" height="100%"/>`;
+      if (a >= 0) guide += `<line class="guide" x1="${x0.toFixed(1)}" x2="${x0.toFixed(1)}" y1="0" y2="100%"/>`;
+      const right = a > W * .6;
+      $('#axplot').insertAdjacentHTML('beforeend', `<div class="pin${right ? ' r' : ''}" style="${right ? `right:${(W - Math.max(a, 0)).toFixed(1)}px` : `left:${Math.max(a, 0).toFixed(1)}px`}">${esc(sel.when)}</div>`);
+    }
+  }
+  svg.innerHTML = guide + `<path class="faint${sel ? ' low' : ''}" d="${faint}"/><path class="faint dash${sel ? ' low' : ''}" d="${dash}"/><path class="hot" d="${hot}"/>`;
+}
+
+/* ---------- moving ---------- */
+let tween = 0;
+function setView(a, b, anim){
+  let d = Math.min(Math.max(b - a, DMIN), UMAX - UMIN), m = (a + b) / 2;
+  a = m - d / 2; b = m + d / 2;
+  if (a < UMIN){ a = UMIN; b = a + d; } if (b > UMAX){ b = UMAX; a = b - d; }
+  cancelAnimationFrame(tween);
+  if (!anim || reduced.matches || S.view !== 'timeline'){ S.u0 = a; S.u1 = b; eras(); draw(); return; }
+  const s0 = S.u0, s1 = S.u1, t0 = performance.now();
+  const step = t => {
+    const p = Math.min((t - t0) / 380, 1), k = 1 - Math.pow(1 - p, 3);
+    S.u0 = s0 + (a - s0) * k; S.u1 = s1 + (b - s1) * k; draw();
+    if (p < 1) tween = requestAnimationFrame(step); else eras();
+  };
+  tween = requestAnimationFrame(step);
+}
+const zoomAt = (f, x, anim) => { const c = S.u0 + (S.u1 - S.u0) * x, d = (S.u1 - S.u0) * f; setView(c - d * x, c + d * (1 - x), anim); };
+function fit(list, pad = .12, min = .35){
+  if (!list.length) return;
+  let a = Math.min(...list.map(e => e.u0)), b = Math.max(...list.map(e => e.u1)), d = Math.max(b - a, min);
+  const m = (a + b) / 2; setView(m - d * (.5 + pad), m + d * (.5 + pad * 2), true);
+}
+function reveal(e){
+  if (S.view !== 'timeline') return;
+  const x = px(e.u0); draw();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const d = S.u1 - S.u0;
+    if (x < 10 || x > W * .9 || e.el.hidden) setView(e.u0 - Math.min(d, 1.4) * .4, e.u0 + Math.min(d, 1.4) * .6, true);
+    const r = LANE[e.layer.id].row.getBoundingClientRect(), bottom = narrow.matches ? innerHeight * .4 : innerHeight;
+    if (r.top < 60 || r.bottom > bottom) window.scrollBy({top:r.top - Math.min(140, bottom / 3), behavior:reduced.matches ? 'auto' : 'smooth'});
+  }));
+}
+
+/* ---------- controls ---------- */
+function eras(){
+  $('#eras').innerHTML = ERAS.map((e, i) => {
+    const [a, b] = eraRange(i), on = Math.abs(a - S.u0) < .02 && Math.abs(b - S.u1) < .02;
+    return `<button type="button" class="era" data-era="${i}" aria-pressed="${on}">${e[0]}</button>`;
+  }).join('');
+}
+function eraRange(i){
+  if (!i) return [UMIN, UMAX];
+  let a = uOf(ERAS[i][1]), b = uOf(ERAS[i][2]); const d = b - a; a = Math.max(a - d * .03, UMIN); b = Math.min(b + d * .03, UMAX); return [a, b];
+}
+function legend(){
+  $('#legend').innerHTML = Object.entries(KINDS).map(([k, v]) => {
+    const on = LAYERS.some(l => l.kind === k && visible(l));
+    return `<button type="button" class="kindbtn" data-kind="${k}" aria-pressed="${on}">${sw(k)}${v.name}</button>`;
+  }).join('') + `<button type="button" class="kindbtn" data-flag="est" aria-pressed="${S.est}"><span class="sw dashed"></span>Estimated date</button><button type="button" class="kindbtn" data-flag="lines" aria-pressed="${S.lines}"><svg class="lsw" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1C1 8 19 4 19 11"/></svg>Lines between parallels</button>`;
+  const n = LAYERS.filter(visible).length;
+  $('#layersN').textContent = n === LAYERS.length ? '' : `${n} of ${LAYERS.length}`;
+  $('#layersPop').innerHTML = `<div class="acts"><button type="button" class="btn" data-all="1">Show all</button><button type="button" class="btn" data-all="0">Hide all</button></div>` +
+    LAYERS.map(l => `<label>${`<input type="checkbox" data-tog="${l.id}"${visible(l) ? ' checked' : ''}>`}${sw(l.kind)}${esc(l.name)}<small>${l.events.filter(e => !e.est).length + (l.sequence || []).length}</small></label>`).join('');
+}
+function status(){
+  const el = $('#status'), n = LAYERS.filter(visible).length;
+  if (!n){ el.innerHTML = 'All layers are hidden. <button type="button" data-all="1">Show all layers</button>'; return; }
+  if (S.q){
+    const m = EV.filter(e => shown(e) && matches(e)).length;
+    el.innerHTML = (m ? `${m} ${m === 1 ? 'event matches' : 'events match'} “${esc($('#q').value.trim())}”` : `No event matches “${esc($('#q').value.trim())}”`) + ' <button type="button" data-clear="1">Clear search</button>';
+  } else el.textContent = '';
+}
+function refresh(){ legend(); status(); draw(); if (S.view === 'list') list(); }
+
+/* ---------- list ---------- */
+function list(){
+  const es = EV.filter(e => shown(e) && matches(e)).sort((a, b) => a.from - b.from);
+  let html = '', g = -1;
+  for (const e of es){
+    let i = GROUPS.length - 1; while (i > 0 && e.from < GROUPS[i][0]) i--;
+    if (i !== g){ g = i; html += `<h3>${GROUPS[i][1]}</h3>`; }
+    html += `<button type="button" class="item${e.id === S.event ? ' sel' : ''}" data-ev="${e.id}"><span class="d">${esc(when(e))}</span><span class="t">${esc(e.title)}<small>${esc(e.ref)}</small></span><span class="s">${sw(e.layer.kind)}${esc(e.layer.name)}</span></button>`;
+  }
+  $('#listv').innerHTML = html || '<p class="none">Nothing to list. Clear the search or show more layers.</p>';
+}
+
+/* ---------- panel ---------- */
+const row = (e, cur) => `<li><button type="button" data-ev="${e.id}"${cur ? ' aria-current="true"' : ''}>${sw(e.layer.kind)}<b>${esc(e.title)}</b><span>${esc(when(e))}</span><span>${esc(e.layer.name)}, ${esc(e.ref)}</span></button></li>`;
+const basis = e => { const b = byId[e.est.basis]; return `<h3>How this date was estimated</h3><p class="muted">The source gives no date. ${esc(e.est.why)}</p><ul class="cmp">${row(b)}</ul>`; };
+// what the other layers place closest to the same date
+const around = e => {
+  const es = LAYERS.filter(l => l !== e.layer && visible(l)).map(l => l.events.filter(x => shown(x) && x.u1 - x.u0 < .6).map(x => [x, x.u0 <= e.u1 && x.u1 >= e.u0 ? 0 : Math.min(Math.abs(x.u0 - e.u1), Math.abs(x.u1 - e.u0))]).sort((a, b) => a[1] - b[1])[0])
+    .filter(x => x && x[1] < .12).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]).sort((a, b) => a.from - b.from);
+  return es.length ? `<h3>Around the same time</h3><ul class="cmp">${es.map(x => row(x)).join('')}</ul>` : '';
+};
+const echoes = e => ECHO[e.id] ? `<h3>Echoed in a story without dates</h3><ul>${ECHO[e.id].map(([l, s, w]) => `<li>${esc(l.name)}, ${esc(s.ref)}: ${esc(s.title)}. <span class="muted">${esc(w)}</span></li>`).join('')}</ul>` : '';
+const inThread = k => EV.filter(e => (e.threads || []).includes(k) && (S.est || !e.est)).sort((a, b) => a.from - b.from);
+// one entry per other layer: the one closest in time
+const nearest = (k, e) => LAYERS.filter(l => l !== e.layer).map(l => l.events.filter(x => (x.threads || []).includes(k) && (S.est || !x.est)).sort((a, b) => Math.abs(a.u0 - e.u0) - Math.abs(b.u0 - e.u0))[0]).filter(Boolean).sort((a, b) => a.from - b.from);
+const bar = back => `<div class="bar">${back ? '<button type="button" data-home="1">All threads</button>' : '<span></span>'}<button type="button" class="close" data-close="1">Close</button></div>`;
+function panel(open){
+  const p = $('#panel'); let h;
+  if (S.event){
+    const e = byId[S.event], l = e.layer, i = l.events.indexOf(e), ts = (e.threads || []).map(k => THREADS.find(t => t.key === k));
+    h = bar(true) + `<div class="src">${sw(l.kind)}<span>${esc(l.name)}</span></div><h2>${esc(e.title)}</h2><p class="when">${esc(when(e))}</p><p class="txt">${esc(e.text)}</p>${e.est ? basis(e) : ''}
+    <dl><div><dt>Where it says so</dt><dd>${link(e.ref, e.url)}</dd></div><div><dt>Kind of source</dt><dd>${KINDS[l.kind].one}. ${KINDS[l.kind].note}</dd></div></dl>` + around(e) + echoes(e) +
+    ts.map(t => { const rs = nearest(t.key, e); return rs.length ? `<h3>${esc(t.title)} in other layers</h3><ul class="cmp">${rs.map(x => row(x)).join('')}</ul>${`<p><button type="button" class="btn" data-thread="${t.key}">Follow this thread</button></p>`}` : ''; }).join('') +
+    `<div class="nav"><button type="button" data-ev="${l.events[i - 1]?.id || ''}"${i ? '' : ' disabled'}>Earlier in this layer</button><button type="button" data-ev="${l.events[i + 1]?.id || ''}"${l.events[i + 1] ? '' : ' disabled'}>Later</button></div>`;
+  } else if (S.layer){
+    const l = LAYERS.find(x => x.id === S.layer);
+    h = bar(true) + `<div class="src">${sw(l.kind)}<span>${KINDS[l.kind].one}</span></div><h2>${esc(l.name)}</h2><p class="when">${esc(l.written)}</p><p class="muted">${esc(l.by)}</p><p class="txt">${esc(l.about)}</p><p class="txt muted">${esc(l.limits)}</p>
+    <p class="row"><button type="button" class="btn" data-only="${l.id}">Show only this layer</button><button type="button" class="btn" data-hide="${l.id}">Hide</button></p>
+    <h3>Sources</h3><ul>${l.sources.map(s => `<li>${link(s[0], s[1])}</li>`).join('')}</ul>
+    <h3>Events</h3><ul class="cmp">${l.events.map(x => row(x)).join('')}</ul>`;
+  } else if (S.thread){
+    const t = THREADS.find(x => x.key === S.thread), es = inThread(t.key);
+    const sq = LAYERS.flatMap(l => (l.sequence || []).filter(s => (s.threads || []).includes(t.key) && !(s.est && S.est)).map(s => [l, s]));
+    h = bar(true) + `<h2>${esc(t.title)}</h2><p class="when">${esc(t.subtitle)}</p><p class="txt">${esc(t.note)}</p><ul class="cmp">${es.map(x => row(x)).join('')}</ul>` +
+      (sq.length ? `<h3>Told without a date</h3><ul>${sq.map(([l, s]) => `<li>${esc(s.title)}. <span class="muted">${esc(l.name)}, ${esc(s.ref)}</span></li>`).join('')}</ul>` : '');
+  } else {
+    h = `<div class="bar"><h2 style="margin:0">Follow one event</h2><button type="button" class="close" data-close="1">Close</button></div><p class="muted txt" style="margin-top:0">The same event returns in layer after layer with a new date and a new cause.</p><ul class="tidx">${THREADS.map(t => `<li><button type="button" data-thread="${t.key}"><b>${esc(t.title)}</b><span>${esc(t.subtitle)}</span></button></li>`).join('')}</ul>`;
+  }
+  p.innerHTML = h; p.scrollTop = 0; p.classList.toggle('open', !!open);
+}
+function pick(id, from){
+  const e = byId[id]; if (!e) return;
+  S.event = id; S.layer = null; S.hover = null;
+  if (e.est && !S.est){ S.est = true; legend(); }
+  if (S.hidden.has(e.layer.id)){ S.hidden.delete(e.layer.id); legend(); }
+  if (S.thread && !(e.threads || []).includes(S.thread)) setThread(null);
+  panel(true); hash();
+  if (S.view === 'list'){ document.querySelectorAll('.item').forEach(n => n.classList.toggle('sel', n.dataset.ev === id)); }
+  else if (from === 'plot') draw(); else reveal(e);
+}
+function setThread(k){ S.thread = k || null; $('#threadSel').value = k || ''; }
+function follow(k){
+  setThread(k); S.event = S.layer = S.hover = null; S.q = ''; $('#q').value = '';
+  panel(!!k); hash(); status();
+  if (S.view === 'list') list(); else if (k){ fit(inThread(k).filter(e => visible(e.layer))); if (narrow.matches) $('#stage').scrollIntoView(); } else draw();
+}
+function home(){ setThread(null); S.event = S.layer = null; panel(!narrow.matches); hash(); refresh(); }
+function hash(){ try { history.replaceState(null, '', S.event ? '#' + S.event : S.thread ? '#' + THREADS.find(t => t.key === S.thread).id : location.pathname + location.search); } catch {} }
+function setMode(v){
+  S.view = v; $('#board').hidden = v !== 'timeline'; $('#listv').hidden = v !== 'list'; $('#eras').hidden = v !== 'timeline';
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  if (v === 'list') list(); else draw();
+}
+
+/* ---------- lower sections ---------- */
+const compare = s => s.compare ? `<div class="like"><span>Compare with</span>${s.compare.map(c => `<p><button type="button" data-ev="${c.id}">${esc(byId[c.id].title)}</button>${esc(byId[c.id].when)}. ${esc(c.why)}</p>`).join('')}</div>` : '';
+function lower(){
+  $('#seqs').innerHTML = LAYERS.filter(l => l.sequence).map(l => `<div class="seq"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.sequenceNote)}</p><ol class="steps">${l.sequence.map(s => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><p class="ref">${link(s.ref, s.url)}</p>${s.est ? `<p class="estd"><button type="button" data-ev="${s.id}">Estimated: ${esc(s.est.when.replace(/^About/, 'about'))}</button></p>` : ''}${compare(s)}</li>`).join('')}</ol></div>`).join('');
+  $('#srcs').innerHTML = LAYERS.map(l => `<article><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.about)}</p><p class="muted">${esc(l.limits)}</p><ul>${l.sources.map(s => `<li>${link(s[0], s[1])}</li>`).join('')}</ul></article>`).join('');
+  $('#undated').hidden = $('#sources').hidden = false;
+}
+
+/* ---------- input ---------- */
+let suppress = false;
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); const pop = $('#layersPop');
+  if (!ev.target.closest('.pop') && !pop.hidden){ pop.hidden = true; $('#layersBtn').setAttribute('aria-expanded', 'false'); }
+  if (!b) return;
+  if (suppress && b.closest('.lanes')) return;
+  const d = b.dataset;
+  if (b.classList.contains('more')){
+    const l = b._list, a = Math.min(...l.map(e => e.u0)), z = Math.max(...l.map(e => e.u0));
+    if (S.u1 - S.u0 <= DMIN * 1.5) pick(l[0].id); else { const w = Math.max((z - a) * 1.6, Math.min((S.u1 - S.u0) / 4, .5), DMIN), m = (a + z) / 2; setView(m - w / 2, m + w / 2, true); }
+  }
+  else if (d.ev) pick(d.ev, b.closest('.lplot') ? 'plot' : '');
+  else if (d.layer){ S.layer = d.layer; S.event = null; panel(true); draw(); }
+  else if (d.thread) follow(d.thread);
+  else if (d.home) home();
+  else if (d.close){ $('#panel').classList.remove('open'); S.event = null; draw(); }
+  else if (d.era !== undefined) setView(...eraRange(+d.era), true);
+  else if (d.view) setMode(d.view);
+  else if (d.kind){ const ls = LAYERS.filter(l => l.kind === d.kind), on = ls.some(visible); ls.forEach(l => on ? S.hidden.add(l.id) : S.hidden.delete(l.id)); refresh(); }
+  else if (d.flag){ S[d.flag] = !S[d.flag]; refresh(); }
+  else if (d.all !== undefined){ S.hidden = d.all === '1' ? new Set() : new Set(LAYERS.map(l => l.id)); refresh(); }
+  else if (d.only){ S.hidden = new Set(LAYERS.filter(l => l.id !== d.only).map(l => l.id)); refresh(); fit(LAYERS.find(l => l.id === d.only).events); }
+  else if (d.hide){ S.hidden.add(d.hide); home(); }
+  else if (d.clear){ $('#q').value = ''; S.q = ''; refresh(); $('#q').focus(); }
+  else if (b.id === 'zin') zoomAt(.5, .5, true);
+  else if (b.id === 'zout') zoomAt(2, .5, true);
+  else if (b.id === 'layersBtn'){ pop.hidden = !pop.hidden; b.setAttribute('aria-expanded', String(!pop.hidden)); }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.dataset.tog){ t.checked ? S.hidden.delete(t.dataset.tog) : S.hidden.add(t.dataset.tog); const id = t.dataset.tog; refresh(); document.querySelector(`[data-tog="${id}"]`)?.focus(); }
+  else if (t.id === 'threadSel') t.value ? follow(t.value) : home();
+});
+document.addEventListener('pointerover', ev => {
+  if (ev.pointerType !== 'mouse' || S.view !== 'timeline') return;
+  const b = ev.target.closest('.tidx [data-thread]'), k = b ? b.dataset.thread : null;
+  if (k !== S.hover){ S.hover = k; draw(); }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape'){
+    if (!$('#layersPop').hidden){ $('#layersPop').hidden = true; $('#layersBtn').setAttribute('aria-expanded', 'false'); $('#layersBtn').focus(); }
+    else if (S.event || S.layer || S.thread) home();
+  }
+});
+function bind(){
+  let t; $('#q').addEventListener('input', ev => { clearTimeout(t); t = setTimeout(() => {
+    S.q = ev.target.value.trim().toLowerCase(); if (S.q && S.thread) setThread(null); S.event = null; refresh();
+    const m = S.q ? EV.filter(e => shown(e) && matches(e)) : []; if (m.length && S.view === 'timeline') fit(m);
+  }, 180); });
+  $('#axplot').addEventListener('keydown', ev => {
+    const d = (S.u1 - S.u0) * .15;
+    if (ev.key === 'ArrowLeft') setView(S.u0 - d, S.u1 - d); else if (ev.key === 'ArrowRight') setView(S.u0 + d, S.u1 + d);
+    else if (ev.key === '+' || ev.key === '=') zoomAt(.7, .5, true); else if (ev.key === '-') zoomAt(1.4, .5, true); else return;
+    ev.preventDefault();
+  });
+  const at = x => { const r = $('#axplot').getBoundingClientRect(); return Math.min(Math.max((x - r.left) / r.width, 0), 1); };
+  for (const el of [$('#lanes'), $('#axplot')]){
+    const pts = new Map(); let start = null;
+    el.addEventListener('wheel', ev => {
+      if (ev.ctrlKey || ev.metaKey){ ev.preventDefault(); zoomAt(Math.exp(Math.max(-60, Math.min(60, ev.deltaY)) * .008), at(ev.clientX)); }
+      else if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)){ ev.preventDefault(); const d = ev.deltaX / W * (S.u1 - S.u0); setView(S.u0 + d, S.u1 + d); }
+    }, {passive:false});
+    el.addEventListener('pointerdown', ev => {
+      if (ev.button || ev.target.closest('.lname')) return;
+      pts.set(ev.pointerId, ev.clientX); suppress = false; grab();
+    });
+    const grab = () => { const xs = [...pts.values()]; start = {xs, u0:S.u0, u1:S.u1, moved:start?.moved && pts.size > 1}; };
+    el.addEventListener('pointermove', ev => {
+      if (!pts.has(ev.pointerId)) return;
+      pts.set(ev.pointerId, ev.clientX); const xs = [...pts.values()], D = start.u1 - start.u0;
+      if (xs.length === 1){
+        const dx = xs[0] - start.xs[0]; if (!suppress && Math.abs(dx) < 5) return;
+        if (!suppress){ suppress = true; el.classList.add('drag'); try { el.setPointerCapture(ev.pointerId); } catch {} }
+        const d = -dx / W * D; setView(start.u0 + d, start.u1 + d);
+      } else {
+        suppress = true;
+        const s0 = Math.abs(start.xs[0] - start.xs[1]) || 1, s = Math.abs(xs[0] - xs[1]) || 1, nd = D * s0 / s;
+        const c0 = start.u0 + D * at((start.xs[0] + start.xs[1]) / 2), x = at((xs[0] + xs[1]) / 2);
+        setView(c0 - nd * x, c0 + nd * (1 - x));
+      }
+    });
+    const up = ev => { if (!pts.delete(ev.pointerId)) return; el.classList.remove('drag'); if (pts.size) grab(); else { eras(); setTimeout(() => { suppress = false; }, 0); } };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  new ResizeObserver(draw).observe($('#axplot'));
+  document.fonts?.ready.then(() => { measure(); draw(); });
+  narrow.addEventListener('change', () => { panel(false); draw(); });
+  addEventListener('hashchange', fromHash);
+}
+function fromHash(){
+  const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+  const t = THREADS.find(x => x.id === h);
+  if (byId[h]) pick(h); else if (t) follow(t.key);
+}
+
+/* ---------- start ---------- */
+const get = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); };
+(async () => {
+  try {
+    const ix = await get('data/index.json');
+    THREADS = ix.threads;
+    LAYERS = await Promise.all(ix.layers.map(id => get(`data/${id}.json`)));
+  } catch (err){
+    $('#stage').innerHTML = `<p class="fail">The data files could not be loaded (${esc(err.message)}). Reload the page. If you opened index.html straight from a folder, start a local web server first, as the README describes.</p>`;
+    return;
+  }
+  for (const l of LAYERS){
+    for (const s of l.sequence || []) if (s.est) l.events.push({...s, ...s.est, est:s.est, weight:1});
+    for (const e of l.events){
+      e.layer = l; e.weight ??= 2; e.u0 = uOf(e.from); e.u1 = uOf(e.to ?? e.from);
+      e.hay = [e.title, e.when, e.text, e.ref, l.name].join(' ').toLowerCase(); byId[e.id] = e; EV.push(e);
+    }
+    l.events.sort((a, b) => a.from - b.from);
+  }
+  for (const l of LAYERS) for (const s of l.sequence || []) for (const c of s.compare || []) (ECHO[c.id] ??= []).push([l, s, c.why]);
+  const steps = LAYERS.reduce((n, l) => n + (l.sequence || []).length, 0);
+  $('#counts').textContent = `${EV.filter(e => !e.est).length + steps} entries from ${LAYERS.length} accounts`;
+  $('#threadSel').insertAdjacentHTML('beforeend', THREADS.map(t => `<option value="${t.key}">${esc(t.title)}</option>`).join(''));
+  S.u0 = UMIN; S.u1 = UMAX;
+  measure(); buildLanes(); eras(); legend(); panel(false); lower(); bind(); draw(); fromHash();
+})();
