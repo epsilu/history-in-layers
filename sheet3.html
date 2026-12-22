@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset="utf-8"><title>loading</title><meta name="robots" content="noindex"><style>body{margin:0;background:#fff;overflow:hidden}div{display:grid;grid-template-columns:repeat(4,380px);grid-auto-rows:388px}img{width:376px;height:384px;object-fit:contain;margin:2px;display:block}</style><div></div><script>
+(async()=>{const t=await(await fetch('sheet.html')).text(),F=JSON.parse(t.match(/const F=(\[.*?\]);\n/)[1]),I=[39,40,66,71,72,92,95,96,97,128,129,130,131],p=+location.search.slice(1)||0,d=document.querySelector('div'),w=ms=>new Promise(r=>setTimeout(r,ms));
+for(const n of I.slice(p*8,p*8+8)){const f=F[n],i=new Image();d.append(i);for(let k=0;k<12;k++){const ok=await new Promise(r=>{i.onload=()=>r(1);i.onerror=()=>r(0);i.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=500'+(k?'&r='+k:'')});if(ok)break;await w(900*(k+1))}await w(150)}
+d.insertAdjacentHTML('beforeend','<p>All loaded</p>')})();
+</script>
