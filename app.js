@@ -56,7 +56,7 @@ document.addEventListener('error', ev => {
 }, true);
 // where to read on: the source itself, a page about it, or the library record of the book
 const more = e => [READ[e.id], ...BOOKS.filter(b => e.ref.includes(b[0])).map(b => [b[1], b[2]])].filter(Boolean);
-const film = u => (u || '').match(/youtube\.com\/watch\?v=([\w-]+)/)?.[1];
+const film = u => (u || '').match(/youtube\.com\/watch\?v=([\w-]+)$/)?.[1];
 const where = e => {
   const m = more(e), v = film(e.url);
   return `<div><dt>Where it says so</dt><dd>${link(e.ref, e.url)}</dd></div>` + (m.length ? `<div><dt>Read more</dt><dd>${m.map(x => link(x[0], x[1])).join('<br>')}</dd></div>` : e.url ? '' : '<div><dt>Read more</dt><dd>This text is not free to read online. Look it up in the book at the page or entry given.</dd></div>') +
@@ -275,7 +275,9 @@ function lines(){
     for (const k of THREADS) faint += chain(k.key, true);
     for (const e of EV) if (e.est && e.pos && byId[e.est.basis].pos) dash += join(e, byId[e.est.basis]);
   }
-  if (t) hot = chain(t);
+  // a thread told by one source only runs from event to event
+  if (t && new Set(inThread(t).map(e => e.layer)).size === 1) inThread(t).forEach((e, i, all) => { if (i) hot += join(all[i - 1], e); });
+  else if (t) hot = chain(t);
   else if (sel) for (const e of partners()) hot += join(sel, e);
   // vertical guide at the date of the selected event, through every layer
   let guide = '';
@@ -397,7 +399,7 @@ function panel(open){
     const e = byId[S.event], l = e.layer, i = l.events.indexOf(e), ts = (e.threads || []).map(k => THREADS.find(t => t.key === k));
     h = bar(true) + `<div class="src">${sw(l.kind)}<span>${esc(l.name)}</span></div><h2>${esc(e.title)}</h2><p class="when">${esc(when(e))}</p>${figure(e)}<p class="txt">${esc(e.text)}</p>${e.est ? basis(e) : ''}
     <dl>${where(e)}<div><dt>Kind of source</dt><dd>${KINDS[l.kind].one}. ${KINDS[l.kind].note}</dd></div></dl>` + around(e) + echoes(e) +
-    ts.map(t => { const rs = nearest(t.key, e); return rs.length ? `<h3>${esc(t.title)} in other layers</h3><ul class="cmp">${rs.map(x => row(x)).join('')}</ul>${`<p><button type="button" class="btn" data-thread="${t.key}">Follow this thread</button></p>`}` : ''; }).join('') +
+    ts.map(t => { let rs = nearest(t.key, e); const own = !rs.length; if (own) rs = inThread(t.key).filter(x => x !== e); return rs.length ? `<h3>${esc(t.title)}${own ? ': other entries' : ' in other layers'}</h3><ul class="cmp">${rs.map(x => row(x)).join('')}</ul>${`<p><button type="button" class="btn" data-thread="${t.key}">Follow this thread</button></p>`}` : ''; }).join('') +
     `<div class="nav"><button type="button" data-ev="${l.events[i - 1]?.id || ''}"${i ? '' : ' disabled'}>Earlier in this layer</button><button type="button" data-ev="${l.events[i + 1]?.id || ''}"${l.events[i + 1] ? '' : ' disabled'}>Later</button></div>`;
   } else if (S.solo){
     const l = only();

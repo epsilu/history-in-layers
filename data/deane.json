@@ -8,7 +8,15 @@
  "limits": "The discs have never been shown. The books also claim that hidden bloodlines rule the world. That idea has no evidence behind it and a long history of use against real peoples, so it is left out here. So are the claims that hidden groups caused the World Wars, the atomic bombings, 11 September 2001, epidemics and named earthquakes and hurricanes. “Years ago” is counted from AD 2000.",
  "sources": [
   [
+   "Deane, Voyagers I (2001): The Sleeping Abductees, 2nd ed., searched through the automatic transcript of an audiobook",
+   null
+  ],
+  [
    "Deane, Voyagers II: The Secrets of Amenti, 2nd ed. (2002), whole book searched for dates",
+   null
+  ],
+  [
+   "Deane, APIN Systems manual, Sarasota (2011)",
    null
   ],
   [
@@ -24,7 +32,7 @@
    null
   ],
   [
-   "Deane, Doorways Through Time (2009), Sliders-4 (2009) and Ascension Mechanics (2009) handbooks",
+   "Deane, Doorways Through Time (2009), Sliders-4 (2009), Ascension Mechanics (2009) and Kathara Level 4 (2005) handbooks",
    null
   ],
   [
@@ -140,6 +148,19 @@
    "from": -555000000,
    "ref": "Keylontic Dictionary (2009), entry “Aurora Races”",
    "text": "Most guardian races leave the region in a mass ascension. One of them stays behind to help later.",
+   "weight": 3
+  },
+  {
+   "id": "deane-169",
+   "title": "The Sirian-Arcturian Coalition",
+   "when": "554 million years ago",
+   "from": -554000000,
+   "ref": "Voyagers I (2001), chapter 8, 9:37:56 in the audiobook",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=34676s",
+   "text": "Some Anunnaki groups accept an amnesty and join the Guardians. In September 2000, the book says, some of them tried to seize its star gate.",
+   "threads": [
+    "anunnaki"
+   ],
    "weight": 3
   },
   {
@@ -268,6 +289,17 @@
    "weight": 1
   },
   {
+   "id": "deane-159",
+   "title": "The Great White Lion and Golden Eagle APINs",
+   "when": "5.5 million years ago",
+   "from": -5500000,
+   "ref": "APIN Systems manual (2011), pp. 4, 5 and 30",
+   "text": "Guardians set two networks of crystal implants into the Earth to steady it after the Electric Wars. On a map they look like a lion and an eagle. Raiders disable the Lion in 208,216 BC.",
+   "threads": [
+    "apin"
+   ]
+  },
+  {
    "id": "deane-67",
    "title": "Rescue is planned on Sirius B",
    "when": "4 million years ago",
@@ -363,6 +395,18 @@
     "anunnaki"
    ],
    "weight": 1
+  },
+  {
+   "id": "deane-170",
+   "title": "Maldek is destroyed",
+   "when": "848,000 BC",
+   "from": -848000,
+   "ref": "Voyagers I (2001), chapter 8, 10:26:41 in the audiobook; Keylontic Dictionary (2009), page M-4",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=37601s",
+   "text": "The planet is lost in the Thousand Years’ War. The dictionary spells it Maldak or Maldek and says that its remains became the asteroid belt.",
+   "threads": [
+    "maldek"
+   ]
   },
   {
    "id": "deane-72",
@@ -512,12 +556,15 @@
   },
   {
    "id": "deane-78",
-   "title": "The Dragon grid",
+   "title": "The Dragon APIN",
    "when": "75,500 BC",
    "from": -75500,
-   "ref": "Voyagers II (2002), pp. 377 and 518",
+   "ref": "Voyagers II (2002), pp. 377 and 518; APIN Systems manual (2011), pp. 8 and 30",
    "text": "A network of crystal implants is put into the ground from Siberia to China.",
-   "weight": 3
+   "weight": 3,
+   "threads": [
+    "apin"
+   ]
   },
   {
    "id": "deane-79",
@@ -667,14 +714,40 @@
    "weight": 1
   },
   {
+   "id": "deane-160",
+   "title": "The Serpent and Dove APINs",
+   "when": "25,500 BC",
+   "from": -25500,
+   "ref": "APIN Systems manual (2011), pp. 5, 7 and 30",
+   "text": "Two Anunnaki groups build rival networks during the Lucifer Rebellion: the Serpent, and the Dove and Olive Branch. The Golden Eagle is captured and turned into the White Eagle.",
+   "threads": [
+    "apin",
+    "anunnaki"
+   ],
+   "weight": 3
+  },
+  {
    "id": "deane-87",
-   "title": "The Faces of Man",
+   "title": "The Four Faces of Man",
    "when": "22,500 BC",
    "from": -22500,
-   "ref": "Voyagers II (2002), pp. 371 to 373",
-   "text": "Guardians set four great devices into the Earth to prepare for the coming star-gate cycle.",
+   "ref": "Voyagers II (2002), pp. 371 to 373; APIN Systems manual (2011), p. 6",
+   "text": "Guardians set four great faces into the Earth’s grid to prepare for the coming star-gate cycle. Deane says the Easter Island heads recall them. Those statues were carved after about AD 1200.",
    "threads": [
-    "cycle"
+    "cycle",
+    "apin"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-161",
+   "title": "The Blue Oxen APIN",
+   "when": "22,500 BC",
+   "from": -22500,
+   "ref": "APIN Systems manual (2011), pp. 7 and 30",
+   "text": "Guardians build this network alongside the Four Faces. Centaurs capture it in 10,500 BC.",
+   "threads": [
+    "apin"
    ],
    "weight": 3
   },
@@ -733,6 +806,19 @@
    "from": -20000,
    "ref": "Voyagers II (2002), p. 320",
    "text": "Two Anunnaki-led peoples attack Atlantean exiles in Russia. Deane says they became the Vikings and the Saxons, peoples known only from the first thousand years AD."
+  },
+  {
+   "id": "deane-171",
+   "title": "Earth trades places with its double",
+   "when": "13,474 to 4622 BC",
+   "from": -13474,
+   "to": -4622,
+   "ref": "Voyagers I (2001), introduction, 0:46:11 in the audiobook",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=2771s",
+   "text": "Earth spends 8,852 years in a parallel universe. Finds dated to this time are said to come from the other Earth. That would include Göbekli Tepe and the first farming villages.",
+   "threads": [
+    "cycle"
+   ]
   },
   {
    "id": "deane-90",
@@ -806,6 +892,19 @@
    "text": "Anunnaki and Drakonian groups each open a passage in the Atlantic to a parallel, ruined Earth. Deane later uses them to explain Philadelphia and Montauk.",
    "threads": [
     "contact"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-162",
+   "title": "The Falcon and Phoenix APINs",
+   "when": "10,500 BC",
+   "from": -10500,
+   "ref": "APIN Systems manual (2011), pp. 7, 8 and 30",
+   "text": "Zetas build the Falcon and Anunnaki the Phoenix, each tied to one of the two wormholes. For the Phoenix the manual prints 10,500 BC as a heading and 25,500 BC in the text below it.",
+   "threads": [
+    "apin",
+    "anunnaki"
    ],
    "weight": 3
   },
@@ -1350,10 +1449,11 @@
    "when": "1903 to 1916",
    "from": 1903,
    "to": 1916,
-   "ref": "Voyagers II (2002), p. 519",
-   "text": "Zetas from a parallel Earth reopen an Atlantean passage off South Carolina.",
+   "ref": "Voyagers II (2002), p. 519; APIN Systems manual (2011), p. 30",
+   "text": "Zetas from a parallel Earth reopen an Atlantean passage off South Carolina and begin to switch on the Falcon.",
    "threads": [
-    "contact"
+    "contact",
+    "apin"
    ],
    "weight": 3
   },
@@ -1390,6 +1490,19 @@
    "weight": 1
   },
   {
+   "id": "deane-172",
+   "title": "Talks with the government begin",
+   "when": "1934",
+   "from": 1934,
+   "ref": "Voyagers I (2001), chapter 1, 2:07:10 in the audiobook",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=7630s",
+   "text": "The visitors tell readers that the government has known about them since 1926 and has negotiated since 1934.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 3
+  },
+  {
    "id": "deane-126",
    "title": "Philadelphia Experiment",
    "when": "12 August 1943",
@@ -1415,6 +1528,34 @@
    "weight": 3
   },
   {
+   "id": "deane-173",
+   "title": "Deane’s first encounters",
+   "when": "1969 to January 1983",
+   "from": 1969,
+   "to": 1983.04,
+   "ref": "Voyagers I (2001), introduction, 0:55:27 in the audiobook",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=3327s",
+   "text": "Deane writes that a small grey being took her from her driveway when she was four. After a near-death experience at 18 she is again in clear contact with the Guardians.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-163",
+   "title": "The Phoenix wormhole is opened",
+   "when": "1972",
+   "from": 1972,
+   "ref": "APIN Systems manual (2011), p. 30",
+   "text": "After trying since 1951, Anunnaki groups open the second passage and switch on the White Eagle, Dove and Phoenix. Page 7 gives other dates: the 1700s for the Serpent and the 1950s for the Dove.",
+   "threads": [
+    "apin",
+    "contact",
+    "anunnaki"
+   ],
+   "weight": 3
+  },
+  {
    "id": "deane-128",
    "title": "Solar crisis",
    "when": "7 August 1972",
@@ -1434,6 +1575,20 @@
    "to": 1992,
    "ref": "Voyagers II (2002), p. 136",
    "text": "Guardians project holograms so that people do not notice how unstable Earth is while the Sun is repaired.",
+   "weight": 3
+  },
+  {
+   "id": "deane-164",
+   "title": "The Falcon and Dragon APINs are linked",
+   "when": "1980 to 1983",
+   "from": 1980,
+   "to": 1983,
+   "ref": "APIN Systems manual (2011), p. 30",
+   "text": "Zetas and Drakonians join their networks. The Montauk Project of 1983 then ties them to the White Eagle.",
+   "threads": [
+    "apin",
+    "contact"
+   ],
    "weight": 3
   },
   {
@@ -1480,6 +1635,19 @@
    ]
   },
   {
+   "id": "deane-174",
+   "title": "The Watchers step in",
+   "when": "Mid-1980s",
+   "from": 1985,
+   "ref": "Voyagers I (2001), chapter 4, 4:26:45 in the audiobook",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=16005s",
+   "text": "Beings who observe Earth decide that people have matured enough to be helped against the Zetas.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 3
+  },
+  {
    "id": "deane-133",
    "title": "The first seal opens",
    "when": "October 1986",
@@ -1502,6 +1670,21 @@
     "harvest",
     "cycle"
    ]
+  },
+  {
+   "id": "deane-165",
+   "title": "The Falcon wormhole is closed and reopened",
+   "when": "1992 to 1998",
+   "from": 1992,
+   "to": 1998,
+   "ref": "APIN Systems manual (2011), p. 30",
+   "text": "Guardians and Anunnaki close it together between 1992 and 1994. Anunnaki who change sides open it again in 1998 and cut off the Guardians’ messages.",
+   "threads": [
+    "apin",
+    "contact",
+    "anunnaki"
+   ],
+   "weight": 3
   },
   {
    "id": "deane-135",
@@ -1538,6 +1721,34 @@
     "contact",
     "anunnaki"
    ]
+  },
+  {
+   "id": "deane-175",
+   "title": "The Voyagers message is received",
+   "when": "December 1996 to June 1998",
+   "from": 1996.95,
+   "to": 1998.48,
+   "ref": "Voyagers I (2001), introduction, 1:10:10 in the audiobook",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=4210s",
+   "text": "Deane takes down the first text by February 1997. Nearly 200 pages follow in June 1998. Together they become the two Voyagers books.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-176",
+   "title": "The threat of planted visions",
+   "when": "1997 to 2097",
+   "from": 1997,
+   "to": 2097,
+   "ref": "Voyagers I (2001), chapter 5, 6:15:24 in the audiobook",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=22524s",
+   "text": "The Zetas could take control of people through false holographic scenes. The danger is greatest until 2047.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 3
   },
   {
    "id": "deane-137",
@@ -1586,6 +1797,17 @@
    ]
   },
   {
+   "id": "deane-177",
+   "title": "A parallel Earth rolls over",
+   "when": "November 2000 to 2009",
+   "from": 2000.87,
+   "to": 2009,
+   "ref": "Voyagers I (2001), chapter 8, 10:46:23 in the audiobook",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=38783s",
+   "text": "A double of our planet begins a slow pole shift. It is to end with a sudden turn in 2009.",
+   "weight": 3
+  },
+  {
    "id": "deane-158",
    "title": "Star Gate 6 opens seven years early",
    "when": "May 2001",
@@ -1621,6 +1843,20 @@
    ]
   },
   {
+   "id": "deane-166",
+   "title": "The Lion and Eagle are to wake",
+   "when": "April to December 2003",
+   "from": 2003.27,
+   "to": 2003.95,
+   "ref": "APIN Systems manual (2011), pp. 4 to 6",
+   "text": "The manual expects the Lion to start in April, the Four Faces to finish in August and the Eagle to be won back in December. In 2010 Deane said that Earth’s main gates were lost in this same year.",
+   "threads": [
+    "apin",
+    "harvest"
+   ],
+   "weight": 3
+  },
+  {
    "id": "deane-139",
    "title": "A third tear in time is planned",
    "when": "12 August 2003",
@@ -1630,6 +1866,47 @@
    "threads": [
     "contact"
    ]
+  },
+  {
+   "id": "deane-167",
+   "title": "The Budhara wormhole",
+   "when": "27 May 2004",
+   "from": 2004.4,
+   "ref": "APIN Systems manual (2011), p. 20",
+   "text": "A passage opens inside a triangle drawn between Alaska, Hawaii and California. It is meant to work together with the Falcon.",
+   "threads": [
+    "apin",
+    "contact"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-168",
+   "title": "The Starburst cycles",
+   "when": "2005 to 2017",
+   "from": 2005,
+   "to": 2017,
+   "ref": "Kathara Level 4 manual (2005), pp. 32 to 33 of the file",
+   "text": "Doorways in the planet’s energy body are to open in stages. A leap to a better timeline becomes possible from 2012.",
+   "threads": [
+    "harvest"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-178",
+   "title": "Jesheua is to return as a child",
+   "when": "2007 to 2012",
+   "from": 2007,
+   "to": 2012,
+   "ref": "Voyagers I (2001), introduction, 1:32:25 in the audiobook",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=5545s",
+   "text": "He is to be born again before the gates open in 2012, provided that great Earth changes are prevented.",
+   "threads": [
+    "jesus",
+    "harvest"
+   ],
+   "weight": 3
   },
   {
    "id": "deane-141",
@@ -1736,6 +2013,20 @@
    "threads": [
     "harvest"
    ]
+  },
+  {
+   "id": "deane-179",
+   "title": "Hybrids are to meet Earth",
+   "when": "400 to 500 years from the 1990s",
+   "from": 2397,
+   "to": 2497,
+   "ref": "Voyagers I (2001), chapter 3, 3:38:19 in the audiobook",
+   "url": "https://www.youtube.com/watch?v=HqWuvkf4-jw&t=13099s",
+   "text": "Zetas breed part-human beings in another band of time for a meeting with a future Earth.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 3
   },
   {
    "id": "deane-149",
