@@ -15,7 +15,7 @@ All summaries are written in our own words. No text or images are copied from th
 
 ## Pictures and links
 
-138 pictures illustrate 295 of the 399 entries. They show a real place, object, map or artwork that the entry names or that is close to it. They are not evidence that the event happened. All come from Wikimedia Commons, are in the public domain or under a free licence, and carry their author, licence and a link to the file page. Entries about treaties, energies or beings that nobody can photograph have no picture.
+138 pictures illustrate 308 of the 414 entries. They show a real place, object, map or artwork that the entry names or that is close to it. They are not evidence that the event happened. All come from Wikimedia Commons, are in the public domain or under a free licence, and carry their author, licence and a link to the file page. Entries about treaties, energies or beings that nobody can photograph have no picture.
 
 Every entry has a link, or the book and the page or entry where it stands if the text is not free to read online.
 
@@ -75,6 +75,7 @@ Add an object to `events` in the layer's file:
 - `when` is the date as the source gives it.
 - `threads` uses the `key` values in `data/index.json`.
 - `url` is the page of the source. If there is none, give the page or entry in `ref`, or add a page to read on in `data/links.json`.
+- If an entry rests on several films, list them in `films` as `["title", "link"]` pairs. The Atman layer uses this to cover all 56 uploads.
 - To add a picture, add the event's `id` to an entry in `data/images.json`, or add a new entry with a freely licensed file. If a folder `img/` holds `<key>.jpg`, copies of the site outside GitHub Pages use that file first.
 - `weight` decides which labels show first: 1 is major, 2 is normal and can be left out, 3 is minor.
 

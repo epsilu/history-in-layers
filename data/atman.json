@@ -5,7 +5,7 @@
  "written": "2026",
  "by": "Films by “Sieb Fothers”",
  "about": "A film series in found-footage style, labelled by its maker as AI-generated. It retells many of the older layers: Houses with Sumerian names farm human worlds for a soul-substance.",
- "limits": "The films give an order but no dates. A story event is on the scale only where another source dates a matching event, and that date is an estimate. The whole story is under “Stories without dates”.",
+ "limits": "The films give an order but no dates. A story event is on the scale only where another source dates a matching event, and that date is an estimate. The whole story is under “Stories without dates”. Films without speech are described from still frames, so details may be misread.",
  "sources": [
   [
    "atmanfiles.com",
@@ -54,7 +54,7 @@
    ]
   }
  ],
- "sequenceNote": "Sixteen steps in the order the site gives its films. Several placements are uncertain. “Compare with” names older, dated sources that a step echoes. The films came later than all of them, so a match shows borrowing, not confirmation. The estimated dates put some steps out of order, which is one more sign that the story is woven from separate sources.",
+ "sequenceNote": "Thirty-one steps cover all 56 uploads, roughly in the order the site gives them. Clips on one subject stand together, and several placements are uncertain. “Compare with” names older, dated sources that a step echoes. The films came later than all of them, so a match shows borrowing, not confirmation. The estimated dates put some steps out of order, which is one more sign that the story is woven from separate sources.",
  "sequence": [
   {
    "id": "atman-s01",
@@ -76,7 +76,13 @@
     "from": -18618728,
     "basis": "theosophy-02",
     "why": "Blavatsky counts this number of years from the start of the age of Manu, the forefather of mankind."
-   }
+   },
+   "films": [
+    [
+     "The Last Words of Thoth",
+     "https://www.youtube.com/watch?v=qcweR6t5hSE"
+    ]
+   ]
   },
   {
    "id": "atman-s02",
@@ -106,7 +112,70 @@
     "from": -22340,
     "basis": "deane-26",
     "why": "The only other account in which Thoth breaks with his own order."
-   }
+   },
+   "films": [
+    [
+     "The Last Words of Thoth",
+     "https://www.youtube.com/watch?v=qcweR6t5hSE"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s17",
+   "title": "A sky is built with sound",
+   "ref": "Genesis",
+   "url": "https://www.youtube.com/shorts/jffzPSCBwNs",
+   "text": "A lord at a board of stone keys wakes a dead world. Volcanoes break out, gas turns into sky and rain into sea.",
+   "compare": [
+    {
+     "id": "sitchin-01",
+     "why": "There too, a world needs a new atmosphere."
+    }
+   ],
+   "est": {
+    "when": "About 4.5 billion years ago",
+    "from": -4500000000,
+    "basis": "record-02",
+    "why": "When Earth really formed. The film gives the same work to one lord and a few minutes."
+   },
+   "films": [
+    [
+     "Genesis",
+     "https://www.youtube.com/shorts/jffzPSCBwNs"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s18",
+   "title": "Humans are shaped from clay",
+   "ref": "Creation",
+   "url": "https://www.youtube.com/shorts/vEX8s0AU_Fo",
+   "text": "A giant presses a carved block into clay, shapes a face and sings over it. A human wakes with a gasp.",
+   "threads": [
+    "humans"
+   ],
+   "compare": [
+    {
+     "id": "sumer-14",
+     "why": "The gods mix humans from clay."
+    },
+    {
+     "id": "sitchin-05",
+     "why": "Enki and Ninhursag make a worker."
+    }
+   ],
+   "est": {
+    "when": "About 315,000 years ago",
+    "from": -313000,
+    "basis": "record-10",
+    "why": "The oldest known fossils of our species."
+   },
+   "films": [
+    [
+     "Creation",
+     "https://www.youtube.com/shorts/vEX8s0AU_Fo"
+    ]
+   ]
   },
   {
    "id": "atman-s03",
@@ -138,14 +207,115 @@
     "from": -298000,
     "basis": "sitchin-05",
     "why": "The closest account of people bred as a workforce by houses of gods."
-   }
+   },
+   "films": [
+    [
+     "How to Farm a World",
+     "https://www.youtube.com/watch?v=t_MC97bpXSw"
+    ],
+    [
+     "The Economics of Reincarnation",
+     "https://www.youtube.com/watch?v=t-xo31gdN4k"
+    ],
+    [
+     "The Fermentation of a Soul",
+     "https://www.youtube.com/watch?v=aJIAPqO_7HM"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s19",
+   "title": "An advert for human souls",
+   "ref": "File 349",
+   "url": "https://www.youtube.com/shorts/Ejb07KTS0x8",
+   "text": "An announcer sells Atman from people raised in open fields for seventeen generations. It ends with the round seal seen in Marduk’s sanctuary in File 070.",
+   "threads": [
+    "harvest"
+   ],
+   "films": [
+    [
+     "Free Range Humans",
+     "https://www.youtube.com/shorts/Ejb07KTS0x8"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s21",
+   "title": "Escape from Eden",
+   "ref": "Escape from Eden",
+   "url": "https://www.youtube.com/shorts/pzgzCgzVgRI",
+   "text": "Armed raiders attack a ship above a desert town and lead the people away. The sea opens, and the crowd goes through a door in the sea bed.",
+   "compare": [
+    {
+     "id": "deane-104",
+     "why": "The Exodus, dated."
+    },
+    {
+     "id": "hopi-s01",
+     "why": "The faithful are saved below the ground."
+    }
+   ],
+   "est": {
+    "when": "1476 BC",
+    "from": -1476,
+    "basis": "deane-104",
+    "why": "People flee across an opened sea, as in the Exodus. This is the only date for the Exodus in the other layers."
+   },
+   "films": [
+    [
+     "Escape from Eden",
+     "https://www.youtube.com/shorts/pzgzCgzVgRI"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s22",
+   "title": "Land is torn from the ground",
+   "ref": "Tree of Life, File 211",
+   "url": "https://www.youtube.com/shorts/BUdT9-kTSNY",
+   "text": "Slabs of land rise like flat trees with trunks of falling sand. In File 211 a man with a staff lifts a mass of rock. No words explain either film.",
+   "films": [
+    [
+     "Tree of Life",
+     "https://www.youtube.com/shorts/BUdT9-kTSNY"
+    ],
+    [
+     "File 211",
+     "https://www.youtube.com/watch?v=VDjqo6XGaI4"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s20",
+   "title": "A lord runs away with humans",
+   "ref": "The Watchers",
+   "url": "https://www.youtube.com/shorts/o1DrqbRHNy8",
+   "text": "A lord slips out of the city with a group of women. Horned guards bring his boat down, and he crumbles to dust before a throne.",
+   "compare": [
+    {
+     "id": "texts-06",
+     "why": "Heavenly beings take human wives and are punished."
+    }
+   ],
+   "est": {
+    "when": "About 2900 BC",
+    "from": -2900,
+    "basis": "record-21",
+    "why": "In the Book of Enoch the Watchers come just before the flood, so they share its date."
+   },
+   "films": [
+    [
+     "The Watchers",
+     "https://www.youtube.com/shorts/o1DrqbRHNy8"
+    ]
+   ]
   },
   {
    "id": "atman-s04",
-   "title": "Watchers and flood",
-   "ref": "File 548 and myth Shorts",
-   "url": "https://atmanfiles.com",
-   "text": "A lord finds a field’s yield corrupt, floods it, and spares Ziusudra to tell the story.",
+   "title": "The flood is a reset",
+   "ref": "File 548, The Great Flood",
+   "url": "https://www.youtube.com/watch?v=FRXVZTQ5zBI",
+   "text": "A lord tests the Atman of a field, finds it corrupt and floods the land. He spares Ziusudra, who writes the story down.",
    "threads": [
     "flood"
    ],
@@ -153,10 +323,6 @@
     {
      "id": "sumer-15",
      "why": "Ziusudra is warned and survives."
-    },
-    {
-     "id": "texts-06",
-     "why": "Lords take human wives."
     },
     {
      "id": "record-21",
@@ -168,21 +334,98 @@
     "from": -2900,
     "basis": "record-21",
     "why": "The film names Ziusudra, king of Shuruppak. This is the real flood layer in his city."
-   }
+   },
+   "films": [
+    [
+     "Bad Atman = More Floods",
+     "https://www.youtube.com/watch?v=FRXVZTQ5zBI"
+    ],
+    [
+     "The Great Flood",
+     "https://www.youtube.com/shorts/G_YEcGnLk64"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s23",
+   "title": "Time runs slower for the gods",
+   "ref": "Files 070, 080",
+   "url": "https://www.youtube.com/watch?v=9V-9Jg9fNJo",
+   "text": "Drawings show a path around a dark, ringed body that looks like a black hole. A House that waits there lives through a blink while an age passes below.",
+   "compare": [
+    {
+     "id": "texts-07",
+     "why": "There too, gods and people count years differently."
+    }
+   ],
+   "films": [
+    [
+     "File 070, part 1",
+     "https://www.youtube.com/watch?v=9V-9Jg9fNJo"
+    ],
+    [
+     "A Blink Passes for Them",
+     "https://www.youtube.com/shorts/fW6Qb2phsgY"
+    ],
+    [
+     "File 070, part 2, clip",
+     "https://www.youtube.com/shorts/VBFCZvVikCo"
+    ],
+    [
+     "Time Dilation",
+     "https://www.youtube.com/shorts/lxdsXM4aHYI"
+    ]
+   ]
   },
   {
    "id": "atman-s05",
    "title": "House Abeshu falls",
    "ref": "Files 070, 373, 569",
-   "url": "https://atmanfiles.com",
-   "text": "Its architects miscalculate the wait between harvests. The House of An takes what is left."
+   "url": "https://www.youtube.com/watch?v=ILvgAdPzI8o",
+   "text": "Its architects miscalculate the wait between harvests. The House of An takes what is left.",
+   "films": [
+    [
+     "File 070, part 2",
+     "https://www.youtube.com/watch?v=ILvgAdPzI8o"
+    ],
+    [
+     "The Father, the Son and the Holy Covenant",
+     "https://www.youtube.com/watch?v=boVAkGuvOSU"
+    ],
+    [
+     "Gilgamesh and Enkidu",
+     "https://www.youtube.com/watch?v=ZAq2jHzSojI"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s24",
+   "title": "Ascension Day",
+   "ref": "File 391",
+   "url": "https://www.youtube.com/shorts/Dh2dRf1s-0U",
+   "text": "A priest asks a crowded hall who may stand before the Lords. The answer, pure hearts and clean hands, follows Psalm 24. A young man is told to be ready.",
+   "threads": [
+    "harvest"
+   ],
+   "est": {
+    "when": "25,000 years ago",
+    "from": -23000,
+    "basis": "ra-08",
+    "why": "It prepares people for the harvest in the next step, which takes its date from the Ra Material."
+   },
+   "films": [
+    [
+     "Ascension Day",
+     "https://www.youtube.com/shorts/Dh2dRf1s-0U"
+    ]
+   ]
   },
   {
    "id": "atman-s06",
    "title": "A harvest, seen as glory",
-   "ref": "File 348",
+   "ref": "Files 348, 347",
    "url": "https://www.youtube.com/watch?v=YdOzvoMePK8",
-   "text": "A trainee in Marduk’s fleet flinches and ruins an extraction.",
+   "text": "To the people below it is their ascension. Above them, a trainee in Marduk’s fleet flinches and ruins an extraction.",
    "threads": [
     "harvest"
    ],
@@ -191,14 +434,32 @@
     "from": -23000,
     "basis": "ra-08",
     "why": "The latest harvest of souls that the Ra Material places in the past."
-   }
+   },
+   "films": [
+    [
+     "The Fledgling",
+     "https://www.youtube.com/watch?v=YdOzvoMePK8"
+    ],
+    [
+     "The God Crop",
+     "https://www.youtube.com/shorts/2sk3RQJTkQU"
+    ],
+    [
+     "File 347",
+     "https://www.youtube.com/watch?v=lrjZl2yEPiM"
+    ],
+    [
+     "File 347, clip",
+     "https://www.youtube.com/shorts/uObu8opu7kI"
+    ]
+   ]
   },
   {
    "id": "atman-s07",
    "title": "Stone is raised by sound",
-   "ref": "Files 162, 435, 454",
-   "url": "https://atmanfiles.com",
-   "text": "Pyramids are built, tuned and opened. These films have almost no translated speech.",
+   "ref": "File 162",
+   "url": "https://www.youtube.com/shorts/C0xLeshTBBo",
+   "text": "Robed architects sing in a desert. Sand falls into patterns, blocks rise and lock together, and a ruined pyramid is mended the same way.",
    "threads": [
     "pyramid"
    ],
@@ -218,13 +479,157 @@
     "to": -2560,
     "basis": "record-23",
     "why": "The date the evidence gives for the largest pyramid. The way it is raised in the film matches Ra, not the evidence."
-   }
+   },
+   "films": [
+    [
+     "Sound Architecture",
+     "https://www.youtube.com/shorts/C0xLeshTBBo"
+    ],
+    [
+     "The Pyramids Weren’t Built, part 3",
+     "https://www.youtube.com/shorts/mhnjNk4ikkk"
+    ],
+    [
+     "Pyramids Weren’t Built, part 4",
+     "https://www.youtube.com/shorts/7wgjUVh-Agc"
+    ],
+    [
+     "Built and Repaired with Vibration, part 5",
+     "https://www.youtube.com/shorts/2grUWo98bQA"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s25",
+   "title": "The power behind the sound",
+   "ref": "File 454",
+   "url": "https://www.youtube.com/shorts/hgliS3VMlL8",
+   "text": "A giant leads one child out of a crowd. Later, vessels of Atman stand around a pit while a pyramid and a ship take shape in the air. The caption says sound could not do it without us.",
+   "threads": [
+    "harvest"
+   ],
+   "films": [
+    [
+     "Serial Experiments Atman",
+     "https://www.youtube.com/shorts/hgliS3VMlL8"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s26",
+   "title": "Pyramids are opened like old wine",
+   "ref": "Files 435, 019",
+   "url": "https://www.youtube.com/watch?v=R6Y5beZtjU4",
+   "text": "Officials break pyramids open. Carriers bring out a white substance, which is ground and smoked. The title calls it a vintage of 2160.",
+   "threads": [
+    "pyramid"
+   ],
+   "compare": [
+    {
+     "id": "precession-02",
+     "why": "2,160 is one twelfth of 25,920, the old round figure for the cycle."
+    }
+   ],
+   "films": [
+    [
+     "Vintage 2160: A Good Year",
+     "https://www.youtube.com/watch?v=R6Y5beZtjU4"
+    ],
+    [
+     "Not All Pyramids Were Tombs",
+     "https://www.youtube.com/shorts/nkKEF_xtbR0"
+    ],
+    [
+     "File 019",
+     "https://www.youtube.com/watch?v=QbsBTZquNHQ"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s27",
+   "title": "Accident at work",
+   "ref": "File 117",
+   "url": "https://www.youtube.com/watch?v=45uvGjncnt0",
+   "text": "Workers sing beside a pyramid with long hoses on its top. A bright liquid breaks out inside, the pyramid bursts, and they run.",
+   "threads": [
+    "pyramid"
+   ],
+   "films": [
+    [
+     "Accident at Work",
+     "https://www.youtube.com/watch?v=45uvGjncnt0"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s28",
+   "title": "The Ark is a weapon",
+   "ref": "Cymatic Weapons",
+   "url": "https://www.youtube.com/shorts/SDKiw2bpnmE",
+   "text": "Priests kneel before a ribbed stone sphere and close it in a gold chest. Then the chest is fired at a cliff and at people.",
+   "compare": [
+    {
+     "id": "deane-14",
+     "why": "There the Ark is a portal, not a chest."
+    }
+   ],
+   "est": {
+    "when": "1459 to 1458 BC",
+    "from": -1459,
+    "to": -1458,
+    "basis": "deane-105",
+    "why": "The only dated story here in which the Ark is a box that people carry and fight over."
+   },
+   "films": [
+    [
+     "Cymatic Weapons: The Ark of the Covenant",
+     "https://www.youtube.com/shorts/SDKiw2bpnmE"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s29",
+   "title": "A city is shaken to dust",
+   "ref": "Cymatic Destruction",
+   "url": "https://www.youtube.com/shorts/RgpnIzi1clA",
+   "text": "A ship hangs over a city, the spheres under it begin to sound, and only rippled sand is left. The caption says progress is discouraged.",
+   "compare": [
+    {
+     "id": "sitchin-22",
+     "why": "Gods wipe out cities with a weapon."
+    }
+   ],
+   "est": {
+    "when": "2024 BC",
+    "from": -2024,
+    "basis": "sitchin-22",
+    "why": "The closest account of gods destroying cities with a weapon."
+   },
+   "films": [
+    [
+     "Cymatic Destruction",
+     "https://www.youtube.com/shorts/RgpnIzi1clA"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s30",
+   "title": "Looking into the past",
+   "ref": "Chronovisor",
+   "url": "https://www.youtube.com/shorts/78ziXIykX2g",
+   "text": "A man lies back with a mask on his face and seems to see old cities from every side. The caption says the past can be viewed from any angle.",
+   "films": [
+    [
+     "Chronovisor",
+     "https://www.youtube.com/shorts/78ziXIykX2g"
+    ]
+   ]
   },
   {
    "id": "atman-s08",
    "title": "The lost fleet is judged",
    "ref": "File 370",
-   "url": "https://atmanfiles.com",
+   "url": "https://www.youtube.com/watch?v=q2OcgB0-jFk",
    "text": "A return planned for 2,160 field years comes late, and six ships are lost. 2,160 is one zodiac age of precession.",
    "threads": [
     "cycle"
@@ -240,14 +645,24 @@
     "from": -3100,
     "basis": "record-18",
     "why": "The hearing seems to follow the loss of the fleet in File 373, so it sits just after that step."
-   }
+   },
+   "films": [
+    [
+     "Time Dilation Error",
+     "https://www.youtube.com/watch?v=q2OcgB0-jFk"
+    ],
+    [
+     "Even Gods Make Mistakes",
+     "https://www.youtube.com/shorts/d4ZCPWC0agA"
+    ]
+   ]
   },
   {
    "id": "atman-s09",
    "title": "Houses at war",
-   "ref": "File 293",
-   "url": "https://atmanfiles.com",
-   "text": "A mediator warns that everything they have rests on Atman.",
+   "ref": "File 293, The Atman Wars",
+   "url": "https://www.youtube.com/watch?v=e9uZqhMwiC8",
+   "text": "Ships burn and fall on pyramids. A mediator joins the hands of two leaders and warns that everything they have rests on Atman.",
    "threads": [
     "anunnaki"
    ],
@@ -262,7 +677,17 @@
     "from": -8970,
     "basis": "sitchin-12",
     "why": "The closest account of a war between two houses of gods."
-   }
+   },
+   "films": [
+    [
+     "War and Peace",
+     "https://www.youtube.com/watch?v=e9uZqhMwiC8"
+    ],
+    [
+     "The Atman Wars, part 1",
+     "https://www.youtube.com/shorts/puIhPP1ln1A"
+    ]
+   ]
   },
   {
    "id": "atman-s10",
@@ -289,13 +714,35 @@
     "to": -3100,
     "basis": "record-18",
     "why": "The time when people first learn to write."
-   }
+   },
+   "films": [
+    [
+     "The Father, the Son and the Holy Covenant",
+     "https://www.youtube.com/watch?v=boVAkGuvOSU"
+    ],
+    [
+     "The Prodigal Son",
+     "https://www.youtube.com/watch?v=SEq4KxgP8WE"
+    ],
+    [
+     "The Harvest",
+     "https://www.youtube.com/shorts/NFE6XR0IWXk"
+    ],
+    [
+     "Knowledge and War",
+     "https://www.youtube.com/shorts/X5vDuiXlL-w"
+    ],
+    [
+     "Our Father, Who Art in Heaven",
+     "https://www.youtube.com/shorts/1ZjdCi1TQd0"
+    ]
+   ]
   },
   {
    "id": "atman-s11",
    "title": "Peace with Enlai",
    "ref": "Brothers",
-   "url": "https://atmanfiles.com",
+   "url": "https://www.youtube.com/shorts/w-28S2W65Rw",
    "text": "Marduk offers a treaty and a shield against something from beyond.",
    "threads": [
     "anunnaki"
@@ -311,13 +758,19 @@
     "from": -8670,
     "basis": "sitchin-13",
     "why": "The closest account of a peace made between rival houses."
-   }
+   },
+   "films": [
+    [
+     "Brothers: A Love Story",
+     "https://www.youtube.com/shorts/w-28S2W65Rw"
+    ]
+   ]
   },
   {
    "id": "atman-s12",
    "title": "Norea asks questions",
    "ref": "File 526",
-   "url": "https://atmanfiles.com",
+   "url": "https://www.youtube.com/watch?v=iXwSf3idfTU",
    "text": "The Houses’ own filmmaker asks Marduk why fields are erased.",
    "compare": [
     {
@@ -330,20 +783,36 @@
     "from": -2900,
     "basis": "record-21",
     "why": "In the Gnostic text Norea lives in the time of Noah, so she shares the date of the flood."
-   }
+   },
+   "films": [
+    [
+     "Thou Shalt Not Learn Math",
+     "https://www.youtube.com/watch?v=iXwSf3idfTU"
+    ]
+   ]
   },
   {
    "id": "atman-s13",
    "title": "The Zola strike",
    "ref": "Files 512, 569",
-   "url": "https://atmanfiles.com",
+   "url": "https://www.youtube.com/watch?v=Rf_4U7fM1pg",
    "text": "Rebels attack a ceremony, temples in twelve cities and a ship at Nippur. They are never more than eight.",
    "est": {
     "when": "About 2700 BC",
     "from": -2700,
     "basis": "sumer-01",
     "why": "The rebels are Gilgamesh and Enkidu. Gilgamesh is usually placed about 2700 BC."
-   }
+   },
+   "films": [
+    [
+     "Disaster at Marduk’s Ceremony",
+     "https://www.youtube.com/watch?v=Rf_4U7fM1pg"
+    ],
+    [
+     "Gilgamesh and Enkidu",
+     "https://www.youtube.com/watch?v=ZAq2jHzSojI"
+    ]
+   ]
   },
   {
    "id": "atman-s14",
@@ -362,7 +831,17 @@
     "from": -2700,
     "basis": "sumer-01",
     "why": "Gilgamesh is usually placed about 2700 BC, in the time of Enmebaragesi."
-   }
+   },
+   "films": [
+    [
+     "Gilgamesh and Enkidu",
+     "https://www.youtube.com/watch?v=ZAq2jHzSojI"
+    ],
+    [
+     "Meet the Zola",
+     "https://www.youtube.com/shorts/L_uyNZYGA3Y"
+    ]
+   ]
   },
   {
    "id": "atman-s15",
@@ -378,14 +857,61 @@
     "from": -2700,
     "basis": "sumer-01",
     "why": "Filmed right after the step before it, with the same two people."
-   }
+   },
+   "films": [
+    [
+     "The Ruins",
+     "https://www.youtube.com/watch?v=cDeKQPF42Oc"
+    ]
+   ]
+  },
+  {
+   "id": "atman-s31",
+   "title": "A soldier’s find",
+   "ref": "File 137",
+   "url": "https://www.youtube.com/watch?v=7GAZ9x5CQ3w",
+   "text": "One figure kneels over a fallen body and takes something from it. The maker asked ChatGPT to read the writing, and it answered that the signs cannot be translated reliably.",
+   "compare": [
+    {
+     "id": "record-37",
+     "why": "Four people read the same text separately and agreed. These signs have not passed that test."
+    }
+   ],
+   "films": [
+    [
+     "File 137",
+     "https://www.youtube.com/watch?v=7GAZ9x5CQ3w"
+    ],
+    [
+     "File 137, clip",
+     "https://www.youtube.com/shorts/FD0g21gnRrU"
+    ],
+    [
+     "Ran the Writing Through ChatGPT",
+     "https://www.youtube.com/watch?v=9iF9EnYvUkg"
+    ]
+   ]
   },
   {
    "id": "atman-s16",
    "title": "The archive reaches us",
    "ref": "Batch 01, Fan Mail",
-   "url": "https://atmanfiles.com",
-   "text": "The recordings land on mining rigs in 2018. Who sent them is not said."
+   "url": "https://www.youtube.com/watch?v=xO_-J77mYRE",
+   "text": "The recordings land on mining rigs in 2018. Who sent them is not said.",
+   "films": [
+    [
+     "Batch 01",
+     "https://www.youtube.com/watch?v=xO_-J77mYRE"
+    ],
+    [
+     "Batch 01, clip",
+     "https://www.youtube.com/shorts/52t2CkqxNwg"
+    ],
+    [
+     "Fan Mail",
+     "https://www.youtube.com/watch?v=p8gHp_Mm7hQ"
+    ]
+   ]
   }
  ]
 }

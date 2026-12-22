@@ -18,6 +18,7 @@ for (const id of index.layers){
     for (const k of ['title', 'ref', 'text']) if (!e[k]) bad(e.id, `missing ${k}`);
     if (!e.url && !links.read[e.id] && !links.books.some(b => e.ref.includes(b[0])) && !/\bp{1,2}\. ?\d|\bpage |entry “/.test(e.ref)) bad(e.id, 'needs a link, or a book with its page');
     if (e.url && !/^https:\/\//.test(e.url)) bad(e.id, 'url must start with https://');
+    for (const f of e.films || []) if (f.length !== 2 || !/^https:\/\//.test(f[1])) bad(e.id, 'each film needs a title and an https link');
     for (const c of e.compare || []) compare.push([e.id, c]);
     if (e.est){ compare.push([e.id, {id:e.est.basis, why:e.est.why}]); if (typeof e.est.from !== 'number' || !e.est.when) bad(e.id, 'est needs from and when'); }
     for (const t of e.threads || []) keys.has(t) ? used.add(t) : bad(e.id, `unknown thread "${t}"`);
