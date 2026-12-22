@@ -1,0 +1,252 @@
+V=lambda p:f"Voyagers II (2002), {'pp.' if ' ' in p else 'p.'} {p}"
+AR='Angelic Realities (2001), introduction'
+layer('deane','Ashayana Deane','claim','1999 to 2013','Ashayana Deane, first published as Anna Hayes',
+'The Voyagers books, presented as messages from a “Guardian Alliance” and translations of discs from 246,000 BC. The most detailed timeline of all the layers.',
+[['Deane, Voyagers II: The Secrets of Amenti, 2nd ed. (2002), pp. 1 to 77, 96 to 99 and 317 to 330',None],['Deane, Angelic Realities (2001)',None],['Deane, The Real Christmas Story (2001)',None],['Deane, Doorways Through Time',None]],
+'The discs have never been shown. The books also claim that hidden bloodlines rule the world. That idea has no evidence behind it and a long history of use against real peoples, so those passages are left out or reported neutrally. “Years ago” is counted from AD 2000.',
+[
+('The life-wave is seeded','950 billion years ago',-950e9,None,AR,None,'Three founder races appear in Lyra: feline, avian and aquatic. About 70 times the age of the universe.','humans',1),
+('Guardian organisations are formed','250 billion years ago',-250e9,None,AR,None,'An association of free worlds is set up after wars among the founders.',''),
+('The Anunnaki are created','568 million years ago',-568e6,None,AR,None,'Made by fallen Elohim to destroy the new human line.','anunnaki',1),
+('Humans are seeded on Tara','560 million years ago',-560e6,None,V('1 to 2'),None,'The Turaneusiams, with twelve strands of DNA, live on a higher counterpart of Earth.','humans',1),
+('Tara breaks and the solar system falls out','550 million years ago',-550e6,None,V('5 to 6'),None,'Power generators explode. Fragments become Earth, Mars, Nibiru and the other planets. This is the “fall of man”.','humans',1),
+('Five Cloistered Races on a parallel Earth','250 to 25 million years ago',-250e6,-25e6,V('9 to 10'),None,'The “Second World”, a term the book takes from Native American tradition.','humans'),
+('The Halls of Amenti are built','25 million years ago',-25e6,None,V('11 to 15'),None,'Six portals lead lost souls back to Tara. The name appears first in Doreal’s tablets.','thoth harvest',1),
+('The Electric Wars','5,509,000 to 5,508,100 years ago',YA(5509000),YA(5508100),V('18 to 19'),None,'Anunnaki and others try to end the human experiment.','anunnaki'),
+('First flood and quick freeze','5.5 million years ago',-5.5e6,None,V('22'),None,'The poles tilt, and most life on the surface dies.','flood',1),
+('Second Seeding','3.7 million to 848,800 years ago',-3.7e6,YA(848800),V('29'),None,'The “Fourth World”. The races are planted again with help from Sirius B.','humans'),
+('The Drakon arrive from Orion','About 1 million years ago',-1e6,None,V('44'),None,'They tamper with human genes.','',3),
+('The Nephilim','950,000 years ago',-950000,None,V('45 to 46'),None,'Children of Anunnaki and humans, later removed by treaty.','anunnaki'),
+('The Thousand Years’ War','850,000 to 848,800 years ago',YA(850000),YA(848800),V('48 to 50'),None,'Elohim fight Anunnaki. The Treaty of El-Annu ends it. A second flood falls near 849,000 years ago.','flood anunnaki',1),
+('The Arc of the Covenant is built','840,000 years ago',YA(840000),None,V('51'),None,'Not a chest but a portal between Earth’s core and the Andromeda galaxy.',''),
+('Third Seeding: the present lineage','800,000 years ago',YA(800000),None,V('55 to 56 and 328'),None,'The Urtites found a Priesthood of Ur. The later chronology gives 798,000 BC.','humans',1),
+('Neanderthals are made as slaves','250,000 BC',-250000,None,V('328'),None,'Enki, Enlil and Marduk are said to have bred them from raided human colonies.','humans anunnaki'),
+('Twelve discs are given to humanity','246,000 BC',-246000,None,V('328'),None,'The CDT-Plates, said to hold all later scriptures in their original form.','',1),
+('Pole shift and fall of Brenaui','208,216 BC',-208216,None,V('328'),None,'The last time the star gates opened. Ten of the twelve discs are taken back.','cycle harvest',1),
+('Homo sapiens by “upgrades”','155,000 to 148,000 BC',-155000,-148000,V('329'),None,'Four breeding steps lead from Neanderthal to modern humans.','humans',3),
+('Anunnaki occupation','148,000 to 75,000 BC',-148000,-75000,V('329'),None,'They hold the surface while humans live underground, until a rebellion of Inner Earth peoples.','anunnaki',1),
+('Today’s races are seeded in turn','73,000 to 63,000 BC',-73000,-63000,V('329'),None,'The root races of Theosophy, each paired with a “Cloister”.','humans'),
+('Lemuria is destroyed','50,000 BC',-50000,None,V('58 and 319'),None,'Anunnaki let the Dracos in, and the Pacific continent of Muarivhi is lost.','lemuria',1),
+('The Great Pyramid and Sphinx are first built','46,459 BC',-46459,None,V('61 to 62'),None,'A teleport station over the Arc of the Covenant, with an outpost on Mars.','pyramid',1),
+('Atlantis is reduced to three islands','28,000 BC',-28000,None,V('62 and 319'),None,'Generator crystals explode. Giza stops working. Cayce gives the same year.','atlantis',1),
+('Lucifer Rebellion','25,500 BC',-25500,None,V('319'),None,'Nibiruian Anunnaki seize the solar star gate and plant a control grid at Stonehenge.','anunnaki',1),
+('Thoth defects','22,340 BC',-22340,None,AR,None,'He writes part of one disc down as the Emerald Tablets and keeps it. In this account he is the betrayer.','thoth',1),
+('A new 26,556-year cycle, and a massacre','22,326 BC',-22326,None,V('65 to 67 and 319'),None,'The star-gate opening fails, and the Eieyani priests are killed at Kauai.','cycle harvest',1),
+('The freeze-out','21,900 to 14,000 BC',-21900,-14000,V('320'),None,'A water canopy is collapsed over Atlantis on purpose, starting an ice age.',''),
+('Attack on Egypt, Giza is rebuilt','10,500 BC',-10500,None,V('64 and 320'),None,'Air raids reach Mars and Egypt. The pyramid is rebuilt facing Alcyone, and Atlantis falls to the Anunnaki.','pyramid atlantis',1),
+('Luciferian Covenant','9560 BC',-9560,None,V('320'),None,'The competing factions agree on a common plan.','anunnaki',3),
+('The Atlantean flood','9558 BC',-9558,None,V('72 to 73 and 320'),None,'A pulse aimed at the Arc rebounds on Atlantis. Page 73 has it vanish entirely; page 320 says large parts stay above water.','atlantis flood',1),
+('Earth is put under quarantine','9540 BC',-9540,None,V('75 to 76'),None,'A “frequency fence” cuts humans off from other worlds and from their own memory.',''),
+('Invasion of Sumer','8900 BC',-8900,None,V('321'),None,'Anunnaki lines set themselves up as kings of Larsa, Babylon and Akkad, about 6,000 years before those cities had kings.','sumer anunnaki',1),
+('Invasion of Egypt','8400 BC',-8400,None,V('321'),None,'Thoth and Enki’s side comes from Sumer and founds the line of Osiris, Isis and Horus.','thoth anunnaki'),
+('Centaurian War','5900 BC',-5900,None,V('321'),None,'Fought in England, India, Egypt and Tibet. The book says the Mahabharata records part of it.','',3),
+('The Tower of Babel','3470 BC',-3470,None,V('322'),None,'The magnetic grid collapses. Memory, lifespan and language are scrambled. Sitchin’s date is 3450 BC.','babel',1),
+('Djoser takes Egypt','2668 BC',-2668,None,V('322'),None,'Imhotep is called a deposed pharaoh. The date is close to the real Djoser.','pyramid'),
+('Sodom and the Dead Sea cities','2024 BC',-2024,None,V('322'),None,'Destroyed in a bid for world rule. The year is Sitchin’s.','falls',1),
+('Melchizedek, king of Salem','1979 BC',-1979,None,V('98'),None,'Brought from Nibiru to found a priesthood at the future Jerusalem.',''),
+('Hyksos invasion of Egypt','1670 to 1550 BC',-1670,-1550,V('322'),None,'Close to the accepted dates. Their expulsion in 1476 BC is identified with the Exodus.',''),
+('Fall of Akhenaten','1353 BC',-1353,None,V('96 and 323'),None,'His opening of the Halls of Amenti goes wrong. The book dates his reign 1370 to 1353 BC and notes that historians differ.','akhenaten',1),
+('Solomon’s temple is destroyed by a beam','906 BC',-906,None,V('323'),None,'A rescue of the Arc goes wrong. History dates the destruction to 586 BC, by Babylon.',''),
+('Three Christs','12 BC to AD 23',-12,23,V('99 and 323 to 324')+'; The Real Christmas Story',None,'Jesheua is born near Bethlehem in 12 BC. He and two others are later merged into one figure.','jesus',1),
+('Council of Nicaea','AD 325',325,None,V('324'),None,'Said to have edited the Bible to hide the teaching. The council’s real agenda was different.','jesus',1),
+('King Arthur’s mission','AD 608',608,None,V('324'),None,'Arthur, born in 559, hides the Arc’s tools in England.',''),
+('The Cathars are destroyed','1244',1244,None,V('325'),None,'They are said to have held one of the discs.','jesus'),
+('Remote contact resumes','1750',1750,None,V('326'),None,'The source of what becomes the New Age movement, which the book calls a deception.','contact'),
+('Zeta treaties and Majestic 12','1930s to 1940s',1930,1949,V('326'),None,'Secret agreements with governments. The Majestic 12 papers surfaced only in 1984.','contact',1),
+('Orion intrusion','1983',1983,None,V('326'),None,'The year of the claimed Montauk event.','contact'),
+('Pleiadian-Sirian Agreements','November 1992',1992.88,None,V('318 and 326'),None,'Some Anunnaki join the guardians. The year The Montauk Project was published.','contact anunnaki'),
+('Voyagers I and II are published','1999',1999,None,'Copyright page, Voyagers II',None,'A second edition with the long chronology follows in 2002.','',1),
+('Star-gate cycle','2000 to 2017',2000,2017,V('318 and 65 to 67'),None,'The first opening since 208,216 BC. Mass ascension was set for 2012 to 2017.','cycle harvest',1),
+('Planned pole shift','2003 to 2008',2003,2008,V('318 and 330'),None,'Forecast as the enemy’s plan. It did not happen.','harvest'),
+('The schedule is extended','2008 to 3333',2008,3333,'Doorways Through Time, p. 18',None,'Later handbooks move the ascension over a thousand years ahead.','harvest cycle'),
+('Final ascension wave','AD 4230',4230,None,V('66 to 67'),None,'The last date in any of the layers.','harvest cycle',1),
+])
+
+ATM='https://atmanfiles.com'
+layer('atman','The Atman Files','fiction','2026','Films by “Sieb Fothers”',
+'A film series in found-footage style, labelled by its maker as AI-generated. It retells many of the older layers: Houses with Sumerian names farm human worlds for a soul-substance.',
+[['atmanfiles.com','https://atmanfiles.com'],['YouTube: Sieb Fothers','https://www.youtube.com/@siebfothers'],['GitHub: btcx-files','https://github.com/suebtwist/btcx-files']],
+'The films give an order but no dates, so the story itself appears under stories without dates. Only the frame story is on the scale.',
+[
+('613 files arrive on mining rigs','February 2018',2018.12,None,'BTCX notes on GitHub','https://github.com/suebtwist/btcx-files','The frame story: unreadable recordings are saved over seven days. This cannot be checked from outside.','',1),
+('Conversion begins','11 June 2026',2026.44,None,'BTCX notes on GitHub','https://github.com/suebtwist/btcx-files','The maker says an AI model found a pattern in the files. The first uploads follow from July.','',1),
+('The Last Words of Thoth','December 2026',2026.95,None,'File 046','https://www.youtube.com/watch?v=qcweR6t5hSE','The earliest part of the story, released among the last.','thoth'),
+],[
+('The makers and Manu','File 046','https://www.youtube.com/watch?v=qcweR6t5hSE','A people called the Children give Manu their writings before he has a body. When he comes to meet them, no one is there.','humans'),
+('Thoth is condemned','File 046','https://www.youtube.com/watch?v=qcweR6t5hSE','The Court of Forty-Two sentences Thoth for teaching that Manu had makers. He takes poison and recants to save his school.','thoth'),
+('Five Houses farm worlds','File 365','https://www.youtube.com/watch?v=t_MC97bpXSw','People are planted on fields, bound by priests, law and calendar, and harvested for Atman.','harvest anunnaki humans'),
+('Watchers and flood','File 548 and myth Shorts',ATM,'A lord finds a field’s yield corrupt, floods it, and spares Ziusudra to tell the story.','flood'),
+('House Abeshu falls','Files 070, 373, 569',ATM,'Its architects miscalculate the wait between harvests. The House of An takes what is left.',''),
+('A harvest, seen as glory','File 348','https://www.youtube.com/watch?v=YdOzvoMePK8','A trainee in Marduk’s fleet flinches and ruins an extraction.','harvest'),
+('Stone is raised by sound','Files 162, 435, 454',ATM,'Pyramids are built, tuned and opened. These films have almost no translated speech.','pyramid'),
+('The lost fleet is judged','File 370',ATM,'A return planned for 2,160 field years comes late, and six ships are lost. 2,160 is one zodiac age of precession.','cycle'),
+('Houses at war','File 293',ATM,'A mediator warns that everything they have rests on Atman.','anunnaki'),
+('Asura teaches his field','File 373','https://www.youtube.com/watch?v=boVAkGuvOSU','Marduk persuades the passed-over son of House Ra to give humans measures and writing. The field destroys the fleet and is erased.','anunnaki'),
+('Peace with Enlai','Brothers',ATM,'Marduk offers a treaty and a shield against something from beyond.','anunnaki'),
+('Norea asks questions','File 526',ATM,'The Houses’ own filmmaker asks Marduk why fields are erased.',''),
+('The Zola strike','Files 512, 569',ATM,'Rebels attack a ceremony, temples in twelve cities and a ship at Nippur. They are never more than eight.',''),
+('Two are left','File 569','https://www.youtube.com/watch?v=ZAq2jHzSojI','Gilgamesh, a Brahman who quit, and Enkidu, a freed human, ask Norea for a film.',''),
+('The ruins','File 570','https://www.youtube.com/watch?v=cDeKQPF42Oc','They walk through a dead temple, and a veteran explains why the crop must never be listened to.','harvest'),
+('The archive reaches us','Batch 01, Fan Mail',ATM,'The recordings land on mining rigs in 2018. Who sent them is not said.',''),
+],'-')
+
+threads=[
+('great-pyramid','pyramid','The Great Pyramid','Six accounts across 44,000 years','Papyri, gang marks, radiocarbon and the builders’ town all give about 2600 to 2560 BC. The 10,500 BC date starts with Cayce in 1932, and later authors move it or repeat it.'),
+('atlantis','atlantis','Atlantis sinks','From 850,000 years ago to 7600 BC','Plato is the only ancient source. Theosophy, Cayce, Ra and Deane each add earlier sinkings, but nearly all keep a last one close to his 9600 BC. There is no sunken continent in the Atlantic.'),
+('great-flood','flood','The great flood','Local silt, a global story','Several river floods buried Sumerian cities in different centuries. Sea level rose over 100 metres after the Ice Age, but over thousands of years. No layer of a single worldwide flood exists.'),
+('making-of-humans','humans','The making of humans','Found, moulded, bred or seeded','Fossils show a gradual line in Africa. The Sumerian poems have gods mould workers from clay. Sitchin turns the clay into genetics, and Deane multiplies the event into three seedings.'),
+('lemuria','lemuria','Lemuria is lost','A zoologist’s guess that became a continent','The name dates from 1864. Theosophy peopled it in 1888, and later layers moved its end from 4 million years ago to about 50,000 BC.'),
+('thoth','thoth','Thoth','Builder, king, sage or traitor','In Egypt he is the god of writing. Doreal makes him an Atlantean king who builds the pyramid, Deane a thief who defects, and The Atman Files a teacher put to death.'),
+('anunnaki','anunnaki','The Anunnaki','From “offspring of An” to rival star houses','In the tablets the word is a collective name for the great gods. As a visiting race they first appear in Sitchin in 1976. Deane splits them into factions, and The Atman Files turns them into Houses.'),
+('sumer','sumer','Sumer’s first kings','What was written then and claimed later','Named kings appear on objects from about 2700 BC. The King List was put together some 600 years later as a political text. Sitchin and Deane push the beginnings far back.'),
+('babel','babel','Babel and the one language','3470, 3450 or no date at all','A Sumerian poem has Enki confuse human speech. Sitchin dates the event to 3450 BC, and Deane, writing later, to 3470 BC. There was never a moment when all people spoke one recorded language.'),
+('fall-of-ur','falls','The fall of Ur and 2024 BC','One city, twenty years, two weapons','Ur fell to an Elamite army in 2004 BC. Sitchin reads its laments as fallout from a nuclear strike in 2024 BC. Deane uses that same year for Sodom.'),
+('akhenaten','akhenaten','Akhenaten','One king, three causes','His reign is well dated by Egyptian records. Ra and Deane both explain his religion by outside contact.'),
+('early-church','jesus','Jesus and the early church','Real dates, added causes','Deane keeps the dates of Nicaea and the Cathars but gives them a hidden purpose that no document of those periods supports.'),
+('26000-years','cycle','The 26,000-year cycle','A real motion turned into a deadline','Precession takes about 25,772 years and has no start or end. Ra rounds it to 25,000 years, Deane gives 26,556, and both attach a harvest or ascension to its close.'),
+('harvest','harvest','Harvest and ascension','The date keeps moving','Ra expected about 2011. Deane gave 2012 to 2017, then 3333 and 4230. The Atman Files makes the harvest literal and leaves out the date.'),
+('contact','contact','UFO names that travel','Ashtar, Semjase, Montauk, Majestic 12','Each name can be followed from its first appearance in UFO writing to its place in Deane’s books.'),
+]
+layer('texts','Other ancient texts','tradition','About 1800 BC to AD 400','Babylonian, Egyptian, Hebrew, Greek, Indian and Gnostic writers',
+'Older texts that lend names and scenes to the modern layers, above all to The Atman Files.',
+[['Epic of Gilgamesh, overview','https://en.wikipedia.org/wiki/Epic_of_Gilgamesh'],['UCL Digital Egypt: Book of the Dead, chapter 125','https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125b.html'],['Book of Enoch, overview','https://en.wikipedia.org/wiki/Book_of_Enoch'],['Norea, overview','https://en.wikipedia.org/wiki/Norea']],
+'Each text sits at the approximate date it was written or first copied. Several are older in part, and most dates are scholarly estimates.',
+[
+('Gilgamesh and Enkidu','About 1800 to 1700 BC',-1800,-1700,'Epic of Gilgamesh, Old Babylonian version','https://en.wikipedia.org/wiki/Epic_of_Gilgamesh','Shamhat brings the wild man Enkidu out of the steppe, and he becomes the king’s friend. The ferryman Urshanabi appears in the same story.','sumer flood',1),
+('Forty-two judges of the dead','From about 1550 BC',-1550,None,'Book of the Dead, chapter 125','https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125b.html','The dead deny one sin before each of forty-two assessors. Thoth records the verdict.','thoth',1),
+('Manu survives the flood','About 800 to 600 BC',-800,-600,'Shatapatha Brahmana 1.8.1','https://en.wikipedia.org/wiki/Shatapatha_Brahmana','A fish warns Manu to build a ship. He is the only one left, and mankind descends from him.','flood humans',1),
+('Genesis: flood and Babel','About 600 to 400 BC',-600,-400,'Genesis 6 to 11','https://en.wikipedia.org/wiki/Book_of_Genesis','Noah’s flood and the tower whose builders lose their one language.','flood babel humans',1),
+('Socrates drinks the hemlock','399 BC',-399,None,'Plato, Phaedo 117e to 118a',None,'Condemned in Athens for his teaching, he goes numb from the feet upward and dies when the cold reaches his heart.','',1),
+('The Watchers take human wives','About 300 to 200 BC',-300,-200,'1 Enoch 6 to 11, Book of the Watchers','https://en.wikipedia.org/wiki/Book_of_Enoch','Heavenly beings father giants and teach people forbidden skills. A flood follows.','flood anunnaki',1),
+('The four ages are measured','About 200 BC to AD 200',-200,200,'Laws of Manu 1.69 to 71','https://en.wikipedia.org/wiki/Yuga_cycle','The world ages last 4,800, 3,600, 2,400 and 1,200 years of the gods. The first is called Krita.','cycle',1),
+('Norea defies the rulers','Copied about AD 350 to 400',350,400,'Hypostasis of the Archons, Nag Hammadi Codex II','https://en.wikipedia.org/wiki/Norea','A Gnostic heroine resists the powers that made the world and asks an angel where they come from.','flood',1),
+])
+
+CMP={
+1:[('texts-03','Manu is the ancestor of mankind.')],
+2:[('texts-02','The court has forty-two members.'),('texts-05','The poison numbs him from the feet up in the same way.'),('doreal-02','Thoth as a teacher among humans.')],
+3:[('sumer-14','People are made to work for the gods.'),('sitchin-05','People are bred as a workforce.'),('ra-08','Souls are harvested at fixed intervals.')],
+4:[('sumer-15','Ziusudra is warned and survives.'),('texts-06','Lords take human wives.'),('record-21','The real flood layer in his city.')],
+7:[('ra-13','A pyramid raised without builders.'),('record-23','How the Great Pyramid was really built.')],
+8:[('precession-02','2,160 is one twelfth of 25,920, the old round figure for the cycle.')],
+9:[('sitchin-12','Rival houses of gods fight on Earth.')],
+10:[('texts-07','One age lasts 2,400 years, and Krita is the name of another.'),('record-18','When people really began to write.')],
+11:[('sitchin-13','The war ends in a peace conference.')],
+12:[('texts-08','Norea questions the rulers.')],
+14:[('texts-01','Gilgamesh, Enkidu, Shamhat and Urshanabi all come from here.')],
+}
+p=OUT+'/atman.json'; d=json.load(open(p))
+for n,c in CMP.items(): d['sequence'][n-1]['compare']=[{'id':i,'why':w} for i,w in c]
+d['sequenceNote']='Sixteen steps in the order the site gives its films. Several placements are uncertain. “Compare with” names older, dated sources that a step echoes. The films came later than all of them, so a match shows borrowing, not confirmation. Placed at those dates, the steps would fall out of order.'
+json.dump(d,open(p,'w'),ensure_ascii=False,indent=1)
+L.remove('precession');L.insert(1,'precession');L.remove('texts');L.insert(3,'texts')
+json.dump({'layers':L,'threads':[{'id':a,'key':b,'title':c,'subtitle':s,'note':n} for a,b,c,s,n in threads]},open(f'{OUT}/index.json','w'),ensure_ascii=False,indent=1)
+r=open('README.md').read()
+for a,b in [('sets thirteen accounts','sets fourteen accounts'),('Sumerian and Akkadian texts, Plato, Hopi tradition','Sumerian and Akkadian texts, Other ancient texts, Plato, Hopi tradition'),('They appear under "Stories without dates".','They appear under "Stories without dates". A step can have a `compare` list with the `id` of a dated event it echoes and a short `why`.')]: r=r.replace(a,b)
+open('README.md','w').write(r)
+=== index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>History in layers</title>
+<meta name="claude:search" content="Interactive timeline that sets fourteen accounts of the human past side by side: archaeology, Sumerian and other ancient texts, Plato, Hopi tradition, Theosophy, Edgar Cayce, the Emerald Tablets, Sitchin, the Ra Material, UFO literature, Ashayana Deane and The Atman Files. Every entry names its source.">
+<meta name="description" content="Fourteen accounts of the human past on one scale, with the source named for every entry.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>History in layers</h1>
+  <p class="lede"><span id="counts">Fourteen accounts</span> of the human past on one scale. Each entry shows what a source says and where it says it. It is not proof that the event happened.</p>
+</header>
+
+<div class="tools" id="tools">
+  <div class="row">
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" data-view="timeline" aria-pressed="true">Timeline</button>
+      <button type="button" data-view="list" aria-pressed="false">List</button>
+    </div>
+    <label class="field grow"><span class="vh">Search events</span><input id="q" type="search" placeholder="Search events and sources" autocomplete="off"></label>
+    <label class="field th"><span class="vh">Follow one event</span><select id="threadSel"><option value="">Follow one event</option></select></label>
+    <div class="pop">
+      <button type="button" id="layersBtn" class="btn" aria-expanded="false" aria-controls="layersPop">Layers <span id="layersN"></span></button>
+      <div id="layersPop" class="popbox" hidden></div>
+    </div>
+  </div>
+  <div class="row eras" id="eras" role="group" aria-label="Jump to a period"></div>
+  <div class="row legend" id="legend" role="group" aria-label="Kinds of source"></div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+</div>
+
+<main class="stage" id="stage">
+  <section class="board" id="board" aria-label="Timeline">
+    <div class="axis" id="axis">
+      <div class="axlab">
+        <button type="button" class="btn sq" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="btn sq" id="zin" aria-label="Zoom in">+</button>
+      </div>
+      <div class="axplot" id="axplot" tabindex="0" role="group" aria-label="Time axis. Arrow keys move, plus and minus zoom."></div>
+    </div>
+    <div class="lanes" id="lanes">
+      <svg class="grid" id="grid" aria-hidden="true"></svg>
+      <svg class="thread" id="threadSvg" aria-hidden="true"></svg>
+    </div>
+    <p class="hint">Drag to move. Pinch, or hold Ctrl or ⌘ and scroll, to zoom. The scale is compressed: each step to the left covers far more time than the one before it.</p>
+  </section>
+  <section class="listv" id="listv" aria-label="List of events" hidden></section>
+  <aside class="panel" id="panel" aria-label="Details" tabindex="-1"></aside>
+</main>
+
+<section class="undated" id="undated" hidden>
+  <h2>Stories without dates</h2>
+  <p class="intro">These three accounts give an order of events but no years, so they are not placed on the scale.</p>
+  <div id="seqs"></div>
+</section>
+
+<section class="sources" id="sources" hidden>
+  <h2>Sources and limits</h2>
+  <div id="srcs" class="srcgrid"></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
+=== check.mjs
+// Checks the data files. Run: node check.mjs
+import {readFileSync, readdirSync} from 'node:fs';
+const read = f => JSON.parse(readFileSync(new URL(`data/${f}`, import.meta.url)));
+const errors = [], bad = (where, what) => errors.push(`${where}: ${what}`);
+const index = read('index.json'), keys = new Set(index.threads.map(t => t.key)), ids = new Set(), used = new Set();
+const kinds = ['evidence', 'tradition', 'claim', 'fiction'];
+const files = readdirSync(new URL('data/', import.meta.url)).filter(f => f !== 'index.json').map(f => f.replace('.json', ''));
+for (const f of files) if (!index.layers.includes(f)) bad(f, 'not listed in data/index.json');
+let events = 0, steps = 0; const compare = [];
+for (const id of index.layers){
+  const l = read(`${id}.json`);
+  if (l.id !== id) bad(id, 'id does not match the file name');
+  if (!kinds.includes(l.kind)) bad(id, `unknown kind "${l.kind}"`);
+  for (const k of ['name', 'written', 'by', 'about', 'limits']) if (!l[k]) bad(id, `missing ${k}`);
+  if (!l.sources?.length) bad(id, 'no sources');
+  for (const e of [...l.events, ...(l.sequence || [])]){
+    if (ids.has(e.id)) bad(e.id, 'id used twice'); ids.add(e.id);
+    for (const k of ['title', 'ref', 'text']) if (!e[k]) bad(e.id, `missing ${k}`);
+    if (e.url && !/^https:\/\//.test(e.url)) bad(e.id, 'url must start with https://');
+    for (const c of e.compare || []) compare.push([e.id, c]);
+    for (const t of e.threads || []) keys.has(t) ? used.add(t) : bad(e.id, `unknown thread "${t}"`);
+  }
+  for (const e of l.events){
+    events++;
+    if (!e.when) bad(e.id, 'missing when');
+    if (typeof e.from !== 'number') bad(e.id, 'from must be a year');
+    if (e.to !== undefined && e.to < e.from) bad(e.id, 'to is earlier than from');
+  }
+  steps += (l.sequence || []).length;
+}
+for (const [id, c] of compare) if (!ids.has(c.id) || !c.why) bad(id, `compare "${c.id}" needs a known event id and a why`);
+for (const k of keys) if (!used.has(k)) bad('index.json', `thread "${k}" has no events`);
+if (errors.length){ console.error(errors.join('\n')); process.exit(1); }
+console.log(`${index.layers.length} layers, ${events} dated events, ${steps} undated steps, ${keys.size} threads. No problems found.`);
