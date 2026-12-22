@@ -1,0 +1,65 @@
+{
+ "id": "precession",
+ "name": "Precession of the equinoxes",
+ "kind": "evidence",
+ "written": "Measured since about 130 BC",
+ "by": "Astronomy",
+ "about": "Earth’s axis turns slowly like a spinning top, once in about 25,772 years. This real cycle stands behind most of the “26,000-year” cycles in the other layers.",
+ "limits": "The two cycle bars are calculated backwards from AD 2000 with today’s rate. The starting point is arbitrary: nothing happens when a cycle ends.",
+ "sources": [
+  [
+   "Capitaine et al., Expressions for IAU 2000 precession quantities (2003)",
+   "https://doi.org/10.1051/0004-6361:20031539"
+  ]
+ ],
+ "events": [
+  {
+   "id": "precession-01",
+   "title": "One full cycle earlier",
+   "when": "About 49,500 to 23,800 BC",
+   "from": -49544,
+   "to": -23772,
+   "ref": "Calculated from 25,772 years",
+   "text": "The turn of the axis before last.",
+   "threads": [
+    "cycle"
+   ]
+  },
+  {
+   "id": "precession-02",
+   "title": "One full cycle",
+   "when": "About 23,800 BC to AD 2000",
+   "from": -23772,
+   "to": 2000,
+   "ref": "Calculated from 25,772 years",
+   "text": "The pole star changes and the equinox drifts once around the zodiac, about 2,150 years to each sign.",
+   "threads": [
+    "cycle"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "precession-03",
+   "title": "Hipparchus discovers precession",
+   "when": "About 130 BC",
+   "from": -130,
+   "ref": "Ptolemy, Almagest VII",
+   "text": "He compares his star positions with older ones and finds that the equinox has moved.",
+   "threads": [
+    "cycle"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "precession-04",
+   "title": "Newton explains it",
+   "when": "1687",
+   "from": 1687,
+   "ref": "Newton, Principia, book III",
+   "text": "The pull of the Sun and Moon on Earth’s bulging equator turns the axis.",
+   "threads": [
+    "cycle"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "id": "texts",
+ "name": "Other ancient texts",
+ "kind": "tradition",
+ "written": "About 1800 BC to AD 400",
+ "by": "Babylonian, Egyptian, Hebrew, Greek, Indian and Gnostic writers",
+ "about": "Older texts that lend names and scenes to the modern layers, above all to The Atman Files.",
+ "limits": "Each text sits at the approximate date it was written or first copied. Several are older in part, and most dates are scholarly estimates.",
+ "sources": [
+  [
+   "Epic of Gilgamesh, overview",
+   "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
+  ],
+  [
+   "UCL Digital Egypt: Book of the Dead, chapter 125",
+   "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125b.html"
+  ],
+  [
+   "Book of Enoch, overview",
+   "https://en.wikipedia.org/wiki/Book_of_Enoch"
+  ],
+  [
+   "Norea, overview",
+   "https://en.wikipedia.org/wiki/Norea"
+  ]
+ ],
+ "events": [
+  {
+   "id": "texts-01",
+   "title": "Gilgamesh and Enkidu",
+   "when": "About 1800 to 1700 BC",
+   "from": -1800,
+   "to": -1700,
+   "ref": "Epic of Gilgamesh, Old Babylonian version",
+   "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh",
+   "text": "Shamhat brings the wild man Enkidu out of the steppe, and he becomes the king’s friend. The ferryman Urshanabi appears in the same story.",
+   "threads": [
+    "sumer",
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "texts-02",
+   "title": "Forty-two judges of the dead",
+   "when": "From about 1550 BC",
+   "from": -1550,
+   "ref": "Book of the Dead, chapter 125",
+   "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125b.html",
+   "text": "The dead deny one sin before each of forty-two assessors. Thoth records the verdict.",
+   "threads": [
+    "thoth"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "texts-03",
+   "title": "Manu survives the flood",
+   "when": "About 800 to 600 BC",
+   "from": -800,
+   "to": -600,
+   "ref": "Shatapatha Brahmana 1.8.1",
+   "url": "https://en.wikipedia.org/wiki/Shatapatha_Brahmana",
+   "text": "A fish warns Manu to build a ship. He is the only one left, and mankind descends from him.",
+   "threads": [
+    "flood",
+    "humans"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "texts-04",
+   "title": "Genesis: flood and Babel",
+   "when": "About 600 to 400 BC",
+   "from": -600,
+   "to": -400,
+   "ref": "Genesis 6 to 11",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Genesis",
+   "text": "Noah’s flood and the tower whose builders lose their one language.",
+   "threads": [
+    "flood",
+    "babel",
+    "humans"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "texts-05",
+   "title": "Socrates drinks the hemlock",
+   "when": "399 BC",
+   "from": -399,
+   "ref": "Plato, Phaedo 117e to 118a",
+   "text": "Condemned in Athens for his teaching, he goes numb from the feet upward and dies when the cold reaches his heart.",
+   "weight": 1
+  },
+  {
+   "id": "texts-06",
+   "title": "The Watchers take human wives",
+   "when": "About 300 to 200 BC",
+   "from": -300,
+   "to": -200,
+   "ref": "1 Enoch 6 to 11, Book of the Watchers",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Enoch",
+   "text": "Heavenly beings father giants and teach people forbidden skills. A flood follows.",
+   "threads": [
+    "flood",
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "texts-07",
+   "title": "The four ages are measured",
+   "when": "About 200 BC to AD 200",
+   "from": -200,
+   "to": 200,
+   "ref": "Laws of Manu 1.69 to 71",
+   "url": "https://en.wikipedia.org/wiki/Yuga_cycle",
+   "text": "The world ages last 4,800, 3,600, 2,400 and 1,200 years of the gods. The first is called Krita.",
+   "threads": [
+    "cycle"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "texts-08",
+   "title": "Norea defies the rulers",
+   "when": "Copied about AD 350 to 400",
+   "from": 350,
+   "to": 400,
+   "ref": "Hypostasis of the Archons, Nag Hammadi Codex II",
+   "url": "https://en.wikipedia.org/wiki/Norea",
+   "text": "A Gnostic heroine resists the powers that made the world and asks an angel where they come from.",
+   "threads": [
+    "flood"
+   ],
+   "weight": 1
+  }
+ ]
+}

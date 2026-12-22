@@ -1,0 +1,658 @@
+{
+ "id": "deane",
+ "name": "Ashayana Deane",
+ "kind": "claim",
+ "written": "1999 to 2013",
+ "by": "Ashayana Deane, first published as Anna Hayes",
+ "about": "The Voyagers books, presented as messages from a “Guardian Alliance” and translations of discs from 246,000 BC. The most detailed timeline of all the layers.",
+ "limits": "The discs have never been shown. The books also claim that hidden bloodlines rule the world. That idea has no evidence behind it and a long history of use against real peoples, so those passages are left out or reported neutrally. “Years ago” is counted from AD 2000.",
+ "sources": [
+  [
+   "Deane, Voyagers II: The Secrets of Amenti, 2nd ed. (2002), pp. 1 to 77, 96 to 99 and 317 to 330",
+   null
+  ],
+  [
+   "Deane, Angelic Realities (2001)",
+   null
+  ],
+  [
+   "Deane, The Real Christmas Story (2001)",
+   null
+  ],
+  [
+   "Deane, Doorways Through Time",
+   null
+  ]
+ ],
+ "events": [
+  {
+   "id": "deane-01",
+   "title": "The life-wave is seeded",
+   "when": "950 billion years ago",
+   "from": -950000000000.0,
+   "ref": "Angelic Realities (2001), introduction",
+   "text": "Three founder races appear in Lyra: feline, avian and aquatic. About 70 times the age of the universe.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-02",
+   "title": "Guardian organisations are formed",
+   "when": "250 billion years ago",
+   "from": -250000000000.0,
+   "ref": "Angelic Realities (2001), introduction",
+   "text": "An association of free worlds is set up after wars among the founders."
+  },
+  {
+   "id": "deane-03",
+   "title": "The Anunnaki are created",
+   "when": "568 million years ago",
+   "from": -568000000.0,
+   "ref": "Angelic Realities (2001), introduction",
+   "text": "Made by fallen Elohim to destroy the new human line.",
+   "threads": [
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-04",
+   "title": "Humans are seeded on Tara",
+   "when": "560 million years ago",
+   "from": -560000000.0,
+   "ref": "Voyagers II (2002), pp. 1 to 2",
+   "text": "The Turaneusiams, with twelve strands of DNA, live on a higher counterpart of Earth.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-05",
+   "title": "Tara breaks and the solar system falls out",
+   "when": "550 million years ago",
+   "from": -550000000.0,
+   "ref": "Voyagers II (2002), pp. 5 to 6",
+   "text": "Power generators explode. Fragments become Earth, Mars, Nibiru and the other planets. This is the “fall of man”.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-06",
+   "title": "Five Cloistered Races on a parallel Earth",
+   "when": "250 to 25 million years ago",
+   "from": -250000000.0,
+   "to": -25000000.0,
+   "ref": "Voyagers II (2002), pp. 9 to 10",
+   "text": "The “Second World”, a term the book takes from Native American tradition.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "deane-07",
+   "title": "The Halls of Amenti are built",
+   "when": "25 million years ago",
+   "from": -25000000.0,
+   "ref": "Voyagers II (2002), pp. 11 to 15",
+   "text": "Six portals lead lost souls back to Tara. The name appears first in Doreal’s tablets.",
+   "threads": [
+    "thoth",
+    "harvest"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-08",
+   "title": "The Electric Wars",
+   "when": "5,509,000 to 5,508,100 years ago",
+   "from": -5507000,
+   "to": -5506100,
+   "ref": "Voyagers II (2002), pp. 18 to 19",
+   "text": "Anunnaki and others try to end the human experiment.",
+   "threads": [
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "deane-09",
+   "title": "First flood and quick freeze",
+   "when": "5.5 million years ago",
+   "from": -5500000.0,
+   "ref": "Voyagers II (2002), p. 22",
+   "text": "The poles tilt, and most life on the surface dies.",
+   "threads": [
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-10",
+   "title": "Second Seeding",
+   "when": "3.7 million to 848,800 years ago",
+   "from": -3700000.0,
+   "to": -846800,
+   "ref": "Voyagers II (2002), p. 29",
+   "text": "The “Fourth World”. The races are planted again with help from Sirius B.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "deane-11",
+   "title": "The Drakon arrive from Orion",
+   "when": "About 1 million years ago",
+   "from": -1000000.0,
+   "ref": "Voyagers II (2002), p. 44",
+   "text": "They tamper with human genes.",
+   "weight": 3
+  },
+  {
+   "id": "deane-12",
+   "title": "The Nephilim",
+   "when": "950,000 years ago",
+   "from": -950000,
+   "ref": "Voyagers II (2002), pp. 45 to 46",
+   "text": "Children of Anunnaki and humans, later removed by treaty.",
+   "threads": [
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "deane-13",
+   "title": "The Thousand Years’ War",
+   "when": "850,000 to 848,800 years ago",
+   "from": -848000,
+   "to": -846800,
+   "ref": "Voyagers II (2002), pp. 48 to 50",
+   "text": "Elohim fight Anunnaki. The Treaty of El-Annu ends it. A second flood falls near 849,000 years ago.",
+   "threads": [
+    "flood",
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-14",
+   "title": "The Arc of the Covenant is built",
+   "when": "840,000 years ago",
+   "from": -838000,
+   "ref": "Voyagers II (2002), p. 51",
+   "text": "Not a chest but a portal between Earth’s core and the Andromeda galaxy."
+  },
+  {
+   "id": "deane-15",
+   "title": "Third Seeding: the present lineage",
+   "when": "800,000 years ago",
+   "from": -798000,
+   "ref": "Voyagers II (2002), pp. 55 to 56 and 328",
+   "text": "The Urtites found a Priesthood of Ur. The later chronology gives 798,000 BC.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-16",
+   "title": "Neanderthals are made as slaves",
+   "when": "250,000 BC",
+   "from": -250000,
+   "ref": "Voyagers II (2002), p. 328",
+   "text": "Enki, Enlil and Marduk are said to have bred them from raided human colonies.",
+   "threads": [
+    "humans",
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "deane-17",
+   "title": "Twelve discs are given to humanity",
+   "when": "246,000 BC",
+   "from": -246000,
+   "ref": "Voyagers II (2002), p. 328",
+   "text": "The CDT-Plates, said to hold all later scriptures in their original form.",
+   "weight": 1
+  },
+  {
+   "id": "deane-18",
+   "title": "Pole shift and fall of Brenaui",
+   "when": "208,216 BC",
+   "from": -208216,
+   "ref": "Voyagers II (2002), p. 328",
+   "text": "The last time the star gates opened. Ten of the twelve discs are taken back.",
+   "threads": [
+    "cycle",
+    "harvest"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-19",
+   "title": "Homo sapiens by “upgrades”",
+   "when": "155,000 to 148,000 BC",
+   "from": -155000,
+   "to": -148000,
+   "ref": "Voyagers II (2002), p. 329",
+   "text": "Four breeding steps lead from Neanderthal to modern humans.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-20",
+   "title": "Anunnaki occupation",
+   "when": "148,000 to 75,000 BC",
+   "from": -148000,
+   "to": -75000,
+   "ref": "Voyagers II (2002), p. 329",
+   "text": "They hold the surface while humans live underground, until a rebellion of Inner Earth peoples.",
+   "threads": [
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-21",
+   "title": "Today’s races are seeded in turn",
+   "when": "73,000 to 63,000 BC",
+   "from": -73000,
+   "to": -63000,
+   "ref": "Voyagers II (2002), p. 329",
+   "text": "The root races of Theosophy, each paired with a “Cloister”.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "deane-22",
+   "title": "Lemuria is destroyed",
+   "when": "50,000 BC",
+   "from": -50000,
+   "ref": "Voyagers II (2002), pp. 58 and 319",
+   "text": "Anunnaki let the Dracos in, and the Pacific continent of Muarivhi is lost.",
+   "threads": [
+    "lemuria"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-23",
+   "title": "The Great Pyramid and Sphinx are first built",
+   "when": "46,459 BC",
+   "from": -46459,
+   "ref": "Voyagers II (2002), pp. 61 to 62",
+   "text": "A teleport station over the Arc of the Covenant, with an outpost on Mars.",
+   "threads": [
+    "pyramid"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-24",
+   "title": "Atlantis is reduced to three islands",
+   "when": "28,000 BC",
+   "from": -28000,
+   "ref": "Voyagers II (2002), pp. 62 and 319",
+   "text": "Generator crystals explode. Giza stops working. Cayce gives the same year.",
+   "threads": [
+    "atlantis"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-25",
+   "title": "Lucifer Rebellion",
+   "when": "25,500 BC",
+   "from": -25500,
+   "ref": "Voyagers II (2002), p. 319",
+   "text": "Nibiruian Anunnaki seize the solar star gate and plant a control grid at Stonehenge.",
+   "threads": [
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-26",
+   "title": "Thoth defects",
+   "when": "22,340 BC",
+   "from": -22340,
+   "ref": "Angelic Realities (2001), introduction",
+   "text": "He writes part of one disc down as the Emerald Tablets and keeps it. In this account he is the betrayer.",
+   "threads": [
+    "thoth"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-27",
+   "title": "A new 26,556-year cycle, and a massacre",
+   "when": "22,326 BC",
+   "from": -22326,
+   "ref": "Voyagers II (2002), pp. 65 to 67 and 319",
+   "text": "The star-gate opening fails, and the Eieyani priests are killed at Kauai.",
+   "threads": [
+    "cycle",
+    "harvest"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-28",
+   "title": "The freeze-out",
+   "when": "21,900 to 14,000 BC",
+   "from": -21900,
+   "to": -14000,
+   "ref": "Voyagers II (2002), p. 320",
+   "text": "A water canopy is collapsed over Atlantis on purpose, starting an ice age."
+  },
+  {
+   "id": "deane-29",
+   "title": "Attack on Egypt, Giza is rebuilt",
+   "when": "10,500 BC",
+   "from": -10500,
+   "ref": "Voyagers II (2002), pp. 64 and 320",
+   "text": "Air raids reach Mars and Egypt. The pyramid is rebuilt facing Alcyone, and Atlantis falls to the Anunnaki.",
+   "threads": [
+    "pyramid",
+    "atlantis"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-30",
+   "title": "Luciferian Covenant",
+   "when": "9560 BC",
+   "from": -9560,
+   "ref": "Voyagers II (2002), p. 320",
+   "text": "The competing factions agree on a common plan.",
+   "threads": [
+    "anunnaki"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-31",
+   "title": "The Atlantean flood",
+   "when": "9558 BC",
+   "from": -9558,
+   "ref": "Voyagers II (2002), pp. 72 to 73 and 320",
+   "text": "A pulse aimed at the Arc rebounds on Atlantis. Page 73 has it vanish entirely; page 320 says large parts stay above water.",
+   "threads": [
+    "atlantis",
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-32",
+   "title": "Earth is put under quarantine",
+   "when": "9540 BC",
+   "from": -9540,
+   "ref": "Voyagers II (2002), pp. 75 to 76",
+   "text": "A “frequency fence” cuts humans off from other worlds and from their own memory."
+  },
+  {
+   "id": "deane-33",
+   "title": "Invasion of Sumer",
+   "when": "8900 BC",
+   "from": -8900,
+   "ref": "Voyagers II (2002), p. 321",
+   "text": "Anunnaki lines set themselves up as kings of Larsa, Babylon and Akkad, about 6,000 years before those cities had kings.",
+   "threads": [
+    "sumer",
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-34",
+   "title": "Invasion of Egypt",
+   "when": "8400 BC",
+   "from": -8400,
+   "ref": "Voyagers II (2002), p. 321",
+   "text": "Thoth and Enki’s side comes from Sumer and founds the line of Osiris, Isis and Horus.",
+   "threads": [
+    "thoth",
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "deane-35",
+   "title": "Centaurian War",
+   "when": "5900 BC",
+   "from": -5900,
+   "ref": "Voyagers II (2002), p. 321",
+   "text": "Fought in England, India, Egypt and Tibet. The book says the Mahabharata records part of it.",
+   "weight": 3
+  },
+  {
+   "id": "deane-36",
+   "title": "The Tower of Babel",
+   "when": "3470 BC",
+   "from": -3470,
+   "ref": "Voyagers II (2002), p. 322",
+   "text": "The magnetic grid collapses. Memory, lifespan and language are scrambled. Sitchin’s date is 3450 BC.",
+   "threads": [
+    "babel"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-37",
+   "title": "Djoser takes Egypt",
+   "when": "2668 BC",
+   "from": -2668,
+   "ref": "Voyagers II (2002), p. 322",
+   "text": "Imhotep is called a deposed pharaoh. The date is close to the real Djoser.",
+   "threads": [
+    "pyramid"
+   ]
+  },
+  {
+   "id": "deane-38",
+   "title": "Sodom and the Dead Sea cities",
+   "when": "2024 BC",
+   "from": -2024,
+   "ref": "Voyagers II (2002), p. 322",
+   "text": "Destroyed in a bid for world rule. The year is Sitchin’s.",
+   "threads": [
+    "falls"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-39",
+   "title": "Melchizedek, king of Salem",
+   "when": "1979 BC",
+   "from": -1979,
+   "ref": "Voyagers II (2002), p. 98",
+   "text": "Brought from Nibiru to found a priesthood at the future Jerusalem."
+  },
+  {
+   "id": "deane-40",
+   "title": "Hyksos invasion of Egypt",
+   "when": "1670 to 1550 BC",
+   "from": -1670,
+   "to": -1550,
+   "ref": "Voyagers II (2002), p. 322",
+   "text": "Close to the accepted dates. Their expulsion in 1476 BC is identified with the Exodus."
+  },
+  {
+   "id": "deane-41",
+   "title": "Fall of Akhenaten",
+   "when": "1353 BC",
+   "from": -1353,
+   "ref": "Voyagers II (2002), pp. 96 and 323",
+   "text": "His opening of the Halls of Amenti goes wrong. The book dates his reign 1370 to 1353 BC and notes that historians differ.",
+   "threads": [
+    "akhenaten"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-42",
+   "title": "Solomon’s temple is destroyed by a beam",
+   "when": "906 BC",
+   "from": -906,
+   "ref": "Voyagers II (2002), p. 323",
+   "text": "A rescue of the Arc goes wrong. History dates the destruction to 586 BC, by Babylon."
+  },
+  {
+   "id": "deane-43",
+   "title": "Three Christs",
+   "when": "12 BC to AD 23",
+   "from": -12,
+   "to": 23,
+   "ref": "Voyagers II (2002), pp. 99 and 323 to 324; The Real Christmas Story",
+   "text": "Jesheua is born near Bethlehem in 12 BC. He and two others are later merged into one figure.",
+   "threads": [
+    "jesus"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-44",
+   "title": "Council of Nicaea",
+   "when": "AD 325",
+   "from": 325,
+   "ref": "Voyagers II (2002), p. 324",
+   "text": "Said to have edited the Bible to hide the teaching. The council’s real agenda was different.",
+   "threads": [
+    "jesus"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-45",
+   "title": "King Arthur’s mission",
+   "when": "AD 608",
+   "from": 608,
+   "ref": "Voyagers II (2002), p. 324",
+   "text": "Arthur, born in 559, hides the Arc’s tools in England."
+  },
+  {
+   "id": "deane-46",
+   "title": "The Cathars are destroyed",
+   "when": "1244",
+   "from": 1244,
+   "ref": "Voyagers II (2002), p. 325",
+   "text": "They are said to have held one of the discs.",
+   "threads": [
+    "jesus"
+   ]
+  },
+  {
+   "id": "deane-47",
+   "title": "Remote contact resumes",
+   "when": "1750",
+   "from": 1750,
+   "ref": "Voyagers II (2002), p. 326",
+   "text": "The source of what becomes the New Age movement, which the book calls a deception.",
+   "threads": [
+    "contact"
+   ]
+  },
+  {
+   "id": "deane-48",
+   "title": "Zeta treaties and Majestic 12",
+   "when": "1930s to 1940s",
+   "from": 1930,
+   "to": 1949,
+   "ref": "Voyagers II (2002), p. 326",
+   "text": "Secret agreements with governments. The Majestic 12 papers surfaced only in 1984.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-49",
+   "title": "Orion intrusion",
+   "when": "1983",
+   "from": 1983,
+   "ref": "Voyagers II (2002), p. 326",
+   "text": "The year of the claimed Montauk event.",
+   "threads": [
+    "contact"
+   ]
+  },
+  {
+   "id": "deane-50",
+   "title": "Pleiadian-Sirian Agreements",
+   "when": "November 1992",
+   "from": 1992.88,
+   "ref": "Voyagers II (2002), pp. 318 and 326",
+   "text": "Some Anunnaki join the guardians. The year The Montauk Project was published.",
+   "threads": [
+    "contact",
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "deane-51",
+   "title": "Voyagers I and II are published",
+   "when": "1999",
+   "from": 1999,
+   "ref": "Copyright page, Voyagers II",
+   "text": "A second edition with the long chronology follows in 2002.",
+   "weight": 1
+  },
+  {
+   "id": "deane-52",
+   "title": "Star-gate cycle",
+   "when": "2000 to 2017",
+   "from": 2000,
+   "to": 2017,
+   "ref": "Voyagers II (2002), pp. 318 and 65 to 67",
+   "text": "The first opening since 208,216 BC. Mass ascension was set for 2012 to 2017.",
+   "threads": [
+    "cycle",
+    "harvest"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "deane-53",
+   "title": "Planned pole shift",
+   "when": "2003 to 2008",
+   "from": 2003,
+   "to": 2008,
+   "ref": "Voyagers II (2002), pp. 318 and 330",
+   "text": "Forecast as the enemy’s plan. It did not happen.",
+   "threads": [
+    "harvest"
+   ]
+  },
+  {
+   "id": "deane-54",
+   "title": "The schedule is extended",
+   "when": "2008 to 3333",
+   "from": 2008,
+   "to": 3333,
+   "ref": "Doorways Through Time, p. 18",
+   "text": "Later handbooks move the ascension over a thousand years ahead.",
+   "threads": [
+    "harvest",
+    "cycle"
+   ]
+  },
+  {
+   "id": "deane-55",
+   "title": "Final ascension wave",
+   "when": "AD 4230",
+   "from": 4230,
+   "ref": "Voyagers II (2002), pp. 66 to 67",
+   "text": "The last date in any of the layers.",
+   "threads": [
+    "harvest",
+    "cycle"
+   ],
+   "weight": 1
+  }
+ ]
+}

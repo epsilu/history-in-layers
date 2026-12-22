@@ -1,13 +1,13 @@
 # History in layers
 
-An interactive timeline that sets thirteen accounts of the human past side by side on one scale, from 950 billion years ago to AD 4230. Every entry names its source, with a page, session, line or file number where there is one.
+An interactive timeline that sets fourteen accounts of the human past side by side on one scale, from 950 billion years ago to AD 4230. Every entry names its source, with a page, session, line or file number where there is one.
 
 An entry records what a source says. It is not a statement that the event happened. Each layer is marked as one of four kinds:
 
 | Kind | Layers |
 |---|---|
 | Evidence and science | Archaeology and science, Precession of the equinoxes |
-| Ancient text or tradition | Sumerian and Akkadian texts, Plato, Hopi tradition |
+| Ancient text or tradition | Sumerian and Akkadian texts, Other ancient texts, Plato, Hopi tradition |
 | Modern claim | Theosophy, Edgar Cayce, Emerald Tablets of Thoth, Zecharia Sitchin, The Ra Material, UFO literature, Ashayana Deane |
 | Fiction | The Atman Files |
 
@@ -60,7 +60,7 @@ Add an object to `events` in the layer's file:
 - `threads` uses the `key` values in `data/index.json`.
 - `weight` decides which labels show first: 1 is major, 2 is normal and can be left out, 3 is minor.
 
-If a source gives an order but no dates, put its steps in `sequence` instead of `events`. They appear under "Stories without dates".
+If a source gives an order but no dates, put its steps in `sequence` instead of `events`. They appear under "Stories without dates". A step can have a `compare` list with the `id` of a dated event it echoes and a short `why`. If a matching event has a date, add `est` with `from`, `to`, `when`, `basis` (the id of that event) and `why`: the step then also appears on the timeline, marked as an estimate.
 
 ## Add a layer
 

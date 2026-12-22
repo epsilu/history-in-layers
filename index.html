@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>History in layers</title>
+<meta name="claude:search" content="Interactive timeline that sets fourteen accounts of the human past side by side: archaeology, Sumerian and other ancient texts, Plato, Hopi tradition, Theosophy, Edgar Cayce, the Emerald Tablets, Sitchin, the Ra Material, UFO literature, Ashayana Deane and The Atman Files. Every entry names its source.">
+<meta name="description" content="Fourteen accounts of the human past on one scale, with the source named for every entry.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>History in layers</h1>
+  <p class="lede"><span id="counts">Fourteen accounts</span> of the human past on one scale. Each entry shows what a source says and where it says it. It is not proof that the event happened.</p>
+</header>
+
+<div class="tools" id="tools">
+  <div class="row">
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" data-view="timeline" aria-pressed="true">Timeline</button>
+      <button type="button" data-view="list" aria-pressed="false">List</button>
+    </div>
+    <label class="field grow"><span class="vh">Search events</span><input id="q" type="search" placeholder="Search events and sources" autocomplete="off"></label>
+    <label class="field th"><span class="vh">Follow one event</span><select id="threadSel"><option value="">Follow one event</option></select></label>
+    <div class="pop">
+      <button type="button" id="layersBtn" class="btn" aria-expanded="false" aria-controls="layersPop">Layers <span id="layersN"></span></button>
+      <div id="layersPop" class="popbox" hidden></div>
+    </div>
+  </div>
+  <div class="row eras" id="eras" role="group" aria-label="Jump to a period"></div>
+  <div class="row legend" id="legend" role="group" aria-label="Kinds of source"></div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+</div>
+
+<main class="stage" id="stage">
+  <section class="board" id="board" aria-label="Timeline">
+    <div class="axis" id="axis">
+      <div class="axlab">
+        <button type="button" class="btn sq" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="btn sq" id="zin" aria-label="Zoom in">+</button>
+      </div>
+      <div class="axplot" id="axplot" tabindex="0" role="group" aria-label="Time axis. Arrow keys move, plus and minus zoom."></div>
+    </div>
+    <div class="lanes" id="lanes">
+      <svg class="grid" id="grid" aria-hidden="true"></svg>
+      <svg class="thread" id="threadSvg" aria-hidden="true"></svg>
+    </div>
+    <p class="hint">Drag to move. Pinch, or hold Ctrl or ⌘ and scroll, to zoom. The scale is compressed: each step to the left covers far more time than the one before it. Thin lines join parallel events. Select an event to see its own.</p>
+  </section>
+  <section class="listv" id="listv" aria-label="List of events" hidden></section>
+  <aside class="panel" id="panel" aria-label="Details" tabindex="-1"></aside>
+</main>
+
+<section class="undated" id="undated" hidden>
+  <h2>Stories without dates</h2>
+  <p class="intro">These three accounts give an order of events but no years. Where another layer has a matching event, the step also sits on the timeline at an estimated date, drawn with a dashed outline.</p>
+  <div id="seqs"></div>
+</section>
+
+<section class="sources" id="sources" hidden>
+  <h2>Sources and limits</h2>
+  <div id="srcs" class="srcgrid"></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

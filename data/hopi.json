@@ -1,0 +1,97 @@
+{
+ "id": "hopi",
+ "name": "Hopi tradition",
+ "kind": "tradition",
+ "written": "Oral, printed in 1963",
+ "by": "Told by Hopi elders, written down by Frank Waters and Oswald White Bear Fredericks",
+ "about": "Emergence stories in which this is the fourth world, after three that ended in destruction.",
+ "limits": "Clans tell the story differently, and some Hopi and scholars dispute Waters’ version. The tradition gives no dates, so later writers who date the worlds are adding their own.",
+ "sources": [
+  [
+   "Waters, Book of the Hopi (1963)",
+   "https://ehrafworldcultures.yale.edu/cultures/nt09/documents/045"
+  ],
+  [
+   "Summary of the third-world flood",
+   "https://curioustaxonomy.net/home/FloodMyths/21NASW/hopi.html"
+  ]
+ ],
+ "events": [
+  {
+   "id": "hopi-01",
+   "title": "Oraibi is settled",
+   "when": "By about 1150",
+   "from": 1150,
+   "ref": "US National Park Service",
+   "text": "One of the oldest continuously lived-in places in the United States, on Third Mesa in Arizona."
+  },
+  {
+   "id": "hopi-02",
+   "title": "Book of the Hopi is published",
+   "when": "1963",
+   "from": 1963,
+   "ref": "Waters 1963",
+   "url": "https://ehrafworldcultures.yale.edu/cultures/nt09/documents/045",
+   "text": "The version of the four worlds that most later writers use.",
+   "weight": 1
+  }
+ ],
+ "sequenceNote": "The worlds follow one another in order, with no dates. The estimates are ours and not part of the tradition.",
+ "sequence": [
+  {
+   "id": "hopi-s01",
+   "title": "First World, Tokpela",
+   "ref": "Waters 1963, part one",
+   "url": "https://curioustaxonomy.net/home/FloodMyths/21NASW/hopi.html",
+   "text": "Destroyed by fire. The faithful shelter underground with the ant people.",
+   "threads": [
+    "humans"
+   ],
+   "est": {
+    "when": "550 million years ago",
+    "from": -550000000.0,
+    "basis": "deane-05",
+    "why": "No other layer has a world ended by fire. Deane equates her destruction of Tara with the end of the First World."
+   }
+  },
+  {
+   "id": "hopi-s02",
+   "title": "Second World, Tokpa",
+   "ref": "Waters 1963, part one",
+   "url": "https://curioustaxonomy.net/home/FloodMyths/21NASW/hopi.html",
+   "text": "Destroyed by cold and ice when the world spins off its balance.",
+   "est": {
+    "when": "About 24,500 to 17,000 BC",
+    "from": -24500,
+    "to": -17000,
+    "basis": "record-12",
+    "why": "The end by ice matches the peak of the last Ice Age."
+   }
+  },
+  {
+   "id": "hopi-s03",
+   "title": "Third World, Kuskurza",
+   "ref": "Waters 1963, pp. 12 to 20",
+   "url": "https://curioustaxonomy.net/home/FloodMyths/21NASW/hopi.html",
+   "text": "Destroyed by flood. People float to safety in hollow reeds and look back at sinking islands.",
+   "threads": [
+    "flood",
+    "atlantis"
+   ],
+   "est": {
+    "when": "About 14,500 to 5000 BC",
+    "from": -14500,
+    "to": -5000,
+    "basis": "record-13",
+    "why": "The end by water matches the rise of the seas after the Ice Age."
+   }
+  },
+  {
+   "id": "hopi-s04",
+   "title": "Fourth World, Tuwaqachi",
+   "ref": "Waters 1963, part one",
+   "url": "https://curioustaxonomy.net/home/FloodMyths/21NASW/hopi.html",
+   "text": "The present world. The clans migrate to the four directions before gathering in Arizona."
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "id": "cayce",
+ "name": "Edgar Cayce",
+ "kind": "claim",
+ "written": "1923 to 1944",
+ "by": "Trance readings by Edgar Cayce, Virginia Beach",
+ "about": "Thousands of readings given in trance. They fixed 10,500 BC as the date of Giza and gave Atlantis a “Law of One”.",
+ "limits": "The dates of the three destructions follow Joscelyn Godwin’s summary of many separate readings.",
+ "sources": [
+  [
+   "Edgar Cayce’s A.R.E.: the Great Pyramid, 10,490 to 10,390 BC",
+   "https://content.edgarcayce.org/about-us/blog/blog-posts/snow-in-egypt/"
+  ],
+  [
+   "Godwin, Atlantis and the Cycles of Time",
+   "https://www.simonandschuster.ca/books/Atlantis-and-the-Cycles-of-Time/Joscelyn-Godwin/9781594778575"
+  ]
+ ],
+ "events": [
+  {
+   "id": "cayce-01",
+   "title": "First destruction of Atlantis",
+   "when": "About 50,000 BC",
+   "from": -50000,
+   "ref": "Readings summarised by Godwin",
+   "url": "https://www.goodreads.com/author_blog_posts/1498559-joscelyn-godwin-on-edgar-cayce-and-atlantis",
+   "text": "The continent breaks up into islands.",
+   "threads": [
+    "atlantis"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "cayce-02",
+   "title": "Second destruction of Atlantis",
+   "when": "About 28,000 BC",
+   "from": -28000,
+   "ref": "Readings summarised by Godwin",
+   "url": "https://www.simonandschuster.ca/books/Atlantis-and-the-Cycles-of-Time/Joscelyn-Godwin/9781594778575",
+   "text": "A power crystal, the firestone, is tuned too high. Deane uses the same date and the same cause.",
+   "threads": [
+    "atlantis"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "cayce-03",
+   "title": "Final destruction of Atlantis",
+   "when": "About 10,500 to 10,000 BC",
+   "from": -10500,
+   "to": -10000,
+   "ref": "Readings summarised by Godwin",
+   "url": "https://www.goodreads.com/author_blog_posts/1498559-joscelyn-godwin-on-edgar-cayce-and-atlantis",
+   "text": "Followers of the Law of One leave for Egypt, Yucatan and the Pyrenees.",
+   "threads": [
+    "atlantis",
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "cayce-04",
+   "title": "The Great Pyramid is built",
+   "when": "10,490 to 10,390 BC",
+   "from": -10490,
+   "to": -10390,
+   "ref": "Reading 5748-6, 1 July 1932",
+   "url": "https://content.edgarcayce.org/about-us/blog/blog-posts/snow-in-egypt/",
+   "text": "Built over a hundred years under the priest Ra Ta, whom Cayce took to be himself in an earlier life, with Hermes.",
+   "threads": [
+    "pyramid",
+    "thoth"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "cayce-05",
+   "title": "A hall of records near the Sphinx",
+   "when": "About 10,500 BC",
+   "from": -10450,
+   "ref": "Reading 378-16",
+   "url": "https://en.wikipedia.org/wiki/Hall_of_Records",
+   "text": "Atlantean records are sealed in a chamber at Giza. None has been found.",
+   "threads": [
+    "pyramid",
+    "atlantis"
+   ]
+  },
+  {
+   "id": "cayce-06",
+   "title": "The readings",
+   "when": "1923 to 1944",
+   "from": 1923,
+   "to": 1944,
+   "ref": "Association for Research and Enlightenment",
+   "url": "https://content.edgarcayce.org/about-us/blog/blog-posts/snow-in-egypt/",
+   "text": "The period in which Cayce gave readings on past lives and Atlantis.",
+   "weight": 1
+  },
+  {
+   "id": "cayce-07",
+   "title": "Atlantis is to rise again",
+   "when": "Forecast for 1968 to 1969",
+   "from": 1968,
+   "to": 1969,
+   "ref": "Reading 958-3, 1940",
+   "text": "Poseidia was expected to be among the first parts to surface. It did not.",
+   "threads": [
+    "atlantis"
+   ]
+  },
+  {
+   "id": "cayce-08",
+   "title": "Ra Ta is to return",
+   "when": "Forecast for 1998",
+   "from": 1998,
+   "ref": "Reading 294-151, 1932",
+   "text": "A date his followers tied to world changes.",
+   "threads": [
+    "harvest"
+   ],
+   "weight": 3
+  }
+ ]
+}

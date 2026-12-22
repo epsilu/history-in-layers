@@ -1,0 +1,391 @@
+{
+ "id": "atman",
+ "name": "The Atman Files",
+ "kind": "fiction",
+ "written": "2026",
+ "by": "Films by “Sieb Fothers”",
+ "about": "A film series in found-footage style, labelled by its maker as AI-generated. It retells many of the older layers: Houses with Sumerian names farm human worlds for a soul-substance.",
+ "limits": "The films give an order but no dates, so the story itself appears under stories without dates. Only the frame story is on the scale.",
+ "sources": [
+  [
+   "atmanfiles.com",
+   "https://atmanfiles.com"
+  ],
+  [
+   "YouTube: Sieb Fothers",
+   "https://www.youtube.com/@siebfothers"
+  ],
+  [
+   "GitHub: btcx-files",
+   "https://github.com/suebtwist/btcx-files"
+  ]
+ ],
+ "events": [
+  {
+   "id": "atman-01",
+   "title": "613 files arrive on mining rigs",
+   "when": "February 2018",
+   "from": 2018.12,
+   "ref": "BTCX notes on GitHub",
+   "url": "https://github.com/suebtwist/btcx-files",
+   "text": "The frame story: unreadable recordings are saved over seven days. This cannot be checked from outside.",
+   "weight": 1
+  },
+  {
+   "id": "atman-02",
+   "title": "Conversion begins",
+   "when": "11 June 2026",
+   "from": 2026.44,
+   "ref": "BTCX notes on GitHub",
+   "url": "https://github.com/suebtwist/btcx-files",
+   "text": "The maker says an AI model found a pattern in the files. The first uploads follow from July.",
+   "weight": 1
+  },
+  {
+   "id": "atman-03",
+   "title": "The Last Words of Thoth",
+   "when": "December 2026",
+   "from": 2026.95,
+   "ref": "File 046",
+   "url": "https://www.youtube.com/watch?v=qcweR6t5hSE",
+   "text": "The earliest part of the story, released among the last.",
+   "threads": [
+    "thoth"
+   ]
+  }
+ ],
+ "sequenceNote": "Sixteen steps in the order the site gives its films. Several placements are uncertain. “Compare with” names older, dated sources that a step echoes. The films came later than all of them, so a match shows borrowing, not confirmation. The estimated dates put some steps out of order, which is one more sign that the story is woven from separate sources.",
+ "sequence": [
+  {
+   "id": "atman-s01",
+   "title": "The makers and Manu",
+   "ref": "File 046",
+   "url": "https://www.youtube.com/watch?v=qcweR6t5hSE",
+   "text": "A people called the Children give Manu their writings before he has a body. When he comes to meet them, no one is there.",
+   "threads": [
+    "humans"
+   ],
+   "compare": [
+    {
+     "id": "texts-03",
+     "why": "Manu is the ancestor of mankind."
+    }
+   ],
+   "est": {
+    "when": "18.6 million years ago",
+    "from": -18618728,
+    "basis": "theosophy-02",
+    "why": "Blavatsky counts this number of years from the start of the age of Manu, the forefather of mankind."
+   }
+  },
+  {
+   "id": "atman-s02",
+   "title": "Thoth is condemned",
+   "ref": "File 046",
+   "url": "https://www.youtube.com/watch?v=qcweR6t5hSE",
+   "text": "The Court of Forty-Two sentences Thoth for teaching that Manu had makers. He takes poison and recants to save his school.",
+   "threads": [
+    "thoth"
+   ],
+   "compare": [
+    {
+     "id": "texts-02",
+     "why": "The court has forty-two members."
+    },
+    {
+     "id": "texts-05",
+     "why": "The poison numbs him from the feet up in the same way."
+    },
+    {
+     "id": "doreal-02",
+     "why": "Thoth as a teacher among humans."
+    }
+   ],
+   "est": {
+    "when": "22,340 BC",
+    "from": -22340,
+    "basis": "deane-26",
+    "why": "The only other account in which Thoth breaks with his own order."
+   }
+  },
+  {
+   "id": "atman-s03",
+   "title": "Five Houses farm worlds",
+   "ref": "File 365",
+   "url": "https://www.youtube.com/watch?v=t_MC97bpXSw",
+   "text": "People are planted on fields, bound by priests, law and calendar, and harvested for Atman.",
+   "threads": [
+    "harvest",
+    "anunnaki",
+    "humans"
+   ],
+   "compare": [
+    {
+     "id": "sumer-14",
+     "why": "People are made to work for the gods."
+    },
+    {
+     "id": "sitchin-05",
+     "why": "People are bred as a workforce."
+    },
+    {
+     "id": "ra-08",
+     "why": "Souls are harvested at fixed intervals."
+    }
+   ],
+   "est": {
+    "when": "300,000 years ago",
+    "from": -298000,
+    "basis": "sitchin-05",
+    "why": "The closest account of people bred as a workforce by houses of gods."
+   }
+  },
+  {
+   "id": "atman-s04",
+   "title": "Watchers and flood",
+   "ref": "File 548 and myth Shorts",
+   "url": "https://atmanfiles.com",
+   "text": "A lord finds a field’s yield corrupt, floods it, and spares Ziusudra to tell the story.",
+   "threads": [
+    "flood"
+   ],
+   "compare": [
+    {
+     "id": "sumer-15",
+     "why": "Ziusudra is warned and survives."
+    },
+    {
+     "id": "texts-06",
+     "why": "Lords take human wives."
+    },
+    {
+     "id": "record-21",
+     "why": "The real flood layer in his city."
+    }
+   ],
+   "est": {
+    "when": "About 2900 BC",
+    "from": -2900,
+    "basis": "record-21",
+    "why": "The film names Ziusudra, king of Shuruppak. This is the real flood layer in his city."
+   }
+  },
+  {
+   "id": "atman-s05",
+   "title": "House Abeshu falls",
+   "ref": "Files 070, 373, 569",
+   "url": "https://atmanfiles.com",
+   "text": "Its architects miscalculate the wait between harvests. The House of An takes what is left."
+  },
+  {
+   "id": "atman-s06",
+   "title": "A harvest, seen as glory",
+   "ref": "File 348",
+   "url": "https://www.youtube.com/watch?v=YdOzvoMePK8",
+   "text": "A trainee in Marduk’s fleet flinches and ruins an extraction.",
+   "threads": [
+    "harvest"
+   ],
+   "est": {
+    "when": "25,000 years ago",
+    "from": -23000,
+    "basis": "ra-08",
+    "why": "The latest harvest of souls that the Ra Material places in the past."
+   }
+  },
+  {
+   "id": "atman-s07",
+   "title": "Stone is raised by sound",
+   "ref": "Files 162, 435, 454",
+   "url": "https://atmanfiles.com",
+   "text": "Pyramids are built, tuned and opened. These films have almost no translated speech.",
+   "threads": [
+    "pyramid"
+   ],
+   "compare": [
+    {
+     "id": "ra-13",
+     "why": "A pyramid raised without builders."
+    },
+    {
+     "id": "record-23",
+     "why": "How the Great Pyramid was really built."
+    }
+   ],
+   "est": {
+    "when": "About 2600 to 2560 BC",
+    "from": -2605,
+    "to": -2560,
+    "basis": "record-23",
+    "why": "The date the evidence gives for the largest pyramid. The way it is raised in the film matches Ra, not the evidence."
+   }
+  },
+  {
+   "id": "atman-s08",
+   "title": "The lost fleet is judged",
+   "ref": "File 370",
+   "url": "https://atmanfiles.com",
+   "text": "A return planned for 2,160 field years comes late, and six ships are lost. 2,160 is one zodiac age of precession.",
+   "threads": [
+    "cycle"
+   ],
+   "compare": [
+    {
+     "id": "precession-02",
+     "why": "2,160 is one twelfth of 25,920, the old round figure for the cycle."
+    }
+   ],
+   "est": {
+    "when": "About 3100 BC",
+    "from": -3100,
+    "basis": "record-18",
+    "why": "The hearing seems to follow the loss of the fleet in File 373, so it sits just after that step."
+   }
+  },
+  {
+   "id": "atman-s09",
+   "title": "Houses at war",
+   "ref": "File 293",
+   "url": "https://atmanfiles.com",
+   "text": "A mediator warns that everything they have rests on Atman.",
+   "threads": [
+    "anunnaki"
+   ],
+   "compare": [
+    {
+     "id": "sitchin-12",
+     "why": "Rival houses of gods fight on Earth."
+    }
+   ],
+   "est": {
+    "when": "8970 BC",
+    "from": -8970,
+    "basis": "sitchin-12",
+    "why": "The closest account of a war between two houses of gods."
+   }
+  },
+  {
+   "id": "atman-s10",
+   "title": "Asura teaches his field",
+   "ref": "File 373",
+   "url": "https://www.youtube.com/watch?v=boVAkGuvOSU",
+   "text": "Marduk persuades the passed-over son of House Ra to give humans measures and writing. The field destroys the fleet and is erased.",
+   "threads": [
+    "anunnaki"
+   ],
+   "compare": [
+    {
+     "id": "texts-07",
+     "why": "One age lasts 2,400 years, and Krita is the name of another."
+    },
+    {
+     "id": "record-18",
+     "why": "When people really began to write."
+    }
+   ],
+   "est": {
+    "when": "About 3500 to 3100 BC",
+    "from": -3500,
+    "to": -3100,
+    "basis": "record-18",
+    "why": "The time when people first learn to write."
+   }
+  },
+  {
+   "id": "atman-s11",
+   "title": "Peace with Enlai",
+   "ref": "Brothers",
+   "url": "https://atmanfiles.com",
+   "text": "Marduk offers a treaty and a shield against something from beyond.",
+   "threads": [
+    "anunnaki"
+   ],
+   "compare": [
+    {
+     "id": "sitchin-13",
+     "why": "The war ends in a peace conference."
+    }
+   ],
+   "est": {
+    "when": "8670 BC",
+    "from": -8670,
+    "basis": "sitchin-13",
+    "why": "The closest account of a peace made between rival houses."
+   }
+  },
+  {
+   "id": "atman-s12",
+   "title": "Norea asks questions",
+   "ref": "File 526",
+   "url": "https://atmanfiles.com",
+   "text": "The Houses’ own filmmaker asks Marduk why fields are erased.",
+   "compare": [
+    {
+     "id": "texts-08",
+     "why": "Norea questions the rulers."
+    }
+   ],
+   "est": {
+    "when": "About 2900 BC",
+    "from": -2900,
+    "basis": "record-21",
+    "why": "In the Gnostic text Norea lives in the time of Noah, so she shares the date of the flood."
+   }
+  },
+  {
+   "id": "atman-s13",
+   "title": "The Zola strike",
+   "ref": "Files 512, 569",
+   "url": "https://atmanfiles.com",
+   "text": "Rebels attack a ceremony, temples in twelve cities and a ship at Nippur. They are never more than eight.",
+   "est": {
+    "when": "About 2700 BC",
+    "from": -2700,
+    "basis": "sumer-01",
+    "why": "The rebels are Gilgamesh and Enkidu. Gilgamesh is usually placed about 2700 BC."
+   }
+  },
+  {
+   "id": "atman-s14",
+   "title": "Two are left",
+   "ref": "File 569",
+   "url": "https://www.youtube.com/watch?v=ZAq2jHzSojI",
+   "text": "Gilgamesh, a Brahman who quit, and Enkidu, a freed human, ask Norea for a film.",
+   "compare": [
+    {
+     "id": "texts-01",
+     "why": "Gilgamesh, Enkidu, Shamhat and Urshanabi all come from here."
+    }
+   ],
+   "est": {
+    "when": "About 2700 BC",
+    "from": -2700,
+    "basis": "sumer-01",
+    "why": "Gilgamesh is usually placed about 2700 BC, in the time of Enmebaragesi."
+   }
+  },
+  {
+   "id": "atman-s15",
+   "title": "The ruins",
+   "ref": "File 570",
+   "url": "https://www.youtube.com/watch?v=cDeKQPF42Oc",
+   "text": "They walk through a dead temple, and a veteran explains why the crop must never be listened to.",
+   "threads": [
+    "harvest"
+   ],
+   "est": {
+    "when": "About 2700 BC",
+    "from": -2700,
+    "basis": "sumer-01",
+    "why": "Filmed right after the step before it, with the same two people."
+   }
+  },
+  {
+   "id": "atman-s16",
+   "title": "The archive reaches us",
+   "ref": "Batch 01, Fan Mail",
+   "url": "https://atmanfiles.com",
+   "text": "The recordings land on mining rigs in 2018. Who sent them is not said."
+  }
+ ]
+}

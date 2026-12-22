@@ -1,0 +1,232 @@
+{
+ "id": "ra",
+ "name": "The Ra Material",
+ "kind": "claim",
+ "written": "1981 to 1984",
+ "by": "L/L Research: Don Elkins, Carla Rueckert, Jim McCarty",
+ "about": "Channelled sessions with an entity called Ra. It joins the 25,000-year cycle to a “harvest” of souls, the idea at the centre of The Atman Files.",
+ "limits": "Numbers in the references are session and question. The compilers note that some of Ra’s dates contradict each other.",
+ "sources": [
+  [
+   "Timeline of events in the Law of One",
+   "https://www.lawofone.info/timeline.php"
+  ],
+  [
+   "Session 21",
+   "https://www.lawofone.info/results.php?s=21"
+  ]
+ ],
+ "events": [
+  {
+   "id": "ra-01",
+   "title": "Maldek destroys itself",
+   "when": "705,000 years ago",
+   "from": -703000,
+   "ref": "Session 10.1",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "A planet between Mars and Jupiter is lost to war, and its people are caught in a knot of fear.",
+   "weight": 1
+  },
+  {
+   "id": "ra-02",
+   "title": "Maldek’s souls come to Earth",
+   "when": "500,000 years ago",
+   "from": -498000,
+   "ref": "Sessions 10.1, 21.5",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "They take animal-like bodies to work off what they did.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "ra-03",
+   "title": "Human history begins with souls from Mars",
+   "when": "75,000 years ago",
+   "from": -73000,
+   "ref": "Sessions 18.20, 20.17, 21.5",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "A guardian group called Yahweh copies and adjusts bodies for them. The first 25,000-year cycle opens.",
+   "threads": [
+    "humans",
+    "cycle"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ra-04",
+   "title": "Contact with Mu",
+   "when": "58,000 years ago",
+   "from": -56000,
+   "ref": "Session 14.4",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "The Confederation’s first attempt to help.",
+   "threads": [
+    "lemuria"
+   ]
+  },
+  {
+   "id": "ra-05",
+   "title": "Lemuria sinks",
+   "when": "53,000 years ago",
+   "from": -51000,
+   "ref": "Session 10.15",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "Earth’s plates shift. Survivors reach Russia, North America and South America.",
+   "threads": [
+    "lemuria"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ra-06",
+   "title": "End of the first cycle, no harvest",
+   "when": "50,000 years ago",
+   "from": -48000,
+   "ref": "Sessions 20.14, 20.29",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "No one is ready to move on.",
+   "threads": [
+    "cycle",
+    "harvest"
+   ]
+  },
+  {
+   "id": "ra-07",
+   "title": "Atlantis begins",
+   "when": "31,000 years ago",
+   "from": -29000,
+   "ref": "Session 10.15",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "A farming society that later leaps ahead in technology.",
+   "threads": [
+    "atlantis"
+   ]
+  },
+  {
+   "id": "ra-08",
+   "title": "End of the second cycle",
+   "when": "25,000 years ago",
+   "from": -23000,
+   "ref": "Sessions 22.3 to 22.15",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "Again almost no one is harvested. About 345,000 people live on Earth.",
+   "threads": [
+    "cycle",
+    "harvest"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ra-09",
+   "title": "Ra walks among the Egyptians",
+   "when": "11,000 years ago",
+   "from": -9000,
+   "ref": "Sessions 14.4, 23.6",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "They are taken for gods and leave when their teaching is distorted.",
+   "threads": [
+    "pyramid"
+   ]
+  },
+  {
+   "id": "ra-10",
+   "title": "First Atlantean war",
+   "when": "11,000 years ago, about 9000 BC",
+   "from": -9010,
+   "ref": "Session 10.15",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "It kills about 40 percent of the people.",
+   "threads": [
+    "atlantis"
+   ]
+  },
+  {
+   "id": "ra-11",
+   "title": "Second Atlantean war",
+   "when": "10,800 years ago, about 8800 BC",
+   "from": -8800,
+   "ref": "Session 10.15",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "Most of the land is lost.",
+   "threads": [
+    "atlantis"
+   ]
+  },
+  {
+   "id": "ra-12",
+   "title": "The last of Atlantis sinks",
+   "when": "9,600 years ago, about 7600 BC",
+   "from": -7600,
+   "ref": "Session 24.4",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "The final parts go under. Plato’s 9600 has become years ago instead of BC.",
+   "threads": [
+    "atlantis",
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ra-13",
+   "title": "Ra builds the Great Pyramid by thought",
+   "when": "About 4000 BC",
+   "from": -4000,
+   "ref": "Sessions 3.11, 23.6",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "Made from “everlasting rock” in one act, as a place of healing and initiation.",
+   "threads": [
+    "pyramid"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ra-14",
+   "title": "Yahweh and Orion contend",
+   "when": "About 1600 to 1300 BC",
+   "from": -1600,
+   "to": -1300,
+   "ref": "Sessions 24.6 to 24.13",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "The biblical events are read as a struggle between a helping group and a hostile one."
+  },
+  {
+   "id": "ra-15",
+   "title": "Akhenaten teaches the Law of One",
+   "when": "About 1350 BC",
+   "from": -1350,
+   "ref": "Sessions 2.2, 23.6",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "He accepts Ra’s contact and decrees one God. The priests undo it after his death.",
+   "threads": [
+    "akhenaten"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ra-16",
+   "title": "The harvest is due",
+   "when": "About 2011",
+   "from": 2011,
+   "ref": "Session 17.29",
+   "url": "https://www.lawofone.info/timeline.php",
+   "text": "The third cycle ends. No visible event was promised.",
+   "threads": [
+    "harvest",
+    "cycle"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ra-17",
+   "title": "The sessions",
+   "when": "1981 to 1984",
+   "from": 1981.05,
+   "to": 1984.2,
+   "ref": "L/L Research",
+   "url": "https://www.lawofone.info/",
+   "text": "106 sessions recorded in Kentucky.",
+   "weight": 1
+  }
+ ]
+}

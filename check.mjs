@@ -1,0 +1,35 @@
+// Checks the data files. Run: node check.mjs
+import {readFileSync, readdirSync} from 'node:fs';
+const read = f => JSON.parse(readFileSync(new URL(`data/${f}`, import.meta.url)));
+const errors = [], bad = (where, what) => errors.push(`${where}: ${what}`);
+const index = read('index.json'), keys = new Set(index.threads.map(t => t.key)), ids = new Set(), used = new Set();
+const kinds = ['evidence', 'tradition', 'claim', 'fiction'];
+const files = readdirSync(new URL('data/', import.meta.url)).filter(f => f !== 'index.json').map(f => f.replace('.json', ''));
+for (const f of files) if (!index.layers.includes(f)) bad(f, 'not listed in data/index.json');
+let events = 0, steps = 0; const compare = [];
+for (const id of index.layers){
+  const l = read(`${id}.json`);
+  if (l.id !== id) bad(id, 'id does not match the file name');
+  if (!kinds.includes(l.kind)) bad(id, `unknown kind "${l.kind}"`);
+  for (const k of ['name', 'written', 'by', 'about', 'limits']) if (!l[k]) bad(id, `missing ${k}`);
+  if (!l.sources?.length) bad(id, 'no sources');
+  for (const e of [...l.events, ...(l.sequence || [])]){
+    if (ids.has(e.id)) bad(e.id, 'id used twice'); ids.add(e.id);
+    for (const k of ['title', 'ref', 'text']) if (!e[k]) bad(e.id, `missing ${k}`);
+    if (e.url && !/^https:\/\//.test(e.url)) bad(e.id, 'url must start with https://');
+    for (const c of e.compare || []) compare.push([e.id, c]);
+    if (e.est){ compare.push([e.id, {id:e.est.basis, why:e.est.why}]); if (typeof e.est.from !== 'number' || !e.est.when) bad(e.id, 'est needs from and when'); }
+    for (const t of e.threads || []) keys.has(t) ? used.add(t) : bad(e.id, `unknown thread "${t}"`);
+  }
+  for (const e of l.events){
+    events++;
+    if (!e.when) bad(e.id, 'missing when');
+    if (typeof e.from !== 'number') bad(e.id, 'from must be a year');
+    if (e.to !== undefined && e.to < e.from) bad(e.id, 'to is earlier than from');
+  }
+  steps += (l.sequence || []).length;
+}
+for (const [id, c] of compare) if (!ids.has(c.id) || !c.why) bad(id, `compare "${c.id}" needs a known event id and a why`);
+for (const k of keys) if (!used.has(k)) bad('index.json', `thread "${k}" has no events`);
+if (errors.length){ console.error(errors.join('\n')); process.exit(1); }
+console.log(`${index.layers.length} layers, ${events} dated events, ${steps} undated steps, ${keys.size} threads. No problems found.`);

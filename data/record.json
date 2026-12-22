@@ -1,0 +1,515 @@
+{
+ "id": "record",
+ "name": "Archaeology and science",
+ "kind": "evidence",
+ "written": "Current consensus",
+ "by": "Peer-reviewed work and standard histories",
+ "about": "The baseline. Dates come from physical evidence: radiometric dating, tree rings, stratigraphy, and documents written at the time.",
+ "limits": "Near Eastern dates follow the Middle Chronology. Before about 2350 BC they can be off by decades or more.",
+ "sources": [
+  [
+   "Planck Collaboration, Planck 2018 results VI (2020)",
+   "https://doi.org/10.1051/0004-6361/201833910"
+  ],
+  [
+   "Hublin et al., New fossils from Jebel Irhoud, Nature 546 (2017)",
+   "https://doi.org/10.1038/nature22336"
+  ],
+  [
+   "UNESCO World Heritage List: Göbekli Tepe",
+   "https://whc.unesco.org/en/list/1572/"
+  ],
+  [
+   "Smithsonian Magazine: the Wadi al-Jarf papyri",
+   "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-180956619/"
+  ],
+  [
+   "Van De Mieroop, A History of the Ancient Near East",
+   null
+  ]
+ ],
+ "events": [
+  {
+   "id": "record-01",
+   "title": "The universe begins",
+   "when": "13.8 billion years ago",
+   "from": -13800000000.0,
+   "ref": "Planck Collaboration 2018",
+   "url": "https://doi.org/10.1051/0004-6361/201833910",
+   "text": "The age of the universe, measured from the cosmic microwave background.",
+   "weight": 1
+  },
+  {
+   "id": "record-02",
+   "title": "The solar system forms",
+   "when": "4.57 billion years ago",
+   "from": -4567000000.0,
+   "ref": "Connelly et al., Science 338 (2012)",
+   "url": "https://doi.org/10.1126/science.1226919",
+   "text": "Uranium-lead dates on the oldest solids in meteorites. Earth follows within about 100 million years.",
+   "weight": 1
+  },
+  {
+   "id": "record-03",
+   "title": "Earliest clear signs of life",
+   "when": "About 3.43 billion years ago",
+   "from": -3430000000.0,
+   "ref": "Allwood et al., Nature 441 (2006)",
+   "url": "https://doi.org/10.1038/nature04764",
+   "text": "Stromatolite reefs built by microbes in the Pilbara, Western Australia."
+  },
+  {
+   "id": "record-04",
+   "title": "First large animals",
+   "when": "575 to 539 million years ago",
+   "from": -575000000.0,
+   "to": -539000000.0,
+   "ref": "Erwin et al., Science 334 (2011)",
+   "url": "https://doi.org/10.1126/science.1206375",
+   "text": "Soft-bodied sea creatures of the Ediacaran period. Nothing lives on land yet except microbes.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "record-05",
+   "title": "First dinosaurs",
+   "when": "About 233 million years ago",
+   "from": -233000000.0,
+   "ref": "Langer et al., Gondwana Research 57 (2018)",
+   "text": "The earliest well-dated dinosaur fossils, from southern Brazil and Argentina."
+  },
+  {
+   "id": "record-06",
+   "title": "The dinosaurs die out",
+   "when": "66 million years ago",
+   "from": -66040000.0,
+   "ref": "Renne et al., Science 339 (2013)",
+   "url": "https://doi.org/10.1126/science.1230492",
+   "text": "An asteroid impact at Chicxulub coincides with the extinction to within dating error.",
+   "weight": 1
+  },
+  {
+   "id": "record-07",
+   "title": "The human line separates from the apes",
+   "when": "About 7 to 6 million years ago",
+   "from": -7000000.0,
+   "to": -6000000.0,
+   "ref": "Brunet et al., Nature 418 (2002)",
+   "url": "https://doi.org/10.1038/nature00879",
+   "text": "Sahelanthropus from Chad is among the oldest candidates for the human side of the split.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-08",
+   "title": "Homo erectus",
+   "when": "About 2 million years ago",
+   "from": -2040000.0,
+   "ref": "Herries et al., Science 368 (2020)",
+   "url": "https://doi.org/10.1126/science.aaw7293",
+   "text": "The oldest known skull, from Drimolen in South Africa.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "record-09",
+   "title": "The last full magnetic reversal",
+   "when": "About 773,000 years ago",
+   "from": -773000,
+   "ref": "Singer et al., Science Advances 5 (2019)",
+   "url": "https://doi.org/10.1126/sciadv.aaw4621",
+   "text": "The most recent complete flip of Earth’s magnetic poles. No later one appears in rocks or ice.",
+   "weight": 3
+  },
+  {
+   "id": "record-10",
+   "title": "Oldest known Homo sapiens",
+   "when": "About 315,000 years ago",
+   "from": -313000,
+   "ref": "Hublin et al., Nature 546 (2017)",
+   "url": "https://doi.org/10.1038/nature22336",
+   "text": "Fossils from Jebel Irhoud in Morocco, dated by heated flint to 315,000 years, give or take 34,000.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-11",
+   "title": "People reach Australia",
+   "when": "About 65,000 to 50,000 years ago",
+   "from": -63000,
+   "to": -48000,
+   "ref": "Clarkson et al., Nature 547 (2017)",
+   "url": "https://doi.org/10.1038/nature22968",
+   "text": "Modern humans had spread from Africa across Asia by this time. The earlier end of the range is debated.",
+   "threads": [
+    "lemuria"
+   ]
+  },
+  {
+   "id": "record-12",
+   "title": "Peak of the last Ice Age",
+   "when": "About 24,500 to 17,000 BC",
+   "from": -24500,
+   "to": -17000,
+   "ref": "Clark et al., Science 325 (2009)",
+   "url": "https://doi.org/10.1126/science.1172873",
+   "text": "Ice sheets at their greatest extent. Sea level stood about 130 metres lower than today.",
+   "threads": [
+    "atlantis"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-13",
+   "title": "The seas rise",
+   "when": "About 14,500 to 5000 BC",
+   "from": -14500,
+   "to": -5000,
+   "ref": "Lambeck et al., PNAS 111 (2014)",
+   "url": "https://doi.org/10.1073/pnas.1411762111",
+   "text": "Meltwater raises the sea by well over 100 metres. Coastal plains drown over thousands of years, not in a day.",
+   "threads": [
+    "atlantis",
+    "flood",
+    "lemuria"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-14",
+   "title": "Younger Dryas cold spell",
+   "when": "About 10,900 to 9700 BC",
+   "from": -10900,
+   "to": -9700,
+   "ref": "Rasmussen et al., Quaternary Science Reviews 106 (2014)",
+   "url": "https://doi.org/10.1016/j.quascirev.2014.09.007",
+   "text": "A sudden return to cold, ending in rapid warming within decades. No pole shift is recorded.",
+   "threads": [
+    "atlantis",
+    "flood"
+   ]
+  },
+  {
+   "id": "record-15",
+   "title": "Göbekli Tepe",
+   "when": "9600 to 8200 BC",
+   "from": -9600,
+   "to": -8200,
+   "ref": "UNESCO World Heritage List 1572",
+   "url": "https://whc.unesco.org/en/list/1572/",
+   "text": "Hunter-gatherers in south-east Turkey raise rings of carved stone pillars, the oldest known monuments of their kind.",
+   "threads": [
+    "atlantis"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-16",
+   "title": "First farming villages",
+   "when": "About 9500 to 7500 BC",
+   "from": -9500,
+   "to": -7500,
+   "ref": "Zeder, Current Anthropology 52 (2011)",
+   "text": "Wheat, barley, sheep and goats are domesticated across the Fertile Crescent."
+  },
+  {
+   "id": "record-17",
+   "title": "First shrine at Eridu",
+   "when": "About 5400 BC",
+   "from": -5400,
+   "ref": "Van De Mieroop, A History of the Ancient Near East",
+   "text": "A one-room mud-brick shrine, rebuilt on the same spot for more than two thousand years.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "record-18",
+   "title": "Uruk becomes a city and writing begins",
+   "when": "About 3500 to 3100 BC",
+   "from": -3500,
+   "to": -3100,
+   "ref": "Cuneiform Digital Library Initiative",
+   "url": "https://cdli.earth/",
+   "text": "The first true city. Account tablets in proto-cuneiform appear about 3350 to 3200 BC and record goods, not events.",
+   "threads": [
+    "sumer"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-19",
+   "title": "Egypt is united",
+   "when": "About 3100 BC",
+   "from": -3100,
+   "ref": "Dee et al., Proceedings of the Royal Society A 469 (2013)",
+   "url": "https://doi.org/10.1098/rspa.2013.0395",
+   "text": "Radiocarbon places the first king, Aha, between about 3111 and 3045 BC.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "record-20",
+   "title": "Stonehenge",
+   "when": "About 3000 to 2000 BC",
+   "from": -3000,
+   "to": -2000,
+   "ref": "Parker Pearson et al., Antiquity (2007 to 2015)",
+   "text": "The first ditch and bank date to about 3000 BC and the great sarsen stones to about 2500 BC."
+  },
+  {
+   "id": "record-21",
+   "title": "A river flood buries Shuruppak",
+   "when": "About 2900 BC",
+   "from": -2900,
+   "ref": "Van De Mieroop, A History of the Ancient Near East",
+   "text": "Flood silt at the city where the Mesopotamian flood story is set. Similar layers at Ur and Kish belong to other centuries.",
+   "threads": [
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-22",
+   "title": "Djoser’s Step Pyramid",
+   "when": "About 2650 BC",
+   "from": -2650,
+   "ref": "Bronk Ramsey et al., Science 328 (2010)",
+   "url": "https://doi.org/10.1126/science.1189395",
+   "text": "The first large stone building in Egypt, designed by Imhotep at Saqqara.",
+   "threads": [
+    "pyramid"
+   ]
+  },
+  {
+   "id": "record-23",
+   "title": "The Great Pyramid is built for Khufu",
+   "when": "About 2600 to 2560 BC",
+   "from": -2605,
+   "to": -2560,
+   "ref": "Tallet, Les papyrus de la mer Rouge I (2017)",
+   "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-180956619/",
+   "text": "An official named Merer kept a logbook of shipping its limestone. Work-gang marks and the builders’ town confirm the date.",
+   "threads": [
+    "pyramid",
+    "thoth"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-24",
+   "title": "Royal Cemetery of Ur",
+   "when": "About 2600 to 2500 BC",
+   "from": -2600,
+   "to": -2500,
+   "ref": "Van De Mieroop, A History of the Ancient Near East",
+   "text": "Graves of Meskalamdug, Puabi and others, with gold, lapis lazuli and sacrificed attendants.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "record-25",
+   "title": "The Akkadian empire",
+   "when": "About 2334 to 2154 BC",
+   "from": -2334,
+   "to": -2154,
+   "ref": "Van De Mieroop, A History of the Ancient Near East",
+   "text": "Sargon and his successors rule Sumer and the north from a capital that has never been found.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "record-26",
+   "title": "Third Dynasty of Ur",
+   "when": "2112 to 2004 BC",
+   "from": -2112,
+   "to": -2004,
+   "ref": "Van De Mieroop, A History of the Ancient Near East",
+   "text": "A bureaucratic state that left around 100,000 tablets, the best-documented in the ancient world.",
+   "threads": [
+    "sumer",
+    "falls"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-27",
+   "title": "Ur falls to Elam",
+   "when": "2004 BC",
+   "from": -2004,
+   "ref": "Van De Mieroop, A History of the Ancient Near East",
+   "text": "An Elamite army takes Ur and carries off King Ibbi-Sin after years of famine and lost provinces.",
+   "threads": [
+    "falls"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-28",
+   "title": "The kings of Larsa",
+   "when": "About 2025 to 1763 BC",
+   "from": -2025,
+   "to": -1763,
+   "ref": "Van De Mieroop, A History of the Ancient Near East",
+   "text": "One of the successor kingdoms after Ur. Hammurabi of Babylon conquers it.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "record-29",
+   "title": "Hammurabi rules Babylon",
+   "when": "1792 to 1750 BC",
+   "from": -1792,
+   "to": -1750,
+   "ref": "Van De Mieroop, A History of the Ancient Near East",
+   "text": "Babylon becomes a power for the first time, and its city god Marduk rises with it.",
+   "threads": [
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "record-30",
+   "title": "Hyksos rule in Egypt",
+   "when": "About 1650 to 1550 BC",
+   "from": -1650,
+   "to": -1550,
+   "ref": "Shaw (ed.), The Oxford History of Ancient Egypt",
+   "text": "Rulers of Levantine origin hold the Nile Delta until Ahmose drives them out."
+  },
+  {
+   "id": "record-31",
+   "title": "Akhenaten and the Aten",
+   "when": "About 1353 to 1336 BC",
+   "from": -1353,
+   "to": -1336,
+   "ref": "Shaw (ed.), The Oxford History of Ancient Egypt",
+   "text": "The king closes the old temples in favour of the sun disc. His successors reverse it.",
+   "threads": [
+    "akhenaten"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-32",
+   "title": "Babylon destroys the temple in Jerusalem",
+   "when": "586 BC",
+   "from": -586,
+   "ref": "Liverani, Israel’s History and the History of Israel",
+   "text": "Nebuchadnezzar II takes the city. The earlier building of the temple by Solomon is known only from the Bible."
+  },
+  {
+   "id": "record-33",
+   "title": "Life of Jesus",
+   "when": "About 4 BC to AD 30",
+   "from": -4,
+   "to": 30,
+   "ref": "Sanders, The Historical Figure of Jesus",
+   "text": "Born before the death of Herod and executed under Pontius Pilate.",
+   "threads": [
+    "jesus"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-34",
+   "title": "Council of Nicaea",
+   "when": "AD 325",
+   "from": 325,
+   "ref": "Ayres, Nicaea and Its Legacy",
+   "text": "Bishops settle the Arian dispute and the date of Easter. They did not decide the contents of the Bible.",
+   "threads": [
+    "jesus"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-35",
+   "title": "The Cathars are destroyed",
+   "when": "1209 to 1244",
+   "from": 1209,
+   "to": 1244,
+   "ref": "Pegg, A Most Holy War",
+   "text": "The Albigensian Crusade in southern France. The fortress of Montségur falls in 1244.",
+   "threads": [
+    "jesus"
+   ]
+  },
+  {
+   "id": "record-36",
+   "title": "The Templars are suppressed",
+   "when": "1307 to 1314",
+   "from": 1307,
+   "to": 1314,
+   "ref": "Barber, The Trial of the Templars",
+   "text": "Philip IV of France arrests the order, and the pope dissolves it in 1312."
+  },
+  {
+   "id": "record-37",
+   "title": "Cuneiform is deciphered",
+   "when": "1857",
+   "from": 1857,
+   "ref": "Royal Asiatic Society test, 1857",
+   "text": "Four scholars translate the same sealed inscription independently and agree. Sumer becomes readable again.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "record-38",
+   "title": "Lemuria is proposed",
+   "when": "1864",
+   "from": 1864,
+   "ref": "Sclater, The Mammals of Madagascar (1864)",
+   "text": "A zoologist suggests a sunken land bridge to explain lemur fossils in India and Madagascar.",
+   "threads": [
+    "lemuria"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "record-39",
+   "title": "USS Eldridge is commissioned",
+   "when": "27 August 1943",
+   "from": 1943.65,
+   "ref": "Naval History and Heritage Command",
+   "text": "The ship of the “Philadelphia Experiment” legend entered service two weeks after one of the dates claimed for the event.",
+   "threads": [
+    "contact"
+   ]
+  },
+  {
+   "id": "record-40",
+   "title": "Plate tectonics is accepted",
+   "when": "1960s",
+   "from": 1960,
+   "to": 1969,
+   "ref": "Oreskes (ed.), Plate Tectonics (2001)",
+   "text": "Moving continents explain the lemur fossils. No sunken continent is needed in any ocean.",
+   "threads": [
+    "lemuria",
+    "atlantis"
+   ]
+  },
+  {
+   "id": "record-41",
+   "title": "21 December 2012 passes",
+   "when": "2012",
+   "from": 2012.97,
+   "ref": "NASA, Beyond 2012",
+   "text": "A cycle of the Maya Long Count ends. No astronomical or geological event accompanies it.",
+   "threads": [
+    "harvest"
+   ]
+  }
+ ]
+}

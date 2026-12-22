@@ -1,0 +1,112 @@
+{
+ "id": "theosophy",
+ "name": "Theosophy",
+ "kind": "claim",
+ "written": "1888",
+ "by": "Helena Blavatsky and her successors",
+ "about": "The Secret Doctrine turned Lemuria and Atlantis into homes of successive “root races”. It is the source of that idea in every later layer.",
+ "limits": "The scheme ranks peoples by “race”. That ranking has no basis in biology and later fed racist ideologies. Dates vary between Theosophical authors.",
+ "sources": [
+  [
+   "Blavatsky, The Secret Doctrine, vol. 2 (1888)",
+   "https://sacred-texts.com/the/sd/sd2-1-21.htm"
+  ],
+  [
+   "Arther, Occult Chronology, the human races",
+   "https://universalfreemasonry.org/en/library/occult-chronology/the-human-races"
+  ],
+  [
+   "Root race, overview",
+   "https://en.wikipedia.org/wiki/Root_race"
+  ]
+ ],
+ "events": [
+  {
+   "id": "theosophy-01",
+   "title": "The first root race",
+   "when": "About 150 million years ago, a later estimate",
+   "from": -150000000.0,
+   "ref": "Arther, after Secret Doctrine II, 312",
+   "url": "https://universalfreemasonry.org/en/library/occult-chronology/the-human-races",
+   "text": "Beings without physical bodies. Blavatsky herself said the true dates were withheld.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "theosophy-02",
+   "title": "Humans take physical form",
+   "when": "18,618,728 years ago",
+   "from": -18618728,
+   "ref": "Secret Doctrine II, 68",
+   "url": "https://universalfreemasonry.org/en/library/occult-chronology/the-human-races",
+   "text": "The “human period” counted from the Brahmin calendar that Blavatsky quotes, reckoned to 1887.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "theosophy-03",
+   "title": "Lemuria is destroyed",
+   "when": "About 4.25 million years ago",
+   "from": -4250000.0,
+   "ref": "Secret Doctrine II, 8, in Arther’s table",
+   "url": "https://universalfreemasonry.org/en/library/occult-chronology/the-human-races",
+   "text": "Home of the third root race, lost to fire and water. Atlantis follows.",
+   "threads": [
+    "lemuria"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "theosophy-04",
+   "title": "The fifth, “Aryan”, root race begins",
+   "when": "About 1 million years ago",
+   "from": -1000000.0,
+   "ref": "Secret Doctrine II, 10",
+   "url": "https://universalfreemasonry.org/en/library/occult-chronology/the-human-races",
+   "text": "The race Blavatsky assigns to present humanity, starting in Asia.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "theosophy-05",
+   "title": "The great islands of Atlantis sink",
+   "when": "About 850,000 years ago",
+   "from": -850000,
+   "ref": "Secret Doctrine II, 314 and 433",
+   "url": "https://sacred-texts.com/the/sd/sd2-1-21.htm",
+   "text": "The islands Ruta and Daitya go down, leaving only a remnant called Poseidonis.",
+   "threads": [
+    "atlantis"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "theosophy-06",
+   "title": "Poseidonis, the last of Atlantis, sinks",
+   "when": "9564 BC",
+   "from": -9564,
+   "ref": "Later Theosophical chronology",
+   "url": "https://en.wikipedia.org/wiki/Root_race",
+   "text": "A precise date for Plato’s flood. Deane’s 9558 BC lies six years from it.",
+   "threads": [
+    "atlantis",
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "theosophy-07",
+   "title": "The Secret Doctrine is published",
+   "when": "1888",
+   "from": 1888,
+   "ref": "Blavatsky 1888",
+   "url": "https://sacred-texts.com/the/sd/sd2-1-21.htm",
+   "text": "Blavatsky says it comments on a secret book called the Stanzas of Dzyan.",
+   "weight": 1
+  }
+ ]
+}

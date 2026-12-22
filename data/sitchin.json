@@ -1,0 +1,315 @@
+{
+ "id": "sitchin",
+ "name": "Zecharia Sitchin",
+ "kind": "claim",
+ "written": "1976 to 2010",
+ "by": "Zecharia Sitchin, The Earth Chronicles",
+ "about": "Reads the Sumerian gods as astronauts from a planet Nibiru. This is where the modern idea of the Anunnaki as a visiting race begins.",
+ "limits": "Specialists in Sumerian reject his translations. Every entry here comes from his own published time chart.",
+ "sources": [
+  [
+   "The Earth Chronicles: Time Chart",
+   "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm"
+  ],
+  [
+   "Sitchin, The Wars of Gods and Men (1985)",
+   "https://archive.org/stream/B-001-001-081/B-001-001-081_djvu.txt"
+  ],
+  [
+   "Zecharia Sitchin, overview",
+   "https://en.wikipedia.org/wiki/Zecharia_Sitchin"
+  ]
+ ],
+ "events": [
+  {
+   "id": "sitchin-01",
+   "title": "Alalu flees from Nibiru to Earth",
+   "when": "450,000 years ago",
+   "from": -448000,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "The deposed ruler of a dying planet finds that Earth has gold, which could repair Nibiru’s atmosphere.",
+   "threads": [
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sitchin-02",
+   "title": "Enki lands and founds Eridu",
+   "when": "445,000 years ago",
+   "from": -443000,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "The Anunnaki set up a first station to draw gold from the Persian Gulf.",
+   "threads": [
+    "anunnaki",
+    "sumer"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sitchin-03",
+   "title": "Enlil takes command",
+   "when": "416,000 years ago",
+   "from": -414000,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Mining moves to southern Africa under Enki.",
+   "threads": [
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "sitchin-04",
+   "title": "War of the Olden Gods",
+   "when": "380,000 years ago",
+   "from": -378000,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Alalu’s grandson tries to seize Earth and is defeated by Enlil’s side.",
+   "threads": [
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "sitchin-05",
+   "title": "Workers are engineered from ape-women",
+   "when": "300,000 years ago",
+   "from": -298000,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "The miners mutiny. Enki and Ninhursag create a slave worker, and Homo sapiens begins to multiply.",
+   "threads": [
+    "humans",
+    "anunnaki",
+    "harvest"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sitchin-06",
+   "title": "Anunnaki marry human women",
+   "when": "100,000 years ago",
+   "from": -98000,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "The climate warms, and Enlil is angered by the mixing.",
+   "threads": [
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "sitchin-07",
+   "title": "A new ice age",
+   "when": "75,000 years ago",
+   "from": -73000,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Mankind regresses, and Cro-Magnon man survives."
+  },
+  {
+   "id": "sitchin-08",
+   "title": "Part-Anunnaki humans rule Shuruppak",
+   "when": "49,000 years ago",
+   "from": -47000,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Enlil begins to plan the end of mankind.",
+   "threads": [
+    "anunnaki"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "sitchin-09",
+   "title": "The Deluge",
+   "when": "About 11,000 BC, 13,000 years ago",
+   "from": -11000,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Nibiru’s passage sends a tidal wave. Enki breaks an oath of secrecy and warns Noah.",
+   "threads": [
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sitchin-10",
+   "title": "Egypt is raised from the waters",
+   "when": "10,500 BC",
+   "from": -10500,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Noah’s descendants receive three regions, and Enki reclaims the Nile valley."
+  },
+  {
+   "id": "sitchin-11",
+   "title": "Marduk, as Ra, divides Egypt",
+   "when": "9780 BC",
+   "from": -9780,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "His sons Osiris and Seth share the land.",
+   "threads": [
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "sitchin-12",
+   "title": "First Pyramid War",
+   "when": "8970 BC",
+   "from": -8970,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Horus avenges Osiris, and Seth flees to Asia. In this account the Giza pyramids already stand.",
+   "threads": [
+    "pyramid",
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "sitchin-13",
+   "title": "Second Pyramid War",
+   "when": "8670 BC",
+   "from": -8670,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Enlil’s side takes the space facilities. A peace conference divides Earth again.",
+   "threads": [
+    "pyramid",
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sitchin-14",
+   "title": "The Neolithic is a gift",
+   "when": "7400 BC",
+   "from": -7400,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "The Anunnaki grant new advances, and demigods rule Egypt.",
+   "weight": 3
+  },
+  {
+   "id": "sitchin-15",
+   "title": "Sumer begins",
+   "when": "3800 BC",
+   "from": -3800,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Eridu and Nippur are rebuilt. Anu visits Earth, and Uruk is built in his honour.",
+   "threads": [
+    "sumer",
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sitchin-16",
+   "title": "Mankind is granted kingship",
+   "when": "3760 BC",
+   "from": -3760,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Kish is the first capital. The year matches the start of the Jewish calendar.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "sitchin-17",
+   "title": "The Tower of Babel",
+   "when": "3450 BC",
+   "from": -3450,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Marduk’s attempt to build his own gateway fails, and languages are confused.",
+   "threads": [
+    "babel",
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sitchin-18",
+   "title": "First pharaoh at Memphis",
+   "when": "3100 BC",
+   "from": -3100,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Civilisation comes to a second region after 350 years of chaos."
+  },
+  {
+   "id": "sitchin-19",
+   "title": "Sargon founds Agade",
+   "when": "2371 BC",
+   "from": -2371,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Inanna’s chosen king creates the Akkadian empire.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "sitchin-20",
+   "title": "Agade is wiped out",
+   "when": "2255 BC",
+   "from": -2255,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Inanna defies Enlil, and the great Anunnaki destroy her city.",
+   "threads": [
+    "anunnaki"
+   ]
+  },
+  {
+   "id": "sitchin-21",
+   "title": "Abraham is born in Nippur",
+   "when": "2123 BC",
+   "from": -2123,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Sitchin makes the patriarch a Sumerian agent in the wars that follow."
+  },
+  {
+   "id": "sitchin-22",
+   "title": "Nuclear weapons destroy Sinai and Sodom",
+   "when": "2024 BC",
+   "from": -2024,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "Nergal and Ninurta strike the spaceport as Marduk claims Babylon.",
+   "threads": [
+    "falls",
+    "anunnaki"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sitchin-23",
+   "title": "Fallout ends Sumer",
+   "when": "2023 BC",
+   "from": -2023,
+   "ref": "The Wars of Gods and Men (1985), Time Chart, p. 345 on",
+   "url": "https://www.bibliotecapleyades.net/sitchin/sitchinbooks_earth_timeline.htm",
+   "text": "An “evil wind” drifts east and kills the cities. This is his reading of the laments for Ur.",
+   "threads": [
+    "falls"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sitchin-24",
+   "title": "The 12th Planet is published",
+   "when": "1976",
+   "from": 1976,
+   "ref": "Sitchin 1976",
+   "url": "https://en.wikipedia.org/wiki/Zecharia_Sitchin",
+   "text": "The first of seven Earth Chronicles.",
+   "weight": 1
+  }
+ ]
+}

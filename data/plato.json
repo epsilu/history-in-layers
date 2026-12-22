@@ -1,0 +1,72 @@
+{
+ "id": "plato",
+ "name": "Plato",
+ "kind": "tradition",
+ "written": "About 370 to 360 BC",
+ "by": "Plato of Athens",
+ "about": "The only ancient source for Atlantis. Every later account of the island goes back to two of his dialogues.",
+ "limits": "Plato presents the story as true within a dialogue. Most classicists read it as a parable about Athens.",
+ "sources": [
+  [
+   "Plato, Timaeus 25, Perseus Digital Library",
+   "https://www.perseus.tufts.edu/hopper/text?doc=Plat.+Tim.+25"
+  ],
+  [
+   "Plato, Critias, translated by Benjamin Jowett",
+   "https://www.gutenberg.org/ebooks/1571"
+  ]
+ ],
+ "events": [
+  {
+   "id": "plato-01",
+   "title": "Athens defeats Atlantis, and both are lost",
+   "when": "9,000 years before Solon, about 9600 BC",
+   "from": -9600,
+   "ref": "Timaeus 23e to 25d",
+   "url": "https://www.perseus.tufts.edu/hopper/text?doc=Plat.+Tim.+25",
+   "text": "Earthquakes and floods swallow the Athenian army and the island of Atlantis in a single day and night.",
+   "threads": [
+    "atlantis",
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "plato-02",
+   "title": "Solon hears the story in Egypt",
+   "when": "About 590 to 580 BC",
+   "from": -590,
+   "to": -580,
+   "ref": "Timaeus 21e to 22b",
+   "url": "https://www.perseus.tufts.edu/hopper/text?doc=Plat.+Tim.+25",
+   "text": "Priests at Sais tell the Athenian lawgiver that Greeks have forgotten their own past.",
+   "threads": [
+    "atlantis"
+   ]
+  },
+  {
+   "id": "plato-03",
+   "title": "Theuth invents writing",
+   "when": "About 370 BC",
+   "from": -370,
+   "ref": "Phaedrus 274c to 275b",
+   "text": "Plato’s tale of the Egyptian god Theuth, or Thoth, offering letters to King Thamus, who warns they will weaken memory.",
+   "threads": [
+    "thoth"
+   ]
+  },
+  {
+   "id": "plato-04",
+   "title": "Plato writes Timaeus and Critias",
+   "when": "About 360 BC",
+   "from": -360,
+   "ref": "Timaeus; Critias",
+   "url": "https://www.gutenberg.org/ebooks/1571",
+   "text": "First written mention of Atlantis anywhere.",
+   "threads": [
+    "atlantis"
+   ],
+   "weight": 1
+  }
+ ]
+}

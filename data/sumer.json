@@ -1,0 +1,332 @@
+{
+ "id": "sumer",
+ "name": "Sumerian and Akkadian texts",
+ "kind": "tradition",
+ "written": "About 2700 to 1100 BC",
+ "by": "Kings, scribes and schools of Mesopotamia",
+ "about": "What the clay tablets themselves say. Royal inscriptions are contemporary but one-sided. Myths and king lists are mostly later school copies.",
+ "limits": "Each text sits at the date it was written, not at the date of the events it describes. The mythical past is listed under stories without dates.",
+ "sources": [
+  [
+   "Electronic Text Corpus of Sumerian Literature, Oxford",
+   "https://etcsl.orinst.ox.ac.uk/"
+  ],
+  [
+   "The Sumerian King List, translation",
+   "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm"
+  ],
+  [
+   "Jacobsen, The Sumerian King List (1939)",
+   "https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/as11.pdf"
+  ],
+  [
+   "Frayne and Edzard, Royal Inscriptions of Mesopotamia, Early Periods",
+   null
+  ]
+ ],
+ "events": [
+  {
+   "id": "sumer-01",
+   "title": "The first king we can name",
+   "when": "About 2700 BC",
+   "from": -2700,
+   "ref": "Royal Inscriptions of Mesopotamia, Early Periods 1",
+   "text": "Enmebaragesi of Kish, inscribed on a stone vessel. He is the earliest king on the King List found on an object of his own time.",
+   "threads": [
+    "sumer"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sumer-02",
+   "title": "Ur-Nanshe of Lagash",
+   "when": "About 2500 BC",
+   "from": -2500,
+   "ref": "Royal Inscriptions of Mesopotamia, Early Periods 1",
+   "text": "Rulers begin naming their fathers, so reigns can be put in order without the King List.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "sumer-03",
+   "title": "Stele of the Vultures",
+   "when": "About 2450 BC",
+   "from": -2450,
+   "ref": "Cooper, The Lagash-Umma Border Conflict",
+   "text": "Eannatum of Lagash records his victory over Umma in words and pictures, with the oaths of the defeated king.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "sumer-04",
+   "title": "Urukagina’s reforms",
+   "when": "About 2350 BC",
+   "from": -2350,
+   "ref": "Cooper, Sumerian and Akkadian Royal Inscriptions 1",
+   "text": "The last ruler of Lagash claims to have ended seizures of property and debt bondage."
+  },
+  {
+   "id": "sumer-05",
+   "title": "Sargon takes Sumer",
+   "when": "About 2334 BC",
+   "from": -2334,
+   "ref": "Royal Inscriptions of Mesopotamia, Early Periods 2",
+   "text": "He defeats Lugalzagesi of Uruk and leads him to Nippur in a neck-stock. Known from later copies of his inscriptions.",
+   "threads": [
+    "sumer"
+   ]
+  },
+  {
+   "id": "sumer-06",
+   "title": "Hymns of Enheduanna",
+   "when": "About 2300 to 2250 BC",
+   "from": -2300,
+   "to": -2250,
+   "ref": "ETCSL, Inana hymns",
+   "url": "https://etcsl.orinst.ox.ac.uk/",
+   "text": "Sargon’s daughter, high priestess at Ur, is the first author known by name."
+  },
+  {
+   "id": "sumer-07",
+   "title": "Gudea builds for Ningirsu",
+   "when": "About 2144 to 2124 BC",
+   "from": -2144,
+   "to": -2124,
+   "ref": "ETCSL 2.1.7",
+   "url": "https://etcsl.orinst.ox.ac.uk/section2/tr217.htm",
+   "text": "Two clay cylinders tell how a dream told him to build the temple. The longest Sumerian text of its age."
+  },
+  {
+   "id": "sumer-08",
+   "title": "Utu-hegal drives out the Gutians",
+   "when": "About 2119 BC",
+   "from": -2119,
+   "ref": "ETCSL 2.1.6",
+   "url": "https://etcsl.orinst.ox.ac.uk/section2/tr216.htm",
+   "text": "The king of Uruk describes his march and the capture of the Gutian king Tirigan."
+  },
+  {
+   "id": "sumer-09",
+   "title": "Law code of Ur-Namma",
+   "when": "About 2100 BC",
+   "from": -2100,
+   "ref": "Roth, Law Collections from Mesopotamia and Asia Minor",
+   "text": "The oldest surviving law code. It sets money fines for injuries."
+  },
+  {
+   "id": "sumer-10",
+   "title": "Oldest copy of the King List",
+   "when": "About 2050 BC",
+   "from": -2050,
+   "ref": "Steinkeller, An Ur III Manuscript of the Sumerian King List (2003)",
+   "text": "Written under Shulgi of Ur. It starts with Kish and has no kings before the flood.",
+   "threads": [
+    "sumer",
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sumer-11",
+   "title": "Laments for Ur",
+   "when": "After 2004 BC",
+   "from": -2004,
+   "to": -1900,
+   "ref": "ETCSL 2.2.2",
+   "url": "https://etcsl.orinst.ox.ac.uk/section2/tr222.htm",
+   "text": "Poems mourning the city, composed within a few generations. They blame an evil storm sent by Enlil and an invasion from Elam.",
+   "threads": [
+    "falls"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sumer-12",
+   "title": "The King List with kings before the flood",
+   "when": "About 1800 BC",
+   "from": -1800,
+   "ref": "ETCSL 2.1.1, Weld-Blundell Prism",
+   "url": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm",
+   "text": "The best-known copy. A flood and eight earlier kings, reigning 241,200 years in all, have been added to the front.",
+   "threads": [
+    "sumer",
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sumer-13",
+   "title": "Enmerkar and the confusion of tongues",
+   "when": "Copies of about 1800 BC",
+   "from": -1790,
+   "ref": "ETCSL 1.8.2.3",
+   "url": "https://etcsl.orinst.ox.ac.uk/section1/tr1823.htm",
+   "text": "A spell in the poem tells how Enki changed the speech of mankind, which had been one.",
+   "threads": [
+    "babel"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sumer-14",
+   "title": "Atrahasis: humans made of clay and blood",
+   "when": "About 1700 BC",
+   "from": -1700,
+   "ref": "Lambert and Millard, Atra-hasis",
+   "text": "Junior gods refuse to dig canals, so humans are made to take over the work. Later the gods send plague, famine and a flood.",
+   "threads": [
+    "humans",
+    "flood",
+    "anunnaki",
+    "harvest"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sumer-15",
+   "title": "Sumerian flood story",
+   "when": "About 1600 BC",
+   "from": -1600,
+   "ref": "ETCSL 1.7.4",
+   "url": "https://etcsl.orinst.ox.ac.uk/section1/tr174.htm",
+   "text": "One broken tablet. Enki warns King Ziusudra of Shuruppak, who survives in a boat.",
+   "threads": [
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "sumer-16",
+   "title": "Nibiru, the star of Marduk",
+   "when": "About 1100 BC",
+   "from": -1100,
+   "ref": "Enuma Elish, tablet VII; Horowitz, Mesopotamian Cosmic Geography",
+   "text": "The Babylonian creation epic gives Marduk’s star the name Nibiru. In sky texts it is usually Jupiter or a crossing point.",
+   "threads": [
+    "anunnaki"
+   ],
+   "weight": 1
+  }
+ ],
+ "sequenceNote": "The King List and the creation poems describe a past before any date that can be checked. The estimates take the date of the nearest find.",
+ "sequence": [
+  {
+   "id": "sumer-s01",
+   "title": "Humans are made to work for the gods",
+   "ref": "ETCSL 1.1.2, Enki and Ninmah",
+   "url": "https://etcsl.orinst.ox.ac.uk/section1/tr112.htm",
+   "text": "The gods are tired of digging canals. Enki has people formed from clay to take over the labour.",
+   "threads": [
+    "humans",
+    "anunnaki"
+   ],
+   "est": {
+    "when": "About 315,000 years ago",
+    "from": -313000,
+    "basis": "record-10",
+    "why": "The oldest known fossils of our species."
+   }
+  },
+  {
+   "id": "sumer-s02",
+   "title": "Kingship comes down from heaven",
+   "ref": "King List, lines 1 to 2",
+   "url": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm",
+   "text": "The first city to hold it is Eridu.",
+   "threads": [
+    "sumer"
+   ],
+   "est": {
+    "when": "About 5400 BC",
+    "from": -5400,
+    "basis": "record-17",
+    "why": "The first shrine at Eridu, the city where the list begins."
+   }
+  },
+  {
+   "id": "sumer-s03",
+   "title": "Eight kings rule for 241,200 years",
+   "ref": "King List, lines 3 to 39",
+   "url": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm",
+   "text": "Eridu, Bad-tibira, Larak, Sippar and Shuruppak hold kingship in turn. The reigns are multiples of the Sumerian units 60 and 3,600.",
+   "threads": [
+    "sumer"
+   ],
+   "est": {
+    "when": "About 5400 to 2900 BC",
+    "from": -5400,
+    "to": -2900,
+    "basis": "record-17",
+    "why": "From the first shrine at Eridu to the flood at Shuruppak. The 241,200 years are not counted."
+   }
+  },
+  {
+   "id": "sumer-s04",
+   "title": "The flood sweeps over",
+   "ref": "King List, lines 39 to 40",
+   "url": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm",
+   "text": "A dividing line between the age of myth and remembered kings.",
+   "threads": [
+    "flood"
+   ],
+   "est": {
+    "when": "About 2900 BC",
+    "from": -2900,
+    "basis": "record-21",
+    "why": "The flood layer at Shuruppak, the last city before the flood in the list."
+   }
+  },
+  {
+   "id": "sumer-s05",
+   "title": "Kingship comes down again, at Kish",
+   "ref": "King List, from line 41",
+   "url": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm",
+   "text": "Reigns are still hundreds of years long. Several early names are Akkadian words for animals.",
+   "threads": [
+    "sumer"
+   ],
+   "est": {
+    "when": "About 2900 to 2700 BC",
+    "from": -2900,
+    "to": -2700,
+    "basis": "sumer-01",
+    "why": "After the Shuruppak flood and up to Enmebaragesi, the first king of Kish known from an object of his own time."
+   }
+  },
+  {
+   "id": "sumer-s06",
+   "title": "Heroes rule Uruk",
+   "ref": "King List, first dynasty of Uruk",
+   "url": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm",
+   "text": "Enmerkar, Lugalbanda, Dumuzid and Gilgamesh. No inscription by any of them has been found.",
+   "threads": [
+    "sumer"
+   ],
+   "est": {
+    "when": "About 2700 BC",
+    "from": -2700,
+    "basis": "sumer-01",
+    "why": "Tradition makes Gilgamesh a contemporary of Enmebaragesi and his son."
+   }
+  },
+  {
+   "id": "sumer-s07",
+   "title": "Kingship passes from city to city",
+   "ref": "King List, to the dynasty of Isin",
+   "url": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm",
+   "text": "Dynasties that really ruled side by side are set end to end, so that only one city at a time is legitimate.",
+   "threads": [
+    "sumer"
+   ],
+   "est": {
+    "when": "About 2700 to 1800 BC",
+    "from": -2700,
+    "to": -1800,
+    "basis": "sumer-12",
+    "why": "From the first attested king to the copy of the list that ends with Isin."
+   }
+  }
+ ]
+}

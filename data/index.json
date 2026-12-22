@@ -1,0 +1,125 @@
+{
+ "layers": [
+  "record",
+  "precession",
+  "sumer",
+  "texts",
+  "plato",
+  "hopi",
+  "theosophy",
+  "cayce",
+  "doreal",
+  "sitchin",
+  "ra",
+  "ufo",
+  "deane",
+  "atman"
+ ],
+ "threads": [
+  {
+   "id": "great-pyramid",
+   "key": "pyramid",
+   "title": "The Great Pyramid",
+   "subtitle": "Six accounts across 44,000 years",
+   "note": "Papyri, gang marks, radiocarbon and the builders’ town all give about 2600 to 2560 BC. The 10,500 BC date starts with Cayce in 1932, and later authors move it or repeat it."
+  },
+  {
+   "id": "atlantis",
+   "key": "atlantis",
+   "title": "Atlantis sinks",
+   "subtitle": "From 850,000 years ago to 7600 BC",
+   "note": "Plato is the only ancient source. Theosophy, Cayce, Ra and Deane each add earlier sinkings, but nearly all keep a last one close to his 9600 BC. There is no sunken continent in the Atlantic."
+  },
+  {
+   "id": "great-flood",
+   "key": "flood",
+   "title": "The great flood",
+   "subtitle": "Local silt, a global story",
+   "note": "Several river floods buried Sumerian cities in different centuries. Sea level rose over 100 metres after the Ice Age, but over thousands of years. No layer of a single worldwide flood exists."
+  },
+  {
+   "id": "making-of-humans",
+   "key": "humans",
+   "title": "The making of humans",
+   "subtitle": "Found, moulded, bred or seeded",
+   "note": "Fossils show a gradual line in Africa. The Sumerian poems have gods mould workers from clay. Sitchin turns the clay into genetics, and Deane multiplies the event into three seedings."
+  },
+  {
+   "id": "lemuria",
+   "key": "lemuria",
+   "title": "Lemuria is lost",
+   "subtitle": "A zoologist’s guess that became a continent",
+   "note": "The name dates from 1864. Theosophy peopled it in 1888, and later layers moved its end from 4 million years ago to about 50,000 BC."
+  },
+  {
+   "id": "thoth",
+   "key": "thoth",
+   "title": "Thoth",
+   "subtitle": "Builder, king, sage or traitor",
+   "note": "In Egypt he is the god of writing. Doreal makes him an Atlantean king who builds the pyramid, Deane a thief who defects, and The Atman Files a teacher put to death."
+  },
+  {
+   "id": "anunnaki",
+   "key": "anunnaki",
+   "title": "The Anunnaki",
+   "subtitle": "From “offspring of An” to rival star houses",
+   "note": "In the tablets the word is a collective name for the great gods. As a visiting race they first appear in Sitchin in 1976. Deane splits them into factions, and The Atman Files turns them into Houses."
+  },
+  {
+   "id": "sumer",
+   "key": "sumer",
+   "title": "Sumer’s first kings",
+   "subtitle": "What was written then and claimed later",
+   "note": "Named kings appear on objects from about 2700 BC. The King List was put together some 600 years later as a political text. Sitchin and Deane push the beginnings far back."
+  },
+  {
+   "id": "babel",
+   "key": "babel",
+   "title": "Babel and the one language",
+   "subtitle": "3470, 3450 or no date at all",
+   "note": "A Sumerian poem has Enki confuse human speech. Sitchin dates the event to 3450 BC, and Deane, writing later, to 3470 BC. There was never a moment when all people spoke one recorded language."
+  },
+  {
+   "id": "fall-of-ur",
+   "key": "falls",
+   "title": "The fall of Ur and 2024 BC",
+   "subtitle": "One city, twenty years, two weapons",
+   "note": "Ur fell to an Elamite army in 2004 BC. Sitchin reads its laments as fallout from a nuclear strike in 2024 BC. Deane uses that same year for Sodom."
+  },
+  {
+   "id": "akhenaten",
+   "key": "akhenaten",
+   "title": "Akhenaten",
+   "subtitle": "One king, three causes",
+   "note": "His reign is well dated by Egyptian records. Ra and Deane both explain his religion by outside contact."
+  },
+  {
+   "id": "early-church",
+   "key": "jesus",
+   "title": "Jesus and the early church",
+   "subtitle": "Real dates, added causes",
+   "note": "Deane keeps the dates of Nicaea and the Cathars but gives them a hidden purpose that no document of those periods supports."
+  },
+  {
+   "id": "26000-years",
+   "key": "cycle",
+   "title": "The 26,000-year cycle",
+   "subtitle": "A real motion turned into a deadline",
+   "note": "Precession takes about 25,772 years and has no start or end. Ra rounds it to 25,000 years, Deane gives 26,556, and both attach a harvest or ascension to its close."
+  },
+  {
+   "id": "harvest",
+   "key": "harvest",
+   "title": "Harvest and ascension",
+   "subtitle": "The date keeps moving",
+   "note": "Ra expected about 2011. Deane gave 2012 to 2017, then 3333 and 4230. The Atman Files makes the harvest literal and leaves out the date."
+  },
+  {
+   "id": "contact",
+   "key": "contact",
+   "title": "UFO names that travel",
+   "subtitle": "Ashtar, Semjase, Montauk, Majestic 12",
+   "note": "Each name can be followed from its first appearance in UFO writing to its place in Deane’s books."
+  }
+ ]
+}

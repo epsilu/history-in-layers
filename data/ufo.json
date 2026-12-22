@@ -1,0 +1,145 @@
+{
+ "id": "ufo",
+ "name": "UFO literature",
+ "kind": "claim",
+ "written": "1952 to 1992",
+ "by": "Contactees, researchers and conspiracy authors",
+ "about": "Names and episodes from American and Swiss UFO writing that reappear, almost unchanged, in Deane.",
+ "limits": "Entries marked as claimed sit at the date claimed for the event. The others are dates of publication.",
+ "sources": [
+  [
+   "Philadelphia Experiment, overview",
+   "https://en.wikipedia.org/wiki/Philadelphia_Experiment"
+  ],
+  [
+   "Nichols and Moon, The Montauk Project (1992)",
+   "https://en.wikipedia.org/wiki/Montauk_Project"
+  ],
+  [
+   "FBI Vault: Majestic 12",
+   "https://vault.fbi.gov/Majestic%2012"
+  ],
+  [
+   "Ashtar, timeline",
+   "https://wrldrels.org/?p=10393"
+  ]
+ ],
+ "events": [
+  {
+   "id": "ufo-01",
+   "title": "The Philadelphia Experiment, as claimed",
+   "when": "12 August or 28 October 1943",
+   "from": 1943.6,
+   "ref": "Moore and Berlitz 1979; Bielek 1990",
+   "url": "https://skepdic.com/philadel.html",
+   "text": "The Navy is said to have made USS Eldridge vanish. The dates differ between tellers.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ufo-02",
+   "title": "Ashtar speaks to George Van Tassel",
+   "when": "18 July 1952",
+   "from": 1952.54,
+   "ref": "I Rode a Flying Saucer (1952)",
+   "url": "https://wrldrels.org/?p=10393",
+   "text": "The first message from the “Ashtar Command”.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ufo-03",
+   "title": "Allende’s letters",
+   "when": "1955 to 1956",
+   "from": 1955,
+   "to": 1956,
+   "ref": "Letters to Morris K. Jessup",
+   "url": "https://en.wikipedia.org/wiki/Philadelphia_Experiment",
+   "text": "Carl Allen, writing as Carlos Allende, is the only original source for the vanishing ship.",
+   "threads": [
+    "contact"
+   ]
+  },
+  {
+   "id": "ufo-04",
+   "title": "Semjase visits Billy Meier",
+   "when": "28 January 1975",
+   "from": 1975.08,
+   "ref": "Meier, contact notes",
+   "url": "https://en.wikipedia.org/wiki/Billy_Meier",
+   "text": "A Swiss farmer reports a woman from the Pleiades. Deane has a faction of “Samjase” Anunnaki.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ufo-05",
+   "title": "The Philadelphia Experiment is published",
+   "when": "1979",
+   "from": 1979,
+   "ref": "Moore and Berlitz 1979",
+   "url": "https://en.wikipedia.org/wiki/Philadelphia_Experiment",
+   "text": "The book that made the story famous.",
+   "threads": [
+    "contact"
+   ]
+  },
+  {
+   "id": "ufo-06",
+   "title": "The Montauk Project, as claimed",
+   "when": "12 August 1983",
+   "from": 1983.62,
+   "ref": "Nichols and Moon 1992",
+   "url": "https://en.wikipedia.org/wiki/Montauk_Project",
+   "text": "A time tunnel is said to have opened back to the ship in 1943.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ufo-07",
+   "title": "Majestic 12 papers appear",
+   "when": "December 1984",
+   "from": 1984.95,
+   "ref": "FBI file on Majestic 12",
+   "url": "https://vault.fbi.gov/Majestic%2012",
+   "text": "Film of supposed secret documents reaches Jaime Shandera. The FBI called them “completely bogus”.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "ufo-08",
+   "title": "Al Bielek tells his story",
+   "when": "1990",
+   "from": 1990,
+   "ref": "MUFON conference",
+   "url": "https://allthatsinteresting.com/montauk-project",
+   "text": "He says he was aboard the ship and travelled to 1983.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "ufo-09",
+   "title": "The Montauk Project is published",
+   "when": "1992",
+   "from": 1992,
+   "ref": "Nichols and Moon 1992",
+   "url": "https://en.wikipedia.org/wiki/Montauk_Project",
+   "text": "Based on memories Nichols says he recovered.",
+   "threads": [
+    "contact"
+   ],
+   "weight": 1
+  }
+ ]
+}

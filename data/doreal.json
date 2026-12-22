@@ -1,0 +1,100 @@
+{
+ "id": "doreal",
+ "name": "Emerald Tablets of Thoth",
+ "kind": "claim",
+ "written": "1930s to early 1950s",
+ "by": "Maurice Doreal",
+ "about": "A modern text presented as tablets by Thoth, an Atlantean priest-king. The source of the “Halls of Amenti” in Deane. It is not the medieval Emerald Tablet of Hermes.",
+ "limits": "Sources disagree on when it first appeared: some say about 1930, others the 1940s or early 1950s. No one else has seen the tablets.",
+ "sources": [
+  [
+   "Doreal’s preface to the Emerald Tablets",
+   "https://www.alchemylab.com/?p=179"
+  ],
+  [
+   "Emerald Tablets of Thoth the Atlantean, overview",
+   "https://en.wikipedia.org/wiki/Emerald_Tablets_of_Thoth_the_Atlantean"
+  ]
+ ],
+ "events": [
+  {
+   "id": "doreal-01",
+   "title": "Atlantis sinks and Thoth reaches Egypt",
+   "when": "About 52,000 BC",
+   "from": -52000,
+   "ref": "Preface; Tablet I",
+   "url": "https://www.alchemylab.com/?p=179",
+   "text": "Thoth founds a colony in Khem after the mother country goes down.",
+   "threads": [
+    "atlantis",
+    "thoth"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "doreal-02",
+   "title": "Thoth rules Egypt for 16,000 years",
+   "when": "About 52,000 to 36,000 BC",
+   "from": -52000,
+   "to": -36000,
+   "ref": "Preface",
+   "url": "https://www.alchemylab.com/?p=179",
+   "text": "He raises a “barbarous” people to a high civilisation, then departs.",
+   "threads": [
+    "thoth"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "doreal-03",
+   "title": "Thoth builds the Great Pyramid",
+   "when": "By about 36,000 BC",
+   "from": -36300,
+   "ref": "Preface",
+   "url": "https://www.alchemylab.com/?p=179",
+   "text": "He seals the records of Atlantis inside and sets guards over them. The preface rejects Khufu as the builder.",
+   "threads": [
+    "pyramid",
+    "thoth"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "doreal-04",
+   "title": "The tablets are written",
+   "when": "About 36,000 BC",
+   "from": -36000,
+   "ref": "Preface",
+   "url": "https://www.alchemylab.com/?p=179",
+   "text": "Twelve emerald-green tablets, said to be made by alchemy and impossible to destroy.",
+   "threads": [
+    "thoth"
+   ]
+  },
+  {
+   "id": "doreal-05",
+   "title": "Priests carry the tablets to America",
+   "when": "About 1300 BC",
+   "from": -1300,
+   "ref": "Preface",
+   "url": "https://www.alchemylab.com/?p=179",
+   "text": "Egypt is in turmoil, and the tablets are taken to a Maya temple.",
+   "threads": [
+    "thoth"
+   ]
+  },
+  {
+   "id": "doreal-06",
+   "title": "Doreal says he recovers them",
+   "when": "1925",
+   "from": 1925,
+   "ref": "Preface",
+   "url": "https://www.alchemylab.com/?p=179",
+   "text": "He says he was told to return them to the Great Pyramid and was allowed to keep a translation.",
+   "threads": [
+    "thoth"
+   ],
+   "weight": 1
+  }
+ ]
+}
