@@ -1,0 +1,66 @@
+name: Update
+on:
+  push:
+    paths: ['.github/workflows/update.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/add.py <<'PY'
+          import json
+          P='./'
+          L=lambda n:json.load(open(P+'data/'+n+'.json'))
+          def W(n,d): json.dump(d,open(P+'data/'+n+'.json','w'),ensure_ascii=False,indent=1)
+          d=L('deane'); I={e['id']:e for e in d['events']}; n=179; made={}
+          M='Masters Templar Stewardship manual (2001), '; D='Dance For Handbook (2002), '
+          def add(key,title,when,a,b,ref,text,th=(),w=3):
+              global n; n+=1; e={'id':f'deane-{n}','title':title,'when':when,'from':a}
+              if b is not None: e['to']=b
+              e['ref']=ref; e['text']=text
+              if th: e['threads']=list(th)
+              if w!=2: e['weight']=w
+              d['events'].append(e); made[key]=e['id']
+          add('covenant','The Emerald Covenant','930 billion years ago',-930000000000,None,M+'p. 6; '+D+'p. 136','The founder races make the peace agreement that later peoples are asked to join. It is restated on Earth when the twelve discs arrive.',(),2)
+          add('shields','The shields come back to Earth','About 200,000 years ago',-198000,None,M+'pp. 203 to 204','Twelve shields that open the star gates return from Sirius B, where they were kept safe after the pole shift. Six of the discs that switch them on follow about 73,000 years ago.')
+          add('sungate','The Sun’s gate is handed over','148,004 BC',-148004,None,M+'p. 9','A council of the Pleiades puts the rulers of Nibiru in charge of the star gate in the Sun. They break with the Guardians in 25,500 BC.',['anunnaki'])
+          add('maya','Thoth leaves Egypt for the Maya','8550 to 3115 BC',-8550,-3115,M+'pp. 206 to 207','Thoth rules Egypt from time to time, then goes to lead and teach the Maya. The Maya calendar starts its long count in 3114 BC.',['thoth'],2)
+          add('france','The second Jesus goes to France','AD 25 to 47',25,47,M+'p. 209','He is sent into exile with his family. Deane says that another man was crucified in AD 26 to draw attention away from him.',['jesus'])
+          add('open','Seven vortices open in turn','January 1988 to June 2017',1988,2017.45,M+'p. 108','The order is the Painted Desert, Jerusalem, the Himalayas, Giza, Lake Titicaca, the Caucasus and Machu Picchu. They are to close in reverse order by June 2047.',['harvest'],2)
+          add('core','Earth’s core reaches full spin','June 1998',1998.45,None,M+'p. 213','The field in the core turns fast enough for a star-gate cycle. Until then nobody knew whether the cycle would begin.',['harvest'])
+          add('lifted','The quarantine is lifted','1 January 2000',2000.0,None,M+'pp. 206 and 222','The frequency fence of 9540 BC is released, so that human DNA can recover. A chart later in the manual gives 1986 instead.',['harvest'])
+          add('seals','Twenty-two seals are released','May 2001 to August 2003',2001.37,2003.61,M+'p. 226','Seals on Earth’s energy grid open in stages. Seven of them have names from the Book of Revelation, such as the White Horseman.',['harvest'])
+          add('pillars','Twelve pillars are switched on','November 2002 to December 2012',2002.85,2012.97,D+'p. 228','One pillar of energy starts each year from 2003, and the last three together in 2012.',['harvest'])
+          add('records','The Hall of Records begins to send','21 to 22 December 2003',2003.97,None,M+'p. 256','Earth enters a holographic beam nine years earlier than planned.',['harvest'])
+          add('moons','The Night of the Two Moons','June to December 2006',2006.42,2006.99,M+'p. 256','Matter is to change for three days while Earth lines up with the beam. This had been planned for May and June 2017.',['harvest'])
+          add('last','A last takeover is planned','2011',2011,None,M+'pp. 256 to 257','Raiders want to merge the Falcon and Phoenix wormholes. A shield kept in the year 6520 is to stop them.',['apin','contact'])
+          def upd(i,ref,extra):
+              I[i]['ref']+='; '+ref; I[i]['text']+=extra
+          upd('deane-01',M+'p. 5',' The later manual says 954 billion.')
+          upd('deane-114',M+'p. 209',' The manual gives 42 BC.')
+          I['deane-145']['ref']+='; '+M+'p. 108'
+          d['events'].sort(key=lambda e:e['from'])
+          i=[k for k,s in enumerate(d['sources']) if 'Dance For' in s[0]][0]
+          d['sources'].insert(i,['Deane, Masters Templar Stewardship Initiative manual (2001), 294 scanned pages read with text recognition',None])
+          W('deane',d)
+          p=P+'data/images.json'; s=open(p).read(); im=json.loads(s)
+          for key,ev in {'sirius':'shields','sunspots':'sungate','quirigua':'maya','machu':'open','earthcut':'core','moon':'moons'}.items():
+              old=json.dumps(im[key],ensure_ascii=False,separators=(',',':')); assert s.count(old)==1,key
+              im[key][4].append(made[ev]); s=s.replace(old,json.dumps(im[key],ensure_ascii=False,separators=(',',':')))
+          json.loads(s); open(p,'w').write(s)
+          p=P+'README.md'; s=open(p).read()
+          for a,b in ((" Two of Deane's manuals, *Masters Templar Stewardship* and *Dance for Life*, were too large to open and were not searched."," *Masters Templar Stewardship* is a scan, read with text recognition and checked by eye where a date was used; its page numbers are the printed ones."),('289 of the 386','295 of the 399')):
+              assert s.count(a)==1,a; s=s.replace(a,b)
+          open(p,'w').write(s)
+          PY
+          python3 /tmp/add.py
+          node check.mjs
+          test "$(LC_ALL=C sha256sum app.js style.css index.html check.mjs README.md data/*.json | sha256sum | cut -c1-16)" = "79fd580c1c62cacb"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add dates from the Masters Templar manual"
+          git push
