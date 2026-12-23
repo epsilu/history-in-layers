@@ -123,7 +123,10 @@
    "ref": "Singer et al., Science Advances 5 (2019)",
    "url": "https://doi.org/10.1126/sciadv.aaw4621",
    "text": "The most recent complete flip of Earth’s magnetic poles. No later one appears in rocks or ice.",
-   "weight": 3
+   "weight": 3,
+   "threads": [
+    "shift"
+   ]
   },
   {
    "id": "record-10",

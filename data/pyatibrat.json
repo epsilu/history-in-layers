@@ -1,0 +1,743 @@
+{
+ "id": "pyatibrat",
+ "name": "Vladimir Pyatibrat",
+ "kind": "claim",
+ "written": "About 2000 to 2010",
+ "by": "Vladimir Pyatibrat, Gelendzhik, Russia",
+ "about": "“The Deep Book” (Glubinnaya kniga) is a Russian work that went online in 2003. It joins Caucasian, Russian, Norse, Indian and biblical tales into one story: the Moon is a ship, its crew splits in a war, and Atlantis lies round the Black Sea.",
+ "limits": "He gives an order but few dates. The book also contains hostile claims about Jews, women and other real groups and blames them for wars and disease. They have no evidence behind them and are left out. Its villain bears names of the biblical God. The summaries call him Yago, one of the names the book uses.",
+ "sources": [
+  [
+   "The Deep Book, shortened online edition in four parts, 30 August and 1 September 2003 (in Russian)",
+   null
+  ],
+  [
+   "Letters, forum answers and an article on the dolmens, kept with the book (in Russian)",
+   null
+  ],
+  [
+   "V. A. Rybnikov, Black Sea Atlantis, Amrita, Moscow 2013 (in Russian), kept with the book",
+   null
+  ]
+ ],
+ "events": [
+  {
+   "id": "pyatibrat-01",
+   "title": "Ariana freezes and the Earth turns over",
+   "when": "About 15,000 years ago, about 13,000 BC",
+   "from": -13000,
+   "ref": "The Deep Book, part 1, pp. 71 to 73",
+   "text": "The Moon is flown low over the North Pole. A wave rises, is frozen in seconds, and the planet flips.",
+   "threads": [
+    "shift",
+    "flood",
+    "moon"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "pyatibrat-02",
+   "title": "The Moon looks twenty times larger",
+   "when": "About 13,000 years ago, about 11,000 BC",
+   "from": -11000,
+   "ref": "The Deep Book, part 1, pp. 74 to 75",
+   "text": "He says old Greek texts tell of a huge Moon at this time and takes it as an echo of the disaster.",
+   "threads": [
+    "moon"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-03",
+   "title": "The dolmens are built",
+   "when": "10,000 BC",
+   "from": -10000,
+   "ref": "“Secrets of the Old Dolmen”, article kept with his books, p. 3",
+   "text": "An article kept with his books gives this date for the stone houses of the Caucasus coast. Archaeology dates them to about 3000 to 1800 BC.",
+   "threads": [
+    "atlantis"
+   ]
+  },
+  {
+   "id": "pyatibrat-04",
+   "title": "A man-made disease kills the mammoths",
+   "when": "About 11,000 years ago, about 9000 BC",
+   "from": -9000,
+   "ref": "The Deep Book, part 2, p. 75",
+   "text": "He quotes a news item from 2001 and reads it as germ warfare from the Moon.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-05",
+   "title": "The Black Sea Atlantis is drowned",
+   "when": "About 10,000 years ago, about 8000 BC",
+   "from": -8000,
+   "ref": "The Deep Book, part 2, pp. 69 to 73",
+   "text": "The gates of the Dardanelles are blown up. Salt water pours into a great lake and covers the cities on its shore.",
+   "threads": [
+    "atlantis",
+    "flood"
+   ],
+   "weight": 1
+  },
+  {
+   "id": "pyatibrat-06",
+   "title": "Mohenjo-Daro is destroyed by a weapon like an atom bomb",
+   "when": "About 5,000 years ago, about 3000 BC",
+   "from": -3000,
+   "ref": "The Deep Book, part 2, pp. 62 to 63",
+   "text": "The Indus city really flourished from about 2500 to 1900 BC and was left slowly. Tests have not shown a blast or unusual radiation."
+  },
+  {
+   "id": "pyatibrat-07",
+   "title": "The Scythians ride to Egypt",
+   "when": "Before 630 BC, for 28 years",
+   "from": -658,
+   "to": -630,
+   "ref": "The Deep Book, part 3, p. 87",
+   "text": "They cross the Caucasus, Armenia, Persia and Asia Minor. The 28 years come from Herodotus."
+  },
+  {
+   "id": "pyatibrat-08",
+   "title": "The star of Bethlehem is a supernova",
+   "when": "AD 1054",
+   "from": 1054,
+   "ref": "The Deep Book, part 4, p. 3",
+   "text": "He says the star shone in this year, so a thousand years too many were put into the calendar. The supernova is real and was recorded in China.",
+   "threads": [
+    "jesus"
+   ]
+  },
+  {
+   "id": "pyatibrat-09",
+   "title": "A chance to choose another world",
+   "when": "2001 and the years after",
+   "from": 2001,
+   "ref": "The Deep Book, part 1, p. 41",
+   "text": "The Year of the Snake and the years after it are to open a short way out of the closed circle of history.",
+   "threads": [
+    "harvest"
+   ]
+  },
+  {
+   "id": "pyatibrat-10",
+   "title": "A fire on the Black Sea is expected",
+   "when": "6 June 2001",
+   "from": 2001,
+   "ref": "The Deep Book, part 4, p. 55",
+   "text": "The gas in the deep water was to be set alight that morning. It did not happen.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-11",
+   "title": "The Deep Book goes online",
+   "when": "30 August and 1 September 2003",
+   "from": 2003,
+   "ref": "The Deep Book, part 1, p. 1",
+   "text": "A shortened and updated edition appears in four parts, about 360 pages in all.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-12",
+   "title": "His last known answer",
+   "when": "27 October 2010",
+   "from": 2010,
+   "ref": "“The last answer of Vladimir Pyatibrat”, text file, p. 1",
+   "text": "A reader keeps his reply to a letter as the last one he wrote online.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-13",
+   "title": "Children of the gods, in Rybnikov’s book",
+   "when": "About 40,000 years ago, about 38,000 BC",
+   "from": -38000,
+   "ref": "V. A. Rybnikov, Black Sea Atlantis (2013), p. 21",
+   "text": "A second book in the same folder says that the people of Atlantis came from the sky and fathered Cro-Magnon man.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-14",
+   "title": "A comet returns every 4,008 years, in Rybnikov’s book",
+   "when": "13,620 to 1596 BC",
+   "from": -13620,
+   "to": -1596,
+   "ref": "V. A. Rybnikov, Black Sea Atlantis (2013), p. 4",
+   "text": "Four disasters are given: 13,620, 9612, 5604 and 1596 BC. He takes the numbers from another author, M. D. Budarin.",
+   "threads": [
+    "flood"
+   ]
+  },
+  {
+   "id": "pyatibrat-15",
+   "title": "The Black Sea rises, in Rybnikov’s book",
+   "when": "5521 BC",
+   "from": -5521,
+   "ref": "V. A. Rybnikov, Black Sea Atlantis (2013), p. 52",
+   "text": "The last flood drowns the towns of the giants. Some geologists do think the sea broke in at about this time.",
+   "threads": [
+    "flood",
+    "atlantis"
+   ]
+  }
+ ],
+ "sequenceNote": "Twenty-five steps in the order of the book. Page numbers count from the start of each of its four parts. An estimated date comes from his own dates before and after a step, or from another source that dates a similar event.",
+ "sequence": [
+  {
+   "id": "pyatibrat-s01",
+   "title": "The Moon arrives as a ship",
+   "ref": "The Deep Book, part 1, pp. 57 to 59",
+   "text": "A crew of a million young men comes to the Sun in a ship as large as a world. Its built-in mind is called Father.",
+   "threads": [
+    "moon"
+   ],
+   "compare": [
+    {
+     "id": "gaia-04",
+     "why": "The Moon is also a refuge with people inside."
+    },
+    {
+     "id": "gaia-s05",
+     "why": "The show asks whether the Moon was put in its place."
+    },
+    {
+     "id": "record-02",
+     "why": "Moon rocks are about as old as the Earth."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s02",
+   "title": "A small planet is made to grow",
+   "ref": "The Deep Book, part 1, pp. 59 to 60",
+   "text": "The crew moves a dead little planet to a better orbit, wakes its core and calls it Zimlya, “winter house”.",
+   "threads": [
+    "humans"
+   ],
+   "compare": [
+    {
+     "id": "record-02",
+     "why": "Science has the Earth form from dust round the Sun."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s03",
+   "title": "Phaeton is destroyed",
+   "ref": "The Deep Book, part 1, pp. 64 to 65",
+   "text": "A ship of the Greys attacks. Both ships are badly damaged, and a planet between Mars and Jupiter breaks up.",
+   "threads": [
+    "maldek"
+   ],
+   "compare": [
+    {
+     "id": "ra-01",
+     "why": "The same planet, lost by war."
+    },
+    {
+     "id": "gaia-03",
+     "why": "A war breaks the planet and leaves the asteroid belt."
+    },
+    {
+     "id": "deane-170",
+     "why": "Deane spells it Maldek or Maldak."
+    }
+   ],
+   "est": {
+    "when": "500,000 years ago",
+    "from": -498000,
+    "basis": "gaia-03",
+    "why": "Gaia gives a date for the same event, a planet broken in a war in space."
+   }
+  },
+  {
+   "id": "pyatibrat-s04",
+   "title": "The Moon is covered with soil",
+   "ref": "The Deep Book, part 1, pp. 65 to 68",
+   "text": "Its bright armour can be seen from far away, so it is hidden under earth from Zimlya. Bases are built on Mars and Venus.",
+   "threads": [
+    "moon"
+   ],
+   "compare": [
+    {
+     "id": "gaia-04",
+     "why": "People live inside the Moon after a war."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s05",
+   "title": "Ariana, the land at the pole",
+   "ref": "The Deep Book, part 1, pp. 67 to 68",
+   "text": "Three hundred thousand of the crew settle on a warm continent round the North Pole and turn the planet into a garden.",
+   "threads": [
+    "atlantis"
+   ],
+   "compare": [
+    {
+     "id": "theosophy-01",
+     "why": "The first land of mankind also lies at the pole."
+    },
+    {
+     "id": "plato-01",
+     "why": "Rings of water and a rich land."
+    }
+   ],
+   "est": {
+    "when": "Shortly before 13,000 BC",
+    "from": -14500,
+    "to": -13000,
+    "basis": "pyatibrat-01",
+    "why": "It ends with the freezing, which he dates himself."
+   }
+  },
+  {
+   "id": "pyatibrat-s06",
+   "title": "One of the crew takes over the Moon",
+   "ref": "The Deep Book, part 1, pp. 69 to 71",
+   "text": "Yago comes back from the base on Mars infected and changed. He makes himself creator and master and demands obedience.",
+   "threads": [
+    "moon"
+   ],
+   "compare": [
+    {
+     "id": "deane-25",
+     "why": "A group of rulers breaks with the others and seizes a gate."
+    }
+   ],
+   "est": {
+    "when": "Shortly before 13,000 BC",
+    "from": -14000,
+    "to": -13000,
+    "basis": "pyatibrat-01",
+    "why": "It leads directly to the freezing, which he dates himself."
+   }
+  },
+  {
+   "id": "pyatibrat-s07",
+   "title": "The water is drained away",
+   "ref": "The Deep Book, part 1, pp. 75 to 78",
+   "text": "Yago needs a living planet to repair the Moon. The seas are let down into the depths, and canyons are cut into the land.",
+   "threads": [
+    "flood"
+   ],
+   "compare": [
+    {
+     "id": "texts-04",
+     "why": "Genesis read as his diary."
+    },
+    {
+     "id": "sumer-14",
+     "why": "The gods find that they need people after all."
+    }
+   ],
+   "est": {
+    "when": "After 13,000 BC",
+    "from": -13000,
+    "to": -11500,
+    "basis": "pyatibrat-01",
+    "why": "It follows the freezing, which he dates himself."
+   }
+  },
+  {
+   "id": "pyatibrat-s08",
+   "title": "A third of the crew rebels",
+   "ref": "The Deep Book, part 1, pp. 79 to 83",
+   "text": "Dennitsa, the morning star, cures himself, speaks out before the throne and leads 333,000 men away.",
+   "threads": [
+    "moon"
+   ],
+   "compare": [
+    {
+     "id": "deane-25",
+     "why": "Deane dates a Lucifer Rebellion."
+    },
+    {
+     "id": "texts-06",
+     "why": "Heavenly beings come down to earth against orders."
+    },
+    {
+     "id": "ra-02",
+     "why": "Another fall of a whole group of souls."
+    }
+   ],
+   "est": {
+    "when": "Between 13,000 and 8000 BC",
+    "from": -13000,
+    "to": -8000,
+    "basis": "pyatibrat-05",
+    "why": "It lies between his own two dates."
+   }
+  },
+  {
+   "id": "pyatibrat-s09",
+   "title": "A burning ship falls into a lake",
+   "ref": "The Deep Book, part 1, pp. 84 to 87",
+   "text": "The ship Alatyr is shot down and lands in Lake Okiyan, which later becomes the Black Sea.",
+   "threads": [
+    "atlantis"
+   ],
+   "compare": [
+    {
+     "id": "texts-06",
+     "why": "Beings from the sky land on a mountain."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s10",
+   "title": "A shield for the Earth and a bird of light",
+   "ref": "The Deep Book, part 2, pp. 6 to 10",
+   "text": "The rebels turn the wreck into a shield round the planet and build a new ship, the Phoenix, to clean and heal the land.",
+   "compare": [
+    {
+     "id": "deane-159",
+     "why": "Guardians set up a network that steadies the Earth."
+    },
+    {
+     "id": "gaia-01",
+     "why": "Machines that protect the planet."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s11",
+   "title": "The Great Ring of cities",
+   "ref": "The Deep Book, part 2, pp. 11 to 13",
+   "text": "Atlantis is a ring of towns round the lake. Shining gates and locks lead up to the Mediterranean and give it the name Babylon.",
+   "threads": [
+    "atlantis"
+   ],
+   "compare": [
+    {
+     "id": "plato-01",
+     "why": "Canals, gates and a proud league of cities."
+    },
+    {
+     "id": "record-13",
+     "why": "The sea stood much lower at the end of the Ice Age."
+    }
+   ],
+   "est": {
+    "when": "Between 13,000 and 8000 BC",
+    "from": -13000,
+    "to": -8000,
+    "basis": "pyatibrat-05",
+    "why": "It ends with the flood, which he dates himself."
+   }
+  },
+  {
+   "id": "pyatibrat-s12",
+   "title": "The Moon is turned round",
+   "ref": "The Deep Book, part 2, pp. 14 to 16",
+   "text": "The Moon shines sickness down on the Earth. The Phoenix makes it turn its back, and for a time people breathe freely.",
+   "threads": [
+    "moon"
+   ],
+   "compare": [
+    {
+     "id": "gaia-s05",
+     "why": "Another story in which the Moon is moved on purpose."
+    },
+    {
+     "id": "precession-04",
+     "why": "The pull of the Moon in science."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s13",
+   "title": "Tartar and the world tree",
+   "ref": "The Deep Book, part 2, pp. 16 to 23",
+   "text": "The rebels build their capital under the Caucasus near Gelendzhik. The old ship is lowered into a shaft twelve kilometres deep.",
+   "compare": [
+    {
+     "id": "deane-86",
+     "why": "A refuge deep inside the Earth."
+    },
+    {
+     "id": "gaia-11",
+     "why": "People go underground to live through disasters."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s14",
+   "title": "Pandora opens the box",
+   "ref": "The Deep Book, part 2, pp. 26 to 35",
+   "text": "The Moon sends a woman who carries a box of diseases. She wins over 33,000 of the rebels and becomes the mother of later mankind.",
+   "threads": [
+    "humans"
+   ],
+   "compare": [
+    {
+     "id": "sitchin-06",
+     "why": "Marriages between two kinds of beings."
+    },
+    {
+     "id": "texts-01",
+     "why": "A woman changes the wild man."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s15",
+   "title": "The Phoenix falls and seven fall asleep",
+   "ref": "The Deep Book, part 2, pp. 43 to 52",
+   "text": "Sick from inside, the ship is struck in a fight in the air. It sinks into its shaft with Dennitsa and six friends on board.",
+   "compare": [
+    {
+     "id": "gaia-12",
+     "why": "Leaders go into a long sleep before a disaster."
+    },
+    {
+     "id": "deane-26",
+     "why": "A betrayal opens the way."
+    }
+   ],
+   "est": {
+    "when": "About 8000 BC",
+    "from": -8000,
+    "basis": "pyatibrat-05",
+    "why": "In a forum letter he says that the sleepers have lain there for ten thousand years."
+   }
+  },
+  {
+   "id": "pyatibrat-s16",
+   "title": "Sodom and Gomorrah burn",
+   "ref": "The Deep Book, part 2, pp. 60 to 64",
+   "text": "Two proud cities are burned at four in the morning as a warning. The others are told to give in.",
+   "threads": [
+    "falls"
+   ],
+   "compare": [
+    {
+     "id": "sitchin-22",
+     "why": "Nuclear weapons, dated 2024 BC."
+    },
+    {
+     "id": "deane-38",
+     "why": "Deane repeats that year."
+    },
+    {
+     "id": "texts-04",
+     "why": "The book in which the cities appear."
+    }
+   ],
+   "est": {
+    "when": "2024 BC",
+    "from": -2024,
+    "basis": "sitchin-22",
+    "why": "Sitchin dates the same event. In Pyatibrat’s own order it comes before the flood of 8000 BC."
+   }
+  },
+  {
+   "id": "pyatibrat-s17",
+   "title": "The tower of Babylon is a rocket",
+   "ref": "The Deep Book, part 2, pp. 64 to 66",
+   "text": "Mankind builds a ship to strike back at the Moon. It is never launched, because the builders lose their common speech.",
+   "threads": [
+    "babel"
+   ],
+   "compare": [
+    {
+     "id": "texts-04",
+     "why": "The tower in Genesis."
+    },
+    {
+     "id": "sitchin-17",
+     "why": "A tower for launching rockets, dated 3450 BC."
+    },
+    {
+     "id": "deane-36",
+     "why": "Languages are scrambled in 3470 BC."
+    }
+   ],
+   "est": {
+    "when": "3450 BC",
+    "from": -3450,
+    "basis": "sitchin-17",
+    "why": "Sitchin also turns the tower into a rocket and gives a year. In Pyatibrat’s own order it comes before the flood of 8000 BC."
+   }
+  },
+  {
+   "id": "pyatibrat-s18",
+   "title": "Noah and the great pumps",
+   "ref": "The Deep Book, part 2, pp. 66 to 68",
+   "text": "The Moon takes over the pumps of the deep and lets the sea rise. Noah’s ship is torn from its chain and saved.",
+   "threads": [
+    "flood"
+   ],
+   "compare": [
+    {
+     "id": "sumer-15",
+     "why": "A man is warned and builds a boat."
+    },
+    {
+     "id": "texts-04",
+     "why": "Noah in Genesis."
+    },
+    {
+     "id": "texts-03",
+     "why": "Manu’s ship is pulled by a rope."
+    }
+   ],
+   "est": {
+    "when": "About 8000 BC",
+    "from": -8000,
+    "basis": "pyatibrat-05",
+    "why": "In his story it happens shortly before the lake is drowned."
+   }
+  },
+  {
+   "id": "pyatibrat-s19",
+   "title": "The long winter",
+   "ref": "The Deep Book, part 2, pp. 75 to 79",
+   "text": "All weapons of the Moon are used at once. The Sun disappears for years, and what is left of mankind lives in tunnels.",
+   "threads": [
+    "shift"
+   ],
+   "compare": [
+    {
+     "id": "record-14",
+     "why": "A real return of the cold, but earlier."
+    },
+    {
+     "id": "hopi-s02",
+     "why": "A world that ends in ice."
+    },
+    {
+     "id": "gaia-12",
+     "why": "Cities are buried under ice."
+    }
+   ],
+   "est": {
+    "when": "After 8000 BC",
+    "from": -8000,
+    "to": -6500,
+    "basis": "pyatibrat-05",
+    "why": "It follows the flood, which he dates himself."
+   }
+  },
+  {
+   "id": "pyatibrat-s20",
+   "title": "Life returns and the gods come down",
+   "ref": "The Deep Book, part 3, pp. 8 to 13",
+   "text": "The ice melts. The victors walk down a bridge of light and rule from Troy, on the site of today’s Istanbul.",
+   "compare": [
+    {
+     "id": "sitchin-15",
+     "why": "Gods give mankind a new beginning."
+    },
+    {
+     "id": "sumer-s05",
+     "why": "Kingship comes down a second time."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s21",
+   "title": "The war of the Mahabharata",
+   "ref": "The Deep Book, part 3, pp. 32 to 34",
+   "text": "Armies of the gods fight the last free people on land, while boats still link the hidden cities.",
+   "compare": [
+    {
+     "id": "deane-35",
+     "why": "Deane also reads the poem as a report."
+    },
+    {
+     "id": "gaia-14",
+     "why": "A sunken city from the same epic."
+    }
+   ],
+   "est": {
+    "when": "About 3000 BC",
+    "from": -3000,
+    "basis": "pyatibrat-06",
+    "why": "He names the ruins of Mohenjo-Daro as proof of the weapons in the poem."
+   }
+  },
+  {
+   "id": "pyatibrat-s22",
+   "title": "The dolmens speak to each other",
+   "ref": "The Deep Book, part 3, pp. 76 to 79",
+   "text": "Survivors who can no longer share thoughts build stone houses that carry their voices round the world.",
+   "compare": [
+    {
+     "id": "deane-68",
+     "why": "A net of crystal bases round the Earth."
+    },
+    {
+     "id": "atman-s07",
+     "why": "Stone and sound."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s23",
+   "title": "The hammer is buried under Istanbul",
+   "ref": "The Deep Book, part 3, pp. 79 to 83",
+   "text": "The war machine of the gods breaks and its pilot dies. A great church is later built over his tomb.",
+   "compare": [
+    {
+     "id": "ra-14",
+     "why": "Beings from the sky fall out with each other."
+    },
+    {
+     "id": "atman-s15",
+     "why": "Walking through what is left."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s24",
+   "title": "The gods leave their children to rule",
+   "ref": "The Deep Book, part 3, pp. 85 to 89",
+   "text": "Their line grows weak through marriages between relatives. They go back to the sky, and Rome rules in their name.",
+   "threads": [
+    "jesus"
+   ],
+   "compare": [
+    {
+     "id": "record-33",
+     "why": "What history knows of the time."
+    },
+    {
+     "id": "deane-115",
+     "why": "A new group takes over Rome."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s25",
+   "title": "The sleeper is to wake",
+   "ref": "The Deep Book, part 1, pp. 52 to 54",
+   "text": "Dennitsa still lies in the Phoenix under the mountains. If people remember him, the ship will rise and end the great winter.",
+   "threads": [
+    "harvest"
+   ],
+   "compare": [
+    {
+     "id": "gaia-12",
+     "why": "Sleepers under the ice."
+    },
+    {
+     "id": "deane-178",
+     "why": "A teacher is to return."
+    },
+    {
+     "id": "cayce-08",
+     "why": "Another return that was promised."
+    }
+   ],
+   "est": {
+    "when": "2001 and the years after",
+    "from": 2001,
+    "basis": "pyatibrat-09",
+    "why": "He expects the change in these years."
+   }
+  }
+ ]
+}

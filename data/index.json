@@ -14,6 +14,7 @@
   "ufo",
   "gaia",
   "deane",
+  "pyatibrat",
   "atman"
  ],
  "threads": [
@@ -135,6 +136,26 @@
    "title": "The APIN grids",
    "subtitle": "Lion, Eagle, Dragon, Serpent, Dove, Faces, Oxen, Falcon, Phoenix",
    "note": "APIN stands for Atlantean Pylon Implant Network. Deane says rival groups planted these networks of crystals in the Earth, and that each forms a figure when drawn on a map. She is the only source for them, and no such crystals have been found."
+  },
+  {
+   "id": "moon-ship",
+   "key": "moon",
+   "title": "The Moon as a ship or shelter",
+   "subtitle": "A playful Soviet theory of 1970 and what grew from it",
+   "note": "Two Soviet writers suggested in 1970 that the Moon was built. Pyatibrat makes it the ship of the angels, and Gaia’s speakers turn it into a refuge that was moved into place. Its rocks are up to 4.5 billion years old."
+  },
+  {
+   "id": "pole-shift",
+   "key": "shift",
+   "title": "The Earth turns over",
+   "subtitle": "Pole shifts told, promised and measured",
+   "note": "In several accounts the globe rolls over in a day. In rocks and ice only the magnetic poles have changed places, over thousands of years, and the last time was about 773,000 years ago. The forecast shift of 2003 to 2008 did not come."
   }
+ ],
+ "texts": [
+  "evidence",
+  "claims",
+  "deane",
+  "pyatibrat"
  ]
 }

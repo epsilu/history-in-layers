@@ -1,6 +1,6 @@
 # History in layers
 
-An interactive timeline that sets fifteen accounts of the human past side by side on one scale, from 950 billion years ago to AD 7549. Every entry names its source, with a page, session, line or file number where there is one.
+An interactive timeline that sets sixteen accounts of the human past side by side on one scale, from 950 billion years ago to AD 7549. Every entry names its source, with a page, session, line or file number where there is one.
 
 An entry records what a source says. It is not a statement that the event happened. Each layer is marked as one of four kinds:
 
@@ -8,14 +8,16 @@ An entry records what a source says. It is not a statement that the event happen
 |---|---|
 | Evidence and science | Archaeology and science, Precession of the equinoxes |
 | Ancient text or tradition | Sumerian and Akkadian texts, Other ancient texts, Plato, Hopi tradition |
-| Modern claim | Theosophy, Edgar Cayce, Emerald Tablets of Thoth, Zecharia Sitchin, The Ra Material, UFO literature, Gaia, Ashayana Deane |
+| Modern claim | Theosophy, Edgar Cayce, Emerald Tablets of Thoth, Zecharia Sitchin, The Ra Material, UFO literature, Gaia, Ashayana Deane, Vladimir Pyatibrat |
 | Unconfirmed claim | The Atman Files |
 
 All summaries are written in our own words. No text or images are copied from the books, films or readings.
 
 ## Pictures and links
 
-138 pictures illustrate 308 of the 414 entries. They show a real place, object, map or artwork that the entry names or that is close to it. They are not evidence that the event happened. All come from Wikimedia Commons, are in the public domain or under a free licence, and carry their author, licence and a link to the file page. Entries about treaties, energies or beings that nobody can photograph have no picture.
+143 pictures illustrate 331 of the 454 entries. They show a real place, object, map or artwork that the entry names or that is close to it. They are not evidence that the event happened. All come from Wikimedia Commons, are in the public domain or under a free licence, and carry their author, licence and a link to the file page. Entries about treaties, energies or beings that nobody can photograph have no picture.
+
+Every entry opens with one to three sentences and continues with a longer description. These are in `text/`.
 
 Every entry has a link, or the book and the page or entry where it stands if the text is not free to read online.
 
@@ -49,6 +51,7 @@ data/index.json   order of the layers, and the threads that link them
 data/<layer>.json one file per source
 data/images.json  pictures: file on Wikimedia Commons, caption, author, licence, entries
 data/links.json   pages to read on, for entries whose own source is a printed book
+text/*.txt        longer descriptions: a line "# id", then the text
 check.mjs         checks the data files: node check.mjs
 ```
 
@@ -70,6 +73,8 @@ Add an object to `events` in the layer's file:
   "weight": 1
 }
 ```
+
+Then add a longer description in one of the files in `text/`: a line with `# cayce-10` and the text below it, without the # sign inside the text.
 
 - `from` and `to` are calendar years. Negative means BC. For "years ago", subtract from 2000. Leave out `to` for a single date.
 - `when` is the date as the source gives it.

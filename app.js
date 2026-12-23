@@ -453,6 +453,7 @@ function list(){
 }
 
 /* ---------- panel ---------- */
+let TEXTS = []; const MORE = {}, long = id => `<p class="txt long" data-more="${id}">${esc(MORE[id] || '')}</p>`;
 const row = (e, cur) => `<li><button type="button" data-ev="${e.id}"${cur ? ' aria-current="true"' : ''}>${sw(e.layer.kind)}<b>${esc(e.title)}</b><span>${esc(when(e))}</span><span>${esc(e.layer.name)}, ${esc(e.ref)}</span></button></li>`;
 const basis = e => { const b = byId[e.est.basis]; return `<h3>How this date was estimated</h3><p class="muted">The source gives no date. ${esc(e.est.why)}</p><ul class="cmp">${row(b)}</ul>`; };
 // what the other layers place closest to the same date
@@ -470,7 +471,7 @@ function panel(open){
   const p = $('#panel'); let h;
   if (S.event){
     const e = byId[S.event], l = e.layer, i = l.events.indexOf(e), ts = (e.threads || []).map(k => THREADS.find(t => t.key === k));
-    h = bar(true) + `<div class="src">${sw(l.kind)}<span>${esc(l.name)}</span></div><h2>${esc(e.title)}</h2><p class="when">${esc(when(e))}</p>${figure(e)}<p class="txt">${esc(e.text)}</p>${e.est ? basis(e) : ''}
+    h = bar(true) + `<div class="src">${sw(l.kind)}<span>${esc(l.name)}</span></div><h2>${esc(e.title)}</h2><p class="when">${esc(when(e))}</p>${figure(e)}<p class="txt">${esc(e.text)}</p>${long(e.id)}${e.est ? basis(e) : ''}
     <dl>${where(e)}<div><dt>Kind of source</dt><dd>${KINDS[l.kind].one}. ${KINDS[l.kind].note}</dd></div></dl>` + around(e) + echoes(e) +
     ts.map(t => { let rs = nearest(t.key, e); const own = !rs.length; if (own) rs = inThread(t.key).filter(x => x !== e); return rs.length ? `<h3>${esc(t.title)}${own ? ': other entries' : ' in other layers'}</h3><ul class="cmp">${rs.map(x => row(x)).join('')}</ul>${`<p><button type="button" class="btn" data-thread="${t.key}">Follow this thread</button></p>`}` : ''; }).join('') +
     `<div class="nav"><button type="button" data-ev="${l.events[i - 1]?.id || ''}"${i ? '' : ' disabled'}>Earlier in this layer</button><button type="button" data-ev="${l.events[i + 1]?.id || ''}"${l.events[i + 1] ? '' : ' disabled'}>Later</button></div>`;
@@ -552,7 +553,7 @@ function setMode(v){
 /* ---------- lower sections ---------- */
 const compare = s => s.compare ? `<div class="like"><span>Compare with</span>${s.compare.map(c => `<p><button type="button" data-ev="${c.id}">${esc(byId[c.id].title)}</button>${esc(byId[c.id].when)}. ${esc(c.why)}</p>`).join('')}</div>` : '';
 function lower(){
-  $('#seqs').innerHTML = LAYERS.filter(l => l.sequence).map(l => `<div class="seq" data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.sequenceNote)}</p><ol class="steps">${l.sequence.map(s => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><p class="ref">${s.films ? 'Films: ' + films(s, ', ') : link(s.ref, s.url)}</p>${s.est ? `<p class="estd"><button type="button" data-ev="${s.id}">Estimated: ${esc(s.est.when.replace(/^About/, 'about'))}</button></p>` : ''}${compare(s)}</li>`).join('')}</ol></div>`).join('');
+  $('#seqs').innerHTML = LAYERS.filter(l => l.sequence).map(l => `<div class="seq" data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.sequenceNote)}</p><ol class="steps">${l.sequence.map(s => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><details class="fuller"><summary>More</summary>${long(s.id)}</details><p class="ref">${s.films ? 'Films: ' + films(s, ', ') : link(s.ref, s.url)}</p>${s.est ? `<p class="estd"><button type="button" data-ev="${s.id}">Estimated: ${esc(s.est.when.replace(/^About/, 'about'))}</button></p>` : ''}${compare(s)}</li>`).join('')}</ol></div>`).join('');
   $('#srcs').innerHTML = LAYERS.map(l => `<article data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.about)}</p><p class="muted">${esc(l.limits)}</p><ul>${l.sources.map(s => `<li>${link(s[0], s[1] || BOOKS.find(b => s[0].includes(b[0]))?.[2])}</li>`).join('')}</ul></article>`).join('');
   $('#undated').hidden = $('#sources').hidden = false;
 }
@@ -665,7 +666,7 @@ const get = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p 
 (async () => {
   try {
     const ix = await get('data/index.json');
-    THREADS = ix.threads;
+    THREADS = ix.threads; TEXTS = ix.texts || [];
     const [pics, links, ...ls] = await Promise.all(['images', 'links', ...ix.layers].map(id => get(`data/${id}.json`)));
     LAYERS = ls; READ = links.read; BOOKS = links.books;
     for (const [key, p] of Object.entries(pics)) for (const id of p[4]) PICS[id] = Object.assign(p, {key});
@@ -687,4 +688,9 @@ const get = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p 
   $('#threadSel').insertAdjacentHTML('beforeend', THREADS.map(t => `<option value="${t.key}">${esc(t.title)}</option>`).join(''));
   S.u0 = UMIN; S.u1 = UMAX;
   measure(); buildLanes(); eras(); legend(); panel(false); lower(); bind(); draw(); fromHash();
+  // The longer descriptions come last, so the timeline does not wait for them.
+  for (const f of TEXTS) fetch(`text/${f}.txt`).then(r => r.ok ? r.text() : '').then(t => {
+    for (const m of t.matchAll(/^# (\S+)\n([^#]*)/gm)) MORE[m[1]] = m[2].trim();
+    for (const p of document.querySelectorAll('[data-more]')) p.textContent = MORE[p.dataset.more] || '';
+  }).catch(() => {});
 })();
