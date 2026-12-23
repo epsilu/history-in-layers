@@ -1,0 +1,77 @@
+name: Update
+on:
+  push:
+    paths: ['.github/workflows/update.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/fold.py <<'PY'
+          R=lambda f:open(f,encoding='utf-8').read()
+          def sub(f,*r):
+              t=R(f)
+              for a,b in r:
+                  assert t.count(a)==1,(f,t.count(a),a[:70]); t=t.replace(a,b)
+              open(f,'w',encoding='utf-8').write(t)
+          sub('index.html',
+          ('  <h2>Stories without dates</h2>\n','  <div class="head"><h2>Stories without dates</h2><button type="button" class="btn" id="foldAll">Expand all</button></div>\n'),
+          ('give an order of events but no years. Where','give an order of events but no years. Select a source to open or fold its story. Where'))
+          sub('app.js',
+          ('''`<div class="seq" data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.sequenceNote)}</p>''',
+          '''`<details class="seq" data-l="${l.id}"><summary><svg class="tw" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>${sw(l.kind)}<h3>${esc(l.name)}</h3><span>${l.sequence.length} steps</span></summary><p>${esc(l.sequenceNote)}</p>'''),
+          ('''${compare(s)}</li>`).join('')}</ol></div>`).join('');''','''${compare(s)}</li>`).join('')}</ol></details>`).join('');'''),
+          ('''/* ---------- input ---------- */
+          let suppress = false;
+          document.addEventListener('click', ev => {
+          ''','''// each story folds on its own, and one button does all of them
+          const stories = () => [...document.querySelectorAll('#seqs > details')];
+          const foldLabel = () => { $('#foldAll').textContent = stories().every(n => n.open) ? 'Fold all' : 'Expand all'; };
+          document.addEventListener('toggle', foldLabel, true);
+
+          /* ---------- input ---------- */
+          let suppress = false;
+          document.addEventListener('click', ev => {
+            const h = ev.target.closest('.seq > summary');
+            // a long story folds from its fixed heading: keep that heading where it is
+            if (h && h.parentNode.open){ const y = h.getBoundingClientRect().top; requestAnimationFrame(() => scrollBy(0, h.getBoundingClientRect().top - y)); }
+          '''),
+          ('''  else if (b.id === 'zin') ''','''  else if (b.id === 'foldAll'){ const on = !stories().every(n => n.open); stories().forEach(n => { n.open = on; }); }
+            else if (b.id === 'zin') '''),
+          ('''  $('#undated').hidden = !!id && !only().sequence;
+          ''','''  $('#undated').hidden = !!id && !only().sequence; $('#foldAll').hidden = !!id;
+            // a source opened alone shows its story; afterwards the story is as it was
+            for (const n of stories()){ if (n.dataset.l === was) n.open = n.was; if (n.dataset.l === id){ n.was = n.open; n.open = true; } }
+          '''))
+          sub('style.css',
+          ('''.seq{margin-top:28px}
+          .seq h3{display:flex;gap:10px;align-items:center;font-size:19px;font-weight:650}
+          .seq>p{color:var(--ink2);font-size:15px;margin-top:4px;max-width:70ch}
+          ''','''.undated .head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+          #seqs{margin-top:18px;border-bottom:1px solid var(--line2)}
+          .seq{border-top:1px solid var(--line2)}
+          .seq>summary{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;min-height:56px;padding:6px 0;cursor:pointer;list-style:none;position:sticky;top:0;z-index:1;background:var(--ground)}
+          .seq>summary::-webkit-details-marker{display:none}
+          .seq>summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+          .seq>summary span:last-child{color:var(--ink2);font-size:15px;font-variant-numeric:tabular-nums}
+          .seq[open]>summary{border-bottom:1px solid var(--line)}
+          .seq h3{font-size:19px;font-weight:650}
+          .tw{width:16px;height:16px;flex:none;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+          .seq[open]>summary .tw{transform:rotate(90deg)}
+          .seq>p{color:var(--ink2);font-size:15px;margin-top:12px;max-width:70ch}
+          .seq>.steps{padding-bottom:12px}
+          '''))
+          sub('README.md',('''"Show fewer" closes it.''','''"Show fewer" closes it.'''),
+          ('''They appear under "Stories without dates".''','''They appear under "Stories without dates", where each source opens and folds on its own.'''))
+          PY
+          python3 /tmp/fold.py
+          node check.mjs
+          test "$(LC_ALL=C sha256sum app.js style.css index.html check.mjs README.md data/*.json text/*.txt | sha256sum | cut -c1-16)" = 20a739da5f32908b
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A app.js index.html style.css README.md
+          git commit -m "Stories without dates fold per source"
+          git push
