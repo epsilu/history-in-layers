@@ -84,7 +84,7 @@ Then add a longer description in one of the files in `text/`: a line with `# cay
 - To add a picture, add the event's `id` to an entry in `data/images.json`, or add a new entry with a freely licensed file. If a folder `img/` holds `<key>.jpg`, copies of the site outside GitHub Pages use that file first.
 - `weight` decides which labels show first: 1 is major, 2 is normal and can be left out, 3 is minor.
 
-If a source gives an order but no dates, put its steps in `sequence` instead of `events`. They appear under "Stories without dates". A step can have a `compare` list with the `id` of a dated event it echoes and a short `why`. If a matching event has a date, add `est` with `from`, `to`, `when`, `basis` (the id of that event) and `why`: the step then also appears on the timeline, marked as an estimate.
+If a source gives an order but no dates, put its steps in `sequence` instead of `events`. They appear under "Stories without dates", where each source opens and folds on its own. A step can have a `compare` list with the `id` of a dated event it echoes and a short `why`. If a matching event has a date, add `est` with `from`, `to`, `when`, `basis` (the id of that event) and `why`: the step then also appears on the timeline, marked as an estimate.
 
 ## Add a layer
 

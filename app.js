@@ -520,7 +520,9 @@ function setSolo(id, quiet){
   $('#lanes').classList.toggle('solo', !!id); $('#srcnav').hidden = !id;
   document.querySelectorAll('#srcnav button').forEach(b => b.dataset.solo === (id || '') ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   document.querySelectorAll('#seqs > [data-l], #srcs > [data-l]').forEach(n => { n.hidden = !!id && n.dataset.l !== id; });
-  $('#undated').hidden = !!id && !only().sequence;
+  $('#undated').hidden = !!id && !only().sequence; $('#foldAll').hidden = !!id;
+  // a source opened alone shows its story; afterwards the story is as it was
+  for (const n of stories()){ if (n.dataset.l === was) n.open = n.was; if (n.dataset.l === id){ n.was = n.open; n.open = true; } }
   $('#hint').textContent = id ? HINT.one : HINT.all;
   setView(...(id ? whole(only()) : [UMIN, UMAX])); legend(); status(); if (S.view === 'list') list();
   if (quiet) return;
@@ -553,14 +555,22 @@ function setMode(v){
 /* ---------- lower sections ---------- */
 const compare = s => s.compare ? `<div class="like"><span>Compare with</span>${s.compare.map(c => `<p><button type="button" data-ev="${c.id}">${esc(byId[c.id].title)}</button>${esc(byId[c.id].when)}. ${esc(c.why)}</p>`).join('')}</div>` : '';
 function lower(){
-  $('#seqs').innerHTML = LAYERS.filter(l => l.sequence).map(l => `<div class="seq" data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.sequenceNote)}</p><ol class="steps">${l.sequence.map(s => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><details class="fuller"><summary>More</summary>${long(s.id)}</details><p class="ref">${s.films ? 'Films: ' + films(s, ', ') : link(s.ref, s.url)}</p>${s.est ? `<p class="estd"><button type="button" data-ev="${s.id}">Estimated: ${esc(s.est.when.replace(/^About/, 'about'))}</button></p>` : ''}${compare(s)}</li>`).join('')}</ol></div>`).join('');
+  $('#seqs').innerHTML = LAYERS.filter(l => l.sequence).map(l => `<details class="seq" data-l="${l.id}"><summary><svg class="tw" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>${sw(l.kind)}<h3>${esc(l.name)}</h3><span>${l.sequence.length} steps</span></summary><p>${esc(l.sequenceNote)}</p><ol class="steps">${l.sequence.map(s => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><details class="fuller"><summary>More</summary>${long(s.id)}</details><p class="ref">${s.films ? 'Films: ' + films(s, ', ') : link(s.ref, s.url)}</p>${s.est ? `<p class="estd"><button type="button" data-ev="${s.id}">Estimated: ${esc(s.est.when.replace(/^About/, 'about'))}</button></p>` : ''}${compare(s)}</li>`).join('')}</ol></details>`).join('');
   $('#srcs').innerHTML = LAYERS.map(l => `<article data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.about)}</p><p class="muted">${esc(l.limits)}</p><ul>${l.sources.map(s => `<li>${link(s[0], s[1] || BOOKS.find(b => s[0].includes(b[0]))?.[2])}</li>`).join('')}</ul></article>`).join('');
   $('#undated').hidden = $('#sources').hidden = false;
 }
 
+// each story folds on its own, and one button does all of them
+const stories = () => [...document.querySelectorAll('#seqs > details')];
+const foldLabel = () => { $('#foldAll').textContent = stories().every(n => n.open) ? 'Fold all' : 'Expand all'; };
+document.addEventListener('toggle', foldLabel, true);
+
 /* ---------- input ---------- */
 let suppress = false;
 document.addEventListener('click', ev => {
+  const h = ev.target.closest('.seq > summary');
+  // a long story folds from its fixed heading: keep that heading where it is
+  if (h && h.parentNode.open){ const y = h.getBoundingClientRect().top; requestAnimationFrame(() => scrollBy(0, h.getBoundingClientRect().top - y)); }
   const f = ev.target.closest('[data-film]');
   if (f){ ev.preventDefault(); f.parentNode.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.film}?autoplay=1" title="Film" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`; return; }
   const b = ev.target.closest('button'); const pop = $('#layersPop');
@@ -581,6 +591,7 @@ document.addEventListener('click', ev => {
   else if (d.flag){ S[d.flag] = !S[d.flag]; refresh(); }
   else if (d.all !== undefined){ if (S.solo) setSolo(null, true); S.hidden = d.all === '1' ? new Set() : new Set(LAYERS.map(l => l.id)); refresh(); }
   else if (d.clear){ $('#q').value = ''; S.q = ''; refresh(); $('#q').focus(); }
+  else if (b.id === 'foldAll'){ const on = !stories().every(n => n.open); stories().forEach(n => { n.open = on; }); }
   else if (b.id === 'zin') zoomAt(.5, .5, true);
   else if (b.id === 'zout') zoomAt(2, .5, true);
   else if (b.id === 'layersBtn'){ pop.hidden = !pop.hidden; b.setAttribute('aria-expanded', String(!pop.hidden)); }
