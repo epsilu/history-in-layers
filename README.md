@@ -15,7 +15,7 @@ All summaries are written in our own words. No text or images are copied from th
 
 ## Pictures and links
 
-143 pictures illustrate 331 of the 454 entries. They show a real place, object, map or artwork that the entry names or that is close to it. They are not evidence that the event happened. All come from Wikimedia Commons, are in the public domain or under a free licence, and carry their author, licence and a link to the file page. Entries about treaties, energies or beings that nobody can photograph have no picture.
+155 pictures illustrate 378 of the 525 entries. They show a real place, object, map or artwork that the entry names or that is close to it. They are not evidence that the event happened. All come from Wikimedia Commons, are in the public domain or under a free licence, and carry their author, licence and a link to the file page. Entries about treaties, energies or beings that nobody can photograph have no picture.
 
 Every entry opens with one to three sentences and continues with a longer description. These are in `text/`.
 

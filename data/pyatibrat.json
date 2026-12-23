@@ -4,19 +4,31 @@
  "kind": "claim",
  "written": "About 2000 to 2010",
  "by": "Vladimir Pyatibrat, Gelendzhik, Russia",
- "about": "“The Deep Book” (Glubinnaya kniga) is a Russian work that went online in 2003. It joins Caucasian, Russian, Norse, Indian and biblical tales into one story: the Moon is a ship, its crew splits in a war, and Atlantis lies round the Black Sea.",
- "limits": "He gives an order but few dates. The book also contains hostile claims about Jews, women and other real groups and blames them for wars and disease. They have no evidence behind them and are left out. Its villain bears names of the biblical God. The summaries call him Yago, one of the names the book uses.",
+ "about": "“The Deep Book” (Glubinnaya kniga) is a Russian work that went online in 2003. It joins Caucasian, Russian, Norse, Indian and biblical tales into one story: the Moon is a ship, its crew splits in a war, and Atlantis lies round the Black Sea. All four parts are retold here in English in new words, with an interview, his forum posts and two books kept in the same folder.",
+ "limits": "He gives an order but few dates. The book repeats old lies about Jews, among them the blood libel, and speaks well of Hitler’s rise. It also makes hostile claims about women and other real groups and blames them for wars and disease. All of this is false and is left out. So is its advice on food and health. Its villain bears names of the biblical God. The summaries call him Yago, one of the names the book uses.",
  "sources": [
   [
    "The Deep Book, shortened online edition in four parts, 30 August and 1 September 2003 (in Russian)",
    null
   ],
   [
-   "Letters, forum answers and an article on the dolmens, kept with the book (in Russian)",
+   "“When people and animals spoke one language”, interview with V. Nikolishin, Gelendzhik, 20 August 2004 (in Russian)",
+   null
+  ],
+  [
+   "Forum Stezya, 2005 to 2007, and forum Lozhki, 2007 to 2008, archives kept with the book (in Russian)",
+   null
+  ],
+  [
+   "Letters, his last answer of 2010 and an article on the dolmens, kept with the book (in Russian)",
    null
   ],
   [
    "V. A. Rybnikov, Black Sea Atlantis, Amrita, Moscow 2013 (in Russian), kept with the book",
+   null
+  ],
+  [
+   "Perminov, historical atlas from 17 million BC to AD 1600, PDF of 2014 (in Russian), kept with the book",
    null
   ]
  ],
@@ -181,10 +193,502 @@
     "flood",
     "atlantis"
    ]
+  },
+  {
+   "id": "pyatibrat-16",
+   "title": "A hammer in old stone",
+   "when": "505 million years ago",
+   "from": -505000000,
+   "ref": "The Deep Book, part 1, p. 44",
+   "text": "He writes that an iron hammer with a wooden handle was found in Texas, inside stone of this age.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-17",
+   "title": "Human bones that are too old",
+   "when": "55 to 3 million years ago",
+   "from": -55000000,
+   "to": -3000000,
+   "ref": "The Deep Book, part 3, p. 38",
+   "text": "He lists skeletons and tools from Italy and America that are said to be millions of years old.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "pyatibrat-18",
+   "title": "Apes come from people",
+   "when": "From about 3 million years ago",
+   "from": -3000000,
+   "ref": "The Deep Book, part 3, p. 39",
+   "text": "People who gave up civilisation are said to have sunk, step by step, into apes.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "pyatibrat-19",
+   "title": "The first mother is older than the first father",
+   "when": "143,000 years ago",
+   "from": -141000,
+   "ref": "The Deep Book, part 2, p. 30",
+   "text": "He quotes a news report. The ancestor of all women lived 143,000 years ago, that of all men 84,000 years later.",
+   "threads": [
+    "humans"
+   ]
+  },
+  {
+   "id": "pyatibrat-20",
+   "title": "People stop thinking in pictures",
+   "when": "About 3000 BC",
+   "from": -3000,
+   "ref": "“Secrets of the Old Dolmen”, article kept with his books, p. 3",
+   "text": "An article kept with his books says that most people then changed from the left hand to the right, and from pictures to words.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-21",
+   "title": "Tartan for the clans",
+   "when": "3rd millennium BC",
+   "from": -3000,
+   "to": -2001,
+   "ref": "The Deep Book, part 3, p. 82",
+   "text": "Refugees from the Caucasus are said to have invented chequered cloth as a passport for their clans.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-22",
+   "title": "The ice comes back to the Caucasus",
+   "when": "3,500 to 3,300 years ago",
+   "from": -1500,
+   "to": -1300,
+   "ref": "The Deep Book, part 3, p. 59",
+   "text": "He describes glaciers and ice on the sea, and takes the cold for a punishment by the gods.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-23",
+   "title": "The Scythians are beaten with wine",
+   "when": "530 BC",
+   "from": -530,
+   "ref": "The Deep Book, part 3, pp. 87 to 88",
+   "text": "Cyrus of Persia uses wine as a trap, and the drunken warriors are killed or caught. He counts 150,000 men."
+  },
+  {
+   "id": "pyatibrat-24",
+   "title": "The star of Jerusalem",
+   "when": "300 to 150 BC",
+   "from": -300,
+   "to": -150,
+   "ref": "The Deep Book, part 3, p. 62",
+   "text": "He writes that a five-pointed star was the emblem of the city and calls it a sign of the old, free world.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-25",
+   "title": "Svyatoslav takes Tmutarakan",
+   "when": "AD 965",
+   "from": 965,
+   "ref": "The Deep Book, part 4, pp. 14 and 19",
+   "text": "The prince of Kiev breaks the power of the Khazars and reaches the coast near Taman.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-26",
+   "title": "Children march to the Holy Land",
+   "when": "1212, dated from chronicles",
+   "from": 1212,
+   "ref": "The Deep Book, part 4, p. 10",
+   "text": "Boys with pipes and glassy eyes gather crowds of children in France and Germany. He says that the Moon steered them."
+  },
+  {
+   "id": "pyatibrat-27",
+   "title": "Constantinople hands on its task",
+   "when": "1453",
+   "from": 1453,
+   "ref": "The Deep Book, part 4, p. 14",
+   "text": "The city falls to the Turks. The rule of the gods on Earth passes to other empires, he says."
+  },
+  {
+   "id": "pyatibrat-28",
+   "title": "The old past is erased",
+   "when": "16th to 19th century",
+   "from": 1500,
+   "to": 1900,
+   "ref": "The Deep Book, part 1, p. 31; part 4, p. 11",
+   "text": "Books are burned, and the memory of gods on Earth is wiped out. What is left hides in fairy tales."
+  },
+  {
+   "id": "pyatibrat-29",
+   "title": "A map of Great Tartary",
+   "when": "1754",
+   "from": 1754,
+   "ref": "The Deep Book, part 4, p. 13",
+   "text": "An old map gives the name Tartary to a huge land that includes the Caucasus and Asia Minor.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-30",
+   "title": "Russian ships land at Gelendzhik",
+   "when": "August 1831",
+   "from": 1831,
+   "ref": "The Deep Book, part 4, p. 20",
+   "text": "Fifteen ships bring soldiers into the bay under which he places the lost capital. A fort is built on old ruins.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-31",
+   "title": "A giant lifts the roof of his house",
+   "when": "1817 to 1864, the war in the Caucasus",
+   "from": 1817,
+   "to": 1864,
+   "ref": "The Deep Book, part 4, pp. 22 to 23; interview of 20 August 2004, p. 9",
+   "text": "A Cossack troop sees a man of huge size climb out of a dolmen and hold its stone roof on one hand."
+  },
+  {
+   "id": "pyatibrat-32",
+   "title": "An empty bay at Novorossiysk",
+   "when": "1838",
+   "from": 1838,
+   "ref": "The Deep Book, part 4, pp. 84 to 85",
+   "text": "Soldiers land and find nobody living by the best harbour of the coast. He says that a base of the enemy lies under it."
+  },
+  {
+   "id": "pyatibrat-33",
+   "title": "The wrong Troy is found",
+   "when": "1870 to 1890",
+   "from": 1870,
+   "to": 1890,
+   "ref": "The Deep Book, part 3, p. 71",
+   "text": "Schliemann digs up gold but not the city of the gods, which the book places at Istanbul."
+  },
+  {
+   "id": "pyatibrat-34",
+   "title": "The front stops near the buried ship",
+   "when": "Autumn 1942 to September 1943",
+   "from": 1942,
+   "to": 1943,
+   "ref": "The Deep Book, part 4, pp. 30 to 32",
+   "text": "German troops come within 20 kilometres of Gelendzhik. He believes that they were looking for the caves under the mountains."
+  },
+  {
+   "id": "pyatibrat-35",
+   "title": "The Moon rings like a bell",
+   "when": "July 1969",
+   "from": 1969,
+   "ref": "The Deep Book, part 1, p. 58",
+   "text": "Empty rocket parts hit the Moon, and instruments record a long tremor. He reads it as proof of a metal shell.",
+   "threads": [
+    "moon"
+   ]
+  },
+  {
+   "id": "pyatibrat-36",
+   "title": "An American submarine under Gelendzhik",
+   "when": "Late 1970s",
+   "from": 1978,
+   "ref": "The Deep Book, part 3, p. 83",
+   "text": "A nuclear submarine tries to enter a tunnel below the coast and breaks down. The Soviet navy surrounds it."
+  },
+  {
+   "id": "pyatibrat-37",
+   "title": "The lake without a bottom",
+   "when": "About 1977",
+   "from": 1977,
+   "ref": "The Deep Book, part 4, pp. 61 to 63",
+   "text": "A military team from Leningrad is said to have measured a pond near Gelendzhik. Its shaft goes down two kilometres."
+  },
+  {
+   "id": "pyatibrat-38",
+   "title": "A disc off the beach of Gelendzhik",
+   "when": "1983",
+   "from": 1983,
+   "ref": "Forum Stezya, archive of 2005 to 2007, entry “11 March 2006”",
+   "text": "As a schoolboy he sees a flying disc by the shore, and tall fair men in shining suits beside it."
+  },
+  {
+   "id": "pyatibrat-39",
+   "title": "Sound under water leads him to the dolmens",
+   "when": "Mid-1980s",
+   "from": 1985,
+   "ref": "Interview of 20 August 2004, pp. 2 to 6",
+   "text": "He works at a sea institute on sound signals for submarines. He begins to see the stone houses as radio stations."
+  },
+  {
+   "id": "pyatibrat-40",
+   "title": "The whistlers of the Canary Islands",
+   "when": "1402 to 1496, the conquest of the islands",
+   "from": 1402,
+   "to": 1496,
+   "ref": "The Deep Book, part 1, pp. 32 to 33; interview of 20 August 2004, pp. 3 to 7",
+   "text": "The first people of the islands speak by whistling over 14 kilometres. He calls them children of Atlantis from the Caucasus.",
+   "threads": [
+    "atlantis"
+   ]
+  },
+  {
+   "id": "pyatibrat-41",
+   "title": "The book is planned in Warsaw",
+   "when": "1991",
+   "from": 1991,
+   "ref": "Forum Lozhki, archive of 2007 to 2008, entry “V. Pyatibrat and the Matrix”",
+   "text": "He decides to put his research into the form of a story and offers the writer Stanisław Lem to work on it together."
+  },
+  {
+   "id": "pyatibrat-42",
+   "title": "A dead city on the Moon",
+   "when": "February 1994",
+   "from": 1994,
+   "ref": "The Deep Book, part 3, p. 36",
+   "text": "He says that photographs from the probe Clementine show over 130 strange objects, the ruins of cities under domes.",
+   "threads": [
+    "moon"
+   ]
+  },
+  {
+   "id": "pyatibrat-43",
+   "title": "Strangers search the shelf",
+   "when": "2000 and 2001",
+   "from": 2000,
+   "to": 2001,
+   "ref": "The Deep Book, part 3, p. 83; part 4, pp. 33, 55 and 59",
+   "text": "Aircraft circle over the Black Sea, and a pipe-laying platform comes to Gelendzhik. He thinks they are looking for the ship Alatyr.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-44",
+   "title": "Dolphins die on the beaches",
+   "when": "2002 and 2003",
+   "from": 2002,
+   "to": 2003,
+   "ref": "The Deep Book, part 4, p. 26",
+   "text": "Hundreds of thousands of dolphins are said to wash up all over the world with the same wounds. He blames ships of the Moon.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-45",
+   "title": "The Moon leaves its path",
+   "when": "January 2006",
+   "from": 2006,
+   "ref": "Forum Stezya, archive of 2005 to 2007, entry “9 March 2006”",
+   "text": "He writes that the Moon climbed to the top of the sky and did not set in the north. Hard frost followed.",
+   "threads": [
+    "moon"
+   ]
+  },
+  {
+   "id": "pyatibrat-46",
+   "title": "A dark ball crosses the Sun",
+   "when": "25 February 2007",
+   "from": 2007,
+   "ref": "Forum Stezya, archive of 2005 to 2007, entry “30 March 2007”",
+   "text": "A space probe films a small black disc in front of the Sun. He says it cannot be the Moon and calls it object X.",
+   "threads": [
+    "moon"
+   ]
+  },
+  {
+   "id": "pyatibrat-47",
+   "title": "A year made for fear",
+   "when": "2012",
+   "from": 2012,
+   "ref": "“The last answer of Vladimir Pyatibrat”, text file, p. 1",
+   "text": "In his last answers he says that strangers from space need people to expect their end in this year.",
+   "threads": [
+    "harvest"
+   ]
+  },
+  {
+   "id": "pyatibrat-48",
+   "title": "Nine ships wait at Jupiter",
+   "when": "By 2003",
+   "from": 2003,
+   "ref": "The Deep Book, part 4, p. 54",
+   "text": "He warns the powerful that a fleet from home has arrived in the orbit of Jupiter.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-49",
+   "title": "Yago is to be tried",
+   "when": "Early 21st century",
+   "from": 2001,
+   "to": 2030,
+   "ref": "The Deep Book, part 1, p. 75",
+   "text": "The ruler of the Moon is to be judged in his absence, then caught and healed.",
+   "threads": [
+    "harvest"
+   ]
+  },
+  {
+   "id": "pyatibrat-50",
+   "title": "The oceans rise, in Rybnikov’s book",
+   "when": "12,000 years ago",
+   "from": -10000,
+   "ref": "V. A. Rybnikov, Black Sea Atlantis (2013), p. 18",
+   "text": "The ice melts, and the sea climbs by almost 100 metres. A land of Atlantis is said to have gone under.",
+   "threads": [
+    "flood"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-51",
+   "title": "Cold drives the survivors away, in Rybnikov’s book",
+   "when": "5,500 years ago",
+   "from": -3500,
+   "ref": "V. A. Rybnikov, Black Sea Atlantis (2013), pp. 7 to 8",
+   "text": "The climate of Europe and Asia turns cold, and the last people of Atlantis are forced to move.",
+   "threads": [
+    "atlantis"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-52",
+   "title": "No more dolmens are built, in Rybnikov’s book",
+   "when": "1596 BC",
+   "from": -1596,
+   "ref": "V. A. Rybnikov, Black Sea Atlantis (2013), p. 12",
+   "text": "The comet returns, and the building of stone houses in the Caucasus suddenly stops.",
+   "threads": [
+    "flood"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-53",
+   "title": "Celts take Rome, in Rybnikov’s book",
+   "when": "325 BC",
+   "from": -325,
+   "ref": "V. A. Rybnikov, Black Sea Atlantis (2013), p. 49",
+   "text": "Relatives of the giants conquer Rome and build their holy places, the dolmens, wherever they go.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-54",
+   "title": "The holy city of Iriy falls, in Rybnikov’s book",
+   "when": "16th century",
+   "from": 1500,
+   "to": 1600,
+   "ref": "V. A. Rybnikov, Black Sea Atlantis (2013), p. 43",
+   "text": "Dzungars are said to destroy the last centre of Great Tartary on the river Irtysh.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-55",
+   "title": "Giants live on Lemuria, in Perminov’s atlas",
+   "when": "17 million years BC",
+   "from": -17000000,
+   "ref": "Perminov, historical atlas (PDF, 2014), pp. 1 to 2",
+   "text": "One huge continent holds the first people, six to eighteen metres tall, and their towns.",
+   "threads": [
+    "lemuria",
+    "humans"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-56",
+   "title": "Lemuria is gone, in Perminov’s atlas",
+   "when": "1 million years BC",
+   "from": -1000000,
+   "ref": "Perminov, historical atlas (PDF, 2014), p. 2",
+   "text": "Only Ceylon and Madagascar are left of it. Atlantis has grown in the west.",
+   "threads": [
+    "lemuria",
+    "atlantis"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-57",
+   "title": "Atlantis breaks into two islands, in Perminov’s atlas",
+   "when": "199,000 BC",
+   "from": -199000,
+   "ref": "Perminov, historical atlas (PDF, 2014), p. 7",
+   "text": "Ruta and Laitia are left in the west, and a land named Arctida rises round the North Pole.",
+   "threads": [
+    "atlantis"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-58",
+   "title": "Poseidonis is all that remains, in Perminov’s atlas",
+   "when": "79,000 BC",
+   "from": -79000,
+   "ref": "Perminov, historical atlas (PDF, 2014), p. 7",
+   "text": "The two islands shrink to one. A great lake lies where the Gobi desert is today.",
+   "threads": [
+    "atlantis"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-59",
+   "title": "The age of the Hyperboreans, in Perminov’s atlas",
+   "when": "17,500 BC",
+   "from": -17500,
+   "ref": "Perminov, historical atlas (PDF, 2014), p. 12",
+   "text": "A new people forms in the far north and becomes the strongest on Earth.",
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-60",
+   "title": "Arctida sinks, in Perminov’s atlas",
+   "when": "14,500 BC",
+   "from": -14500,
+   "ref": "Perminov, historical atlas (PDF, 2014), p. 17",
+   "text": "The northern land goes under. Only Spitsbergen, Franz Josef Land and Novaya Zemlya stay above water.",
+   "threads": [
+    "flood"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-61",
+   "title": "Poseidonis sinks and the Sahara rises, in Perminov’s atlas",
+   "when": "9000 BC",
+   "from": -9000,
+   "ref": "Perminov, historical atlas (PDF, 2014), p. 17",
+   "text": "The last people of Atlantis drown with their island. The bed of a sea becomes a desert.",
+   "threads": [
+    "atlantis",
+    "flood"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "pyatibrat-62",
+   "title": "The strait of Gibraltar opens, in Perminov’s atlas",
+   "when": "1300 BC",
+   "from": -1300,
+   "ref": "Perminov, historical atlas (PDF, 2014), p. 65",
+   "text": "Europe parts from Africa, and the Mediterranean is joined to the ocean.",
+   "weight": 3
   }
  ],
- "sequenceNote": "Twenty-five steps in the order of the book. Page numbers count from the start of each of its four parts. An estimated date comes from his own dates before and after a step, or from another source that dates a similar event.",
+ "sequenceNote": "Forty-nine steps in the order of the book. Page numbers count from the start of each of its four parts. An estimated date comes from his own dates before and after a step, or from another source that dates a similar event.",
  "sequence": [
+  {
+   "id": "pyatibrat-s26",
+   "title": "The universe is alive",
+   "ref": "The Deep Book, part 1, pp. 60 to 64",
+   "text": "The world is one thinking being. Its force runs strongly at the centre and thinly at the edge, where our galaxy lies.",
+   "compare": [
+    {
+     "id": "deane-01",
+     "why": "Here too life is sent out from one living source."
+    },
+    {
+     "id": "precession-02",
+     "why": "The real cycle of almost 26,000 years is a slow turn of the Earth’s axis."
+    }
+   ]
+  },
   {
    "id": "pyatibrat-s01",
    "title": "The Moon arrives as a ship",
@@ -212,7 +716,7 @@
    "id": "pyatibrat-s02",
    "title": "A small planet is made to grow",
    "ref": "The Deep Book, part 1, pp. 59 to 60",
-   "text": "The crew moves a dead little planet to a better orbit, wakes its core and calls it Zimlya, “winter house”.",
+   "text": "The crew moves a dead little planet to a better orbit, wakes its core and calls it Earth.",
    "threads": [
     "humans"
    ],
@@ -256,7 +760,7 @@
    "id": "pyatibrat-s04",
    "title": "The Moon is covered with soil",
    "ref": "The Deep Book, part 1, pp. 65 to 68",
-   "text": "Its bright armour can be seen from far away, so it is hidden under earth from Zimlya. Bases are built on Mars and Venus.",
+   "text": "Its bright armour can be seen from far away, so it is hidden under soil from the Earth. Bases are built on Mars and Venus.",
    "threads": [
     "moon"
    ],
@@ -464,6 +968,53 @@
    ]
   },
   {
+   "id": "pyatibrat-s27",
+   "title": "Iron fish carry help",
+   "ref": "The Deep Book, part 2, pp. 23 to 25",
+   "text": "Submarines shaped like whales run through tunnels to Lake Baikal, the Caspian and Loch Ness. They bring teachers, food and medicine.",
+   "compare": [
+    {
+     "id": "deane-73",
+     "why": "Here too hidden cities are joined below the ground."
+    },
+    {
+     "id": "pyatibrat-38",
+     "why": "He writes that a fleet of such boats still exists."
+    }
+   ],
+   "est": {
+    "when": "Between 13,000 and 8000 BC",
+    "from": -13000,
+    "to": -8000,
+    "basis": "pyatibrat-05",
+    "why": "In his story the boats sail before the Phoenix falls."
+   }
+  },
+  {
+   "id": "pyatibrat-s28",
+   "title": "Venus is bombed",
+   "ref": "The Deep Book, part 2, p. 25",
+   "text": "The angels on the Moon miss Dennitsa and look at his planet. Yago has it burned in anger.",
+   "compare": [
+    {
+     "id": "ra-03",
+     "why": "In this account Mars was ruined by its own people."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s29",
+   "title": "Mikhail is trained for war",
+   "ref": "The Deep Book, part 2, pp. 25 to 26",
+   "text": "The ruler binds his commander with drugs and guilt. Strangers teach him to use weapons that the old crew never had.",
+   "compare": [
+    {
+     "id": "texts-08",
+     "why": "In this Gnostic text, too, the rulers of heaven are the enemy."
+    }
+   ]
+  },
+  {
    "id": "pyatibrat-s14",
    "title": "Pandora opens the box",
    "ref": "The Deep Book, part 2, pp. 26 to 35",
@@ -481,6 +1032,51 @@
      "why": "A woman changes the wild man."
     }
    ]
+  },
+  {
+   "id": "pyatibrat-s30",
+   "title": "A small Pandora is smuggled in",
+   "ref": "The Deep Book, part 2, pp. 38 to 39",
+   "text": "A Nart named Khamyts carries a tiny bride in a box through the iron gates. She opens the way to the ship.",
+   "est": {
+    "when": "Shortly before 8000 BC",
+    "from": -8500,
+    "to": -8000,
+    "basis": "pyatibrat-05",
+    "why": "It leads to the fall of the Phoenix, which he puts ten thousand years ago."
+   }
+  },
+  {
+   "id": "pyatibrat-s31",
+   "title": "The flying wheel is born",
+   "ref": "The Deep Book, part 2, pp. 39 to 43",
+   "text": "The stolen plans become a disc of steel with a living brain. It is called the hammer, the wheel and the mill Sampo.",
+   "compare": [
+    {
+     "id": "atman-s28",
+     "why": "Another holy object that is read as a machine."
+    }
+   ],
+   "est": {
+    "when": "Shortly before 8000 BC",
+    "from": -8500,
+    "to": -8000,
+    "basis": "pyatibrat-05",
+    "why": "The wheel is built to bring down the Phoenix."
+   }
+  },
+  {
+   "id": "pyatibrat-s32",
+   "title": "A contest in the sky",
+   "ref": "The Deep Book, part 2, pp. 43 to 45",
+   "text": "The new wheel challenges the Phoenix over the lake. It is hit, loses a spoke and flees over the burning forest.",
+   "est": {
+    "when": "Shortly before 8000 BC",
+    "from": -8500,
+    "to": -8000,
+    "basis": "pyatibrat-05",
+    "why": "It is the first of two fights with the Phoenix."
+   }
   },
   {
    "id": "pyatibrat-s15",
@@ -503,6 +1099,45 @@
     "basis": "pyatibrat-05",
     "why": "In a forum letter he says that the sleepers have lain there for ten thousand years."
    }
+  },
+  {
+   "id": "pyatibrat-s33",
+   "title": "The father falls silent",
+   "ref": "The Deep Book, part 2, pp. 51 to 52",
+   "text": "The Moon celebrates the fall of the Phoenix. The mind in the deep speaks only once in a long while.",
+   "compare": [
+    {
+     "id": "cayce-05",
+     "why": "Another sealed place under the ground that waits to be opened."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s34",
+   "title": "The guilty are sent away from paradise",
+   "ref": "The Deep Book, part 2, pp. 55 to 56",
+   "text": "Thirty thousand men and women get ships, food and two of each animal. The gates close behind them.",
+   "threads": [
+    "humans"
+   ],
+   "compare": [
+    {
+     "id": "atman-s21",
+     "why": "The Atman Files tell of a way out of Eden as well."
+    }
+   ],
+   "est": {
+    "when": "About 8000 BC",
+    "from": -8000,
+    "basis": "pyatibrat-05",
+    "why": "In his story it lies between the fall of the Phoenix and the flood."
+   }
+  },
+  {
+   "id": "pyatibrat-s35",
+   "title": "Sirens and pirates on Lesbos",
+   "ref": "The Deep Book, part 2, pp. 56 to 60",
+   "text": "The exiles land on an island near the gates. They lure ships with song and scent and rob them."
   },
   {
    "id": "pyatibrat-s16",
@@ -622,6 +1257,44 @@
    }
   },
   {
+   "id": "pyatibrat-s36",
+   "title": "Frost rides over the dead world",
+   "ref": "The Deep Book, part 3, pp. 4 to 7",
+   "text": "Mikhail and his pilots hunt the last free people with fire and cold. Patrols of the rebels still cross the ice.",
+   "compare": [
+    {
+     "id": "pyatibrat-01",
+     "why": "The first great frost of the story."
+    }
+   ],
+   "est": {
+    "when": "After 8000 BC",
+    "from": -8000,
+    "to": -6500,
+    "basis": "pyatibrat-05",
+    "why": "It belongs to the long winter after the flood."
+   }
+  },
+  {
+   "id": "pyatibrat-s37",
+   "title": "The world tree is broken",
+   "ref": "The Deep Book, part 3, pp. 7 to 8",
+   "text": "Quakes tear the underground rivers. The Volga turns to the Caspian, and the great shaft is plugged with mud.",
+   "compare": [
+    {
+     "id": "record-13",
+     "why": "The real change of the coasts at the end of the Ice Age."
+    }
+   ],
+   "est": {
+    "when": "After 8000 BC",
+    "from": -8000,
+    "to": -6500,
+    "basis": "pyatibrat-05",
+    "why": "It belongs to the long winter after the flood."
+   }
+  },
+  {
    "id": "pyatibrat-s20",
    "title": "Life returns and the gods come down",
    "ref": "The Deep Book, part 3, pp. 8 to 13",
@@ -634,6 +1307,42 @@
     {
      "id": "sumer-s05",
      "why": "Kingship comes down a second time."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s38",
+   "title": "An army of women takes the Black Sea",
+   "ref": "The Deep Book, part 3, pp. 18 to 22",
+   "text": "Warriors from the Moon and from sleeping chambers sail to the lake and settle in the old cities."
+  },
+  {
+   "id": "pyatibrat-s39",
+   "title": "The first refuge becomes hell",
+   "ref": "The Deep Book, part 3, pp. 22 to 25",
+   "text": "The base that sheltered the rebels turns into a prison. Souls of the best fighters are kept there for a hundred lives.",
+   "compare": [
+    {
+     "id": "texts-02",
+     "why": "An older picture of judgement after death."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s40",
+   "title": "The sons of the smiths learn war",
+   "ref": "The Deep Book, part 3, pp. 25 to 30",
+   "text": "Clans on the steppe are trained to hunt the people of the old cities. Many men flee to the north and to islands."
+  },
+  {
+   "id": "pyatibrat-s41",
+   "title": "Horses are made for the riders",
+   "ref": "The Deep Book, part 3, pp. 30 to 32",
+   "text": "Laboratories breed an animal that carries the new armies. People who see them for the first time speak of centaurs.",
+   "compare": [
+    {
+     "id": "pyatibrat-07",
+     "why": "The riders of history."
     }
    ]
   },
@@ -658,6 +1367,69 @@
     "basis": "pyatibrat-06",
     "why": "He names the ruins of Mohenjo-Daro as proof of the weapons in the poem."
    }
+  },
+  {
+   "id": "pyatibrat-s42",
+   "title": "The goddess takes the Moon",
+   "ref": "The Deep Book, part 3, pp. 34 to 37",
+   "text": "The gods fall in love and lose their power. War breaks out in heaven, and the domed cities on the Moon are destroyed.",
+   "threads": [
+    "moon"
+   ],
+   "compare": [
+    {
+     "id": "pyatibrat-42",
+     "why": "He later looks for the ruins of these cities on photographs."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s43",
+   "title": "A lone submarine helps the survivors",
+   "ref": "The Deep Book, part 3, pp. 50 to 51",
+   "text": "One boat of the old world sails on for ages. The gods hunt it with living mines.",
+   "compare": [
+    {
+     "id": "pyatibrat-38",
+     "why": "He writes that a fleet of such boats still exists."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s44",
+   "title": "The gods win back the power",
+   "ref": "The Deep Book, part 3, pp. 51 to 53",
+   "text": "Poseidon steals the belt and the glove of the goddess. The wheel no longer obeys her, and men rule again."
+  },
+  {
+   "id": "pyatibrat-s45",
+   "title": "The plagues of Egypt are a weapons test",
+   "ref": "The Deep Book, part 3, pp. 54 to 55; part 4, pp. 85 to 88",
+   "text": "Water, frogs, insects, sores and darkness are read as germs and machines from the Moon.",
+   "compare": [
+    {
+     "id": "sitchin-22",
+     "why": "Another old disaster that is explained by modern weapons."
+    }
+   ],
+   "est": {
+    "when": "1476 BC",
+    "from": -1476,
+    "basis": "deane-104",
+    "why": "Deane gives a year for the Exodus, and the plagues come just before it."
+   }
+  },
+  {
+   "id": "pyatibrat-s46",
+   "title": "Job speaks against the god of the Moon",
+   "ref": "The Deep Book, part 3, pp. 55 to 58",
+   "text": "A single man refuses to praise his ruler and wins the argument.",
+   "compare": [
+    {
+     "id": "texts-08",
+     "why": "She also defies the rulers of heaven."
+    }
+   ]
   },
   {
    "id": "pyatibrat-s22",
@@ -692,6 +1464,18 @@
    ]
   },
   {
+   "id": "pyatibrat-s47",
+   "title": "The gods quarrel and Troy burns",
+   "ref": "The Deep Book, part 3, pp. 83 to 84",
+   "text": "Without their wheel the gods lose respect. They fight over Helen, and the empire of Troy falls apart.",
+   "compare": [
+    {
+     "id": "pyatibrat-33",
+     "why": "He holds that Schliemann dug in the wrong place."
+    }
+   ]
+  },
+  {
    "id": "pyatibrat-s24",
    "title": "The gods leave their children to rule",
    "ref": "The Deep Book, part 3, pp. 85 to 89",
@@ -709,6 +1493,43 @@
      "why": "A new group takes over Rome."
     }
    ]
+  },
+  {
+   "id": "pyatibrat-s48",
+   "title": "Old men with deep books",
+   "ref": "The Deep Book, part 4, pp. 7 to 9",
+   "text": "After the flood the last magi teach from below. White-haired wanderers carry songs about the stolen fire.",
+   "compare": [
+    {
+     "id": "pyatibrat-28",
+     "why": "Later the books are burned."
+    }
+   ]
+  },
+  {
+   "id": "pyatibrat-s49",
+   "title": "The last battle",
+   "ref": "The Deep Book, part 4, pp. 54 to 57",
+   "text": "The Moon and its friends want to burn the Earth once more. The old shield still holds, and the two sleepers will wake.",
+   "threads": [
+    "harvest"
+   ],
+   "compare": [
+    {
+     "id": "ra-16",
+     "why": "Here a harvest was due at about the same time."
+    },
+    {
+     "id": "record-41",
+     "why": "The date on which many stories agreed passed quietly."
+    }
+   ],
+   "est": {
+    "when": "2001 and the years after",
+    "from": 2001,
+    "basis": "pyatibrat-09",
+    "why": "He expects the last battle in the same years as the change."
+   }
   },
   {
    "id": "pyatibrat-s25",
