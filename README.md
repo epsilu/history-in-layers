@@ -15,7 +15,7 @@ All summaries are written in our own words. No text or images are copied from th
 
 ## Pictures and links
 
-155 pictures illustrate 378 of the 525 entries. They show a real place, object, map or artwork that the entry names or that is close to it. They are not evidence that the event happened. All come from Wikimedia Commons, are in the public domain or under a free licence, and carry their author, licence and a link to the file page. Entries about treaties, energies or beings that nobody can photograph have no picture.
+155 pictures illustrate 387 of the 541 entries. They show a real place, object, map or artwork that the entry names or that is close to it. They are not evidence that the event happened. All come from Wikimedia Commons, are in the public domain or under a free licence, and carry their author, licence and a link to the file page. Entries about treaties, energies or beings that nobody can photograph have no picture.
 
 Every entry opens with one to three sentences and continues with a longer description. These are in `text/`.
 
@@ -93,7 +93,7 @@ Copy an existing file in `data/`, change its `id`, set `kind` to `evidence`, `tr
 ## Known limits
 
 - Near Eastern dates follow the Middle Chronology.
-- Page numbers for *Voyagers II* refer to the second edition (2002). The whole book was searched for dates. *Voyagers I* was searched through the automatic transcript of an audiobook, so its entries give a chapter and a time in place of a page. *Masters Templar Stewardship* is a scan, read with text recognition and checked by eye where a date was used; its page numbers are the printed ones.
+- Page numbers for *Voyagers II* refer to the second edition (2002). The whole book was searched for dates. *Voyagers I* was searched through the automatic transcript of an audiobook, so its entries give a chapter and a time in place of a page. *Masters Templar Stewardship* is a scan, read with text recognition and checked by eye where a date was used; its page numbers are the printed ones. All PDF files and pictures in the collection used for Deane were searched for dates. Exercises, symbols and prayers carry none and are not listed.
 - Claims that blame hidden bloodlines or groups for wars, attacks, epidemics and named disasters are left out.
 - The Gaia layer rests on public show pages, episode summaries and articles. The episodes were not watched.
 - Cayce's three dates for Atlantis follow Joscelyn Godwin's summary of the readings.

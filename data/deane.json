@@ -24,7 +24,15 @@
    null
   ],
   [
-   "Deane, Dance For Handbook (2002)",
+   "Deane, Dance For Handbook (2002) and Dance for Life manual (2002), two files of the same course",
+   null
+  ],
+  [
+   "Deane, Kathara Level 1 manual (2002 printing) and Sliders-2 handbook (2008)",
+   null
+  ],
+  [
+   "Workshop slides: Preparation for Ascension (1999) and Ascension Mechanics (2009 to 2010), read with text recognition",
    null
   ],
   [
@@ -944,6 +952,15 @@
    "weight": 3
   },
   {
+   "id": "deane-197",
+   "title": "The discs are translated in China and Tibet",
+   "when": "10,000 BC",
+   "from": -10000,
+   "ref": "Masters Templar Stewardship manual (2001), p. 270",
+   "text": "Speakers put part of the holy discs into words there. The manual sees in this the root of Buddhism.",
+   "weight": 3
+  },
+  {
    "id": "deane-157",
    "title": "The Great Encasement",
    "when": "9562 BC",
@@ -1047,6 +1064,19 @@
    ]
   },
   {
+   "id": "deane-207",
+   "title": "The Sphere would arrive too early",
+   "when": "7558 to 6835 BC",
+   "from": -7558,
+   "to": -6835,
+   "ref": "Voyagers II (2002), p. 74",
+   "text": "The store of souls, set free in 9558 BC, would reach the Earth when no gate is open, and explode.",
+   "threads": [
+    "cycle"
+   ],
+   "weight": 3
+  },
+  {
    "id": "deane-95",
    "title": "First Knights Templar",
    "when": "7500 BC",
@@ -1088,6 +1118,15 @@
    ]
   },
   {
+   "id": "deane-198",
+   "title": "The discs reach Peru and the Pacific",
+   "when": "4700 BC",
+   "from": -4700,
+   "ref": "Masters Templar Stewardship manual (2001), pp. 270 to 271",
+   "text": "Speakers work near Machu Picchu and Lake Titicaca, on Kauai in Hawaii and on Easter Island.",
+   "weight": 3
+  },
+  {
    "id": "deane-98",
    "title": "Half of the last cycle begins",
    "when": "4622 BC",
@@ -1097,6 +1136,15 @@
    "threads": [
     "cycle"
    ],
+   "weight": 3
+  },
+  {
+   "id": "deane-199",
+   "title": "The discs are translated among the Maya",
+   "when": "3700 BC",
+   "from": -3700,
+   "ref": "Masters Templar Stewardship manual (2001), p. 271",
+   "text": "A new translation begins there. It brings the raid of 3650 BC on them.",
    "weight": 3
   },
   {
@@ -1131,6 +1179,15 @@
     "cycle"
    ],
    "weight": 1
+  },
+  {
+   "id": "deane-200",
+   "title": "The keepers flee from southern Africa",
+   "when": "2690 BC",
+   "from": -2690,
+   "ref": "Masters Templar Stewardship manual (2001), p. 271",
+   "text": "A translation is tried there. Its keepers are attacked and go to Nubia and Egypt.",
+   "weight": 3
   },
   {
    "id": "deane-37",
@@ -1231,6 +1288,18 @@
    ]
   },
   {
+   "id": "deane-206",
+   "title": "The Blue Flame comes down",
+   "when": "1386 BC",
+   "from": -1386,
+   "ref": "Voyagers II (2002), p. 89",
+   "text": "Twelve years after the birth of Akhenaten a living flame joins the Earth. A high priest carries it in his body.",
+   "threads": [
+    "akhenaten"
+   ],
+   "weight": 3
+  },
+  {
    "id": "deane-107",
    "title": "The Halls of Amenti open",
    "when": "1374 BC",
@@ -1316,6 +1385,15 @@
    "text": "A rescue of the Arc goes wrong. History dates the destruction to 586 BC, by Babylon."
   },
   {
+   "id": "deane-201",
+   "title": "The discs come to Italy and Greece",
+   "when": "790 BC",
+   "from": -790,
+   "ref": "Masters Templar Stewardship manual (2001), p. 271",
+   "text": "A translation is brought to early Rome and the island of Paxos. Rivals take it and build myths of their own from it.",
+   "weight": 3
+  },
+  {
    "id": "deane-112",
    "title": "The Azurites take charge",
    "when": "700 BC",
@@ -1399,6 +1477,17 @@
    "weight": 3
   },
   {
+   "id": "deane-202",
+   "title": "The Essene books are begun",
+   "when": "AD 10",
+   "from": 10,
+   "ref": "Masters Templar Stewardship manual (2001), p. 272",
+   "text": "Jesheua writes six volumes from the discs and Miriam three. John is killed before he can finish his own.",
+   "threads": [
+    "jesus"
+   ]
+  },
+  {
    "id": "deane-118",
    "title": "The Essene Divide",
    "when": "AD 23 to 27",
@@ -1436,6 +1525,16 @@
    "weight": 1
   },
   {
+   "id": "deane-203",
+   "title": "The discs are translated in Persia",
+   "when": "AD 400 to 490",
+   "from": 400,
+   "to": 490,
+   "ref": "Masters Templar Stewardship manual (2001), p. 272",
+   "text": "Three speakers work in the region of today’s Jordan, Iraq and Iran. Raids on their families follow until AD 600.",
+   "weight": 3
+  },
+  {
    "id": "deane-45",
    "title": "King Arthur’s mission",
    "when": "AD 608",
@@ -1453,6 +1552,15 @@
    "threads": [
     "jesus"
    ]
+  },
+  {
+   "id": "deane-204",
+   "title": "A last attempt in the Americas",
+   "when": "AD 1375",
+   "from": 1375,
+   "ref": "Masters Templar Stewardship manual (2001), p. 273",
+   "text": "This time nothing is written. The teaching is given by word of mouth to Hopi, Seminole, Inca and Inuit families.",
+   "weight": 3
   },
   {
    "id": "deane-119",
@@ -1493,6 +1601,31 @@
    "threads": [
     "contact"
    ]
+  },
+  {
+   "id": "deane-205",
+   "title": "Third Melchizedek birth wave",
+   "when": "About 250 years ago",
+   "from": 1750,
+   "ref": "Voyagers II (2002), p. 31",
+   "text": "The last of three waves of births begins and still goes on.",
+   "threads": [
+    "humans"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-193",
+   "title": "Relays under Paris are switched on",
+   "when": "Since the 1800s",
+   "from": 1800,
+   "to": 2002,
+   "ref": "Dance for Life manual (2002), p. 230",
+   "text": "Three devices from 10,500 BC are said to lie under the Louvre, the Seine and the Eiffel Tower. They pass on a harmful current.",
+   "threads": [
+    "apin"
+   ],
+   "weight": 3
   },
   {
    "id": "deane-122",
@@ -1929,6 +2062,15 @@
    "weight": 3
   },
   {
+   "id": "deane-194",
+   "title": "An old machine and its safety switch wake up",
+   "when": "23 March 2002",
+   "from": 2002.22,
+   "ref": "Dance for Life manual (2002), pp. 238 to 239",
+   "text": "Raiders start a network that is meant to pull our universe into a black hole. On the same day an old emergency system answers.",
+   "weight": 3
+  },
+  {
    "id": "deane-189",
    "title": "Twelve pillars are switched on",
    "when": "November 2002 to December 2012",
@@ -1978,6 +2120,19 @@
     "harvest"
    ],
    "weight": 3
+  },
+  {
+   "id": "deane-195",
+   "title": "The Earth begins to split in two",
+   "when": "27 May 2003 to 21 December 2012",
+   "from": 2003.4,
+   "to": 2012.97,
+   "ref": "Dance for Life manual (2002), p. 240",
+   "text": "Regions that keep enough of the original pattern rise toward a better world, and badly damaged ones sink toward a black hole. Those in between become grey zones.",
+   "threads": [
+    "harvest"
+   ],
+   "weight": 1
   },
   {
    "id": "deane-139",
@@ -2079,6 +2234,29 @@
     "harvest",
     "cycle"
    ]
+  },
+  {
+   "id": "deane-208",
+   "title": "Wormwood crosses the solar system",
+   "when": "2008 to 2036",
+   "from": 2008,
+   "to": 2036,
+   "ref": "Masters Templar Stewardship manual (2001), p. 166",
+   "text": "A battle station linked with Nibiru is to come in from below Pluto, reach the asteroid belt in 2022 and leave again.",
+   "threads": [
+    "anunnaki"
+   ],
+   "weight": 3
+  },
+  {
+   "id": "deane-196",
+   "title": "Windows to a middle Earth open",
+   "when": "August 2008 to April 2009",
+   "from": 2008.6,
+   "to": 2009.3,
+   "ref": "Sliders-2 handbook (2008), p. 61",
+   "text": "Six passages between our planet and higher forms of it are opened one after another, each at a workshop.",
+   "weight": 3
   },
   {
    "id": "deane-192",
