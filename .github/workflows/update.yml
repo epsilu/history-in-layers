@@ -1,0 +1,124 @@
+name: Update
+on:
+  push:
+    paths: ['.github/workflows/update.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/add.py <<'PY'
+          import json,re
+          R=lambda f:open(f,encoding='utf-8').read()
+          def W(f,s): open(f,'w',encoding='utf-8').write(s)
+          def sub(f,*r):
+              t=R(f)
+              for a,b in r:
+                  assert t.count(a)>=1,(f,a[:70]); t=t.replace(a,b)
+              W(f,t)
+          par=lambda s:{a:b.strip() for a,b in re.findall(r'^# (\S+)\n(.*?)(?=^# |\Z)',s,re.S|re.M)}
+          src=R('text/pyatibrat.txt'); S=dict(zip(('events','steps','text','fix'),re.split(r'^@@\w+\n',src,flags=re.M)[1:]))
+          def ref(x):
+              if x=='D': return '“Secrets of the Old Dolmen”, article kept with his books, p. 3'
+              if x=='L': return '“The last answer of Vladimir Pyatibrat”, text file, p. 1'
+              a,b=x.split(':'); b=b.replace('-',' to '); p='pp. ' if ' ' in b else 'p. '
+              return ('V. A. Rybnikov, Black Sea Atlantis (2013), ' if a=='R' else f'The Deep Book, part {a}, ')+p+b
+          ev=[]
+          for l in S['events'].strip().split('\n'):
+              i,when,fr,to,title,rf,th,w,tx=l.split('|')
+              e=dict(id='pyatibrat-'+i,title=title,when=when)
+              e['from']=int(fr)
+              if to: e['to']=int(to)
+              e.update(ref=ref(rf),text=tx)
+              if th: e['threads']=th.split(',')
+              if w!='2': e['weight']=int(w)
+              ev.append(e)
+          drop={('06','atman-s05'),('13','atman-s22'),('02','hopi-s03'),('04','sitchin-01'),('09','record-09')}
+          sq=[]
+          for l in S['steps'].strip().split('\n'):
+              i,title,rf,th,cm,es,tx=l.split('|')
+              e=dict(id='pyatibrat-s'+i,title=title,ref=ref(rf),text=tx)
+              if th: e['threads']=th.split(',')
+              if i=='15': es='About 8000 BC~-8000~~pyatibrat-05~In a forum letter he says that the sleepers have lain there for ten thousand years.'
+              e['compare']=[dict(zip(('id','why'),c.split(':',1))) for c in cm.split(';;') if (i,c.split(':')[0]) not in drop]
+              if es:
+                  w,f,t,b,y=es.split('~'); e['est']={'when':w,'from':int(f),**({'to':int(t)} if t else {}),'basis':b,'why':y}
+              sq.append(e)
+          layer=dict(id='pyatibrat',name='Vladimir Pyatibrat',kind='claim',written='About 2000 to 2010',by='Vladimir Pyatibrat, Gelendzhik, Russia',
+           about='“The Deep Book” (Glubinnaya kniga) is a Russian work that went online in 2003. It joins Caucasian, Russian, Norse, Indian and biblical tales into one story: the Moon is a ship, its crew splits in a war, and Atlantis lies round the Black Sea.',
+           limits='He gives an order but few dates. The book also contains hostile claims about Jews, women and other real groups and blames them for wars and disease. They have no evidence behind them and are left out. Its villain bears names of the biblical God. The summaries call him Yago, one of the names the book uses.',
+           sources=[['The Deep Book, shortened online edition in four parts, 30 August and 1 September 2003 (in Russian)',None],['Letters, forum answers and an article on the dolmens, kept with the book (in Russian)',None],['V. A. Rybnikov, Black Sea Atlantis, Amrita, Moscow 2013 (in Russian), kept with the book',None]],
+           events=ev,sequenceNote='Twenty-five steps in the order of the book. Page numbers count from the start of each of its four parts. An estimated date comes from his own dates before and after a step, or from another source that dates a similar event.',sequence=sq)
+          W('data/pyatibrat.json',json.dumps(layer,ensure_ascii=False,indent=1)+'\n')
+          # long texts
+          T={f:par(R(f'text/{f}.txt')) for f in ('evidence','claims','deane')}
+          for k,v in par(S['fix']).items():
+              f='deane' if k.startswith('deane') else 'claims'; assert k in T[f],k; T[f][k]=v
+          T['deane']['deane-174']='Until then they had only looked on. The step falls between the Bridge Zone plan of December 1984 and the opening of the first seal in 1986, which the second book describes. The word Watchers comes from the Book of Enoch, where it means heavenly beings who come down against orders. Here it has the opposite sense and stands for helpers.'
+          T['pyatibrat']=par(S['text']); P=T['pyatibrat']
+          def r(k,a,b): assert a in P[k],(k,a); P[k]=P[k].replace(a,b)
+          r('pyatibrat-12','mostly about food, health and dreams','mostly about food, health and Fate')
+          r('pyatibrat-15','who found an old shoreline far below the present one. Ballard did photograph a beach and what looked like worked wood at a depth of about 95 metres in 1999 and 2000. The wood turned out to be modern. The old beach is real.','who found an old shoreline about 155 metres below the present one in 1999. A year later he photographed what looked like worked wood at about 95 metres. The wood turned out to be modern. The old beach is real.')
+          r('pyatibrat-s15','In his view all these are memories of one evening.','In his view all these are memories of one event.')
+          r('pyatibrat-s18','lives on the island of Lesbos, drinks and is laughed at','lives on the island of Lesbos and is laughed at')
+          r('pyatibrat-s21','He quotes long passages of the poem in which a single arrow burns whole armies.','He quotes lines of the poem about weapons that burn whole armies.')
+          r('pyatibrat-s22','He bases this on tests of his own near Gelendzhik and on a photograph of a ball of light. Physicists have measured that some dolmens have a clear tone of their own.','He bases this on his own visits near Gelendzhik and on a photograph of a ball of light. Any closed stone box has a tone of its own.')
+          r('pyatibrat-s23','He flies too low and hits the mountain where the Phoenix lies. Thousands of oxen','He is brought down near the mountain where the Phoenix lies. Thousands of oxen')
+          for f,d in T.items(): W(f'text/{f}.txt','\n\n'.join(f'# {k}\n{v}' for k,v in d.items())+'\n')
+          # index, threads, pictures
+          x=json.load(open('data/index.json',encoding='utf-8')); L=x['layers']; L.insert(L.index('atman'),'pyatibrat')
+          x['threads']+=[
+           dict(id='moon-ship',key='moon',title='The Moon as a ship or shelter',subtitle='A playful Soviet theory of 1970 and what grew from it',note='Two Soviet writers suggested in 1970 that the Moon was built. Pyatibrat makes it the ship of the angels, and Gaia’s speakers turn it into a refuge that was moved into place. Its rocks are up to 4.5 billion years old.'),
+           dict(id='pole-shift',key='shift',title='The Earth turns over',subtitle='Pole shifts told, promised and measured',note='In several accounts the globe rolls over in a day. In rocks and ice only the magnetic poles have changed places, over thousands of years, and the last time was about 773,000 years ago. The forecast shift of 2003 to 2008 did not come.')]
+          x['texts']=list(T)
+          raw=R('data/index.json'); W('data/index.json',json.dumps(x,ensure_ascii=False,indent=2 if raw.startswith('{\n  "') else 1)+'\n')
+          add={'moon':['gaia-04','gaia-s05'],'shift':['record-09','hopi-s02','gaia-12','deane-09','deane-18','deane-53']}
+          for f in ('gaia','record','hopi','deane'):
+              t=R(f'data/{f}.json'); d=json.loads(t)
+              for e in d['events']+d.get('sequence',[]):
+                  for k,ids in add.items():
+                      if e['id'] in ids: e.setdefault('threads',[]).append(k)
+              ind=len(t.split('\n')[1])-len(t.split('\n')[1].lstrip()) or None
+              W(f'data/{f}.json',json.dumps(d,ensure_ascii=False,indent=ind)+'\n')
+          pics=json.load(open('data/images.json',encoding='utf-8'))
+          for k,i in {'moon':'02 s04 s12','antarctica':'01','ida':'s03','atlantis':'05 s11','bluemarble':'s02','mars':'s06','caucasus':'s13','iceage':'s19','enochms':'s08','babel':'s17','sodom':'s16','ark':'s18','orion':'','sunspots':'09'}.items():
+              pics[k][4]+=['pyatibrat-'+a for a in i.split()]
+          new={'dolmen':['Dolmen_Zhane_(2011)_by_shakko_02.jpg','A dolmen in the valley of the river Zhane near Gelendzhik','Shakko','CC BY-SA 3.0','03 s22'],
+           'mohenjodaro':['Mohenjo-daro.jpg','The Great Bath at Mohenjo-Daro, Pakistan','Saqib Qayyum','CC BY-SA 3.0','06 s21'],
+           'crab':['Crab_Nebula.jpg','The Crab Nebula, what is left of the star that exploded in 1054','NASA, ESA, J. Hester and A. Loll','Public domain','08'],
+           'sophia':['Hagia_Sophia_Mars_2013.jpg','Hagia Sophia in Istanbul, built in 537','Arild Vågen','CC BY-SA 3.0','s23'],
+           'scythians':['Scythians_shooting_with_bows_Kertch_antique_Panticapeum_Ukrainia_4th_century_BCE.jpg','Scythian archers on a gold plaque from Kerch, 475 to 450 BC','PHGCOM','CC BY-SA 3.0','07']}
+          for k,v in new.items(): pics[k]=v[:4]+[['pyatibrat-'+a for a in v[4].split()]]
+          W('data/images.json','{\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,ensure_ascii=False,separators=(',',':')) for k,v in pics.items())+'\n}\n')
+          # page
+          sub('app.js',
+           ("<p class=\"txt\">${esc(e.text)}</p>${e.est ? basis(e) : ''}","<p class=\"txt\">${esc(e.text)}</p>${long(e.id)}${e.est ? basis(e) : ''}"),
+           ("<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p>","<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><details class=\"fuller\"><summary>More</summary>${long(s.id)}</details>"),
+           ("/* ---------- panel ---------- */","/* ---------- panel ---------- */\nlet TEXTS = []; const MORE = {}, long = id => `<p class=\"txt long\" data-more=\"${id}\">${esc(MORE[id] || '')}</p>`;"),
+           ("measure(); buildLanes(); eras(); legend(); panel(false); lower(); bind(); draw(); fromHash();\n","measure(); buildLanes(); eras(); legend(); panel(false); lower(); bind(); draw(); fromHash();\n  // The longer descriptions come last, so the timeline does not wait for them.\n  for (const f of TEXTS) fetch(`text/${f}.txt`).then(r => r.ok ? r.text() : '').then(t => {\n    for (const m of t.matchAll(/^# (\\S+)\\n([^#]*)/gm)) MORE[m[1]] = m[2].trim();\n    for (const p of document.querySelectorAll('[data-more]')) p.textContent = MORE[p.dataset.more] || '';\n  }).catch(() => {});\n"),
+           ("THREADS = ix.threads;","THREADS = ix.threads; TEXTS = ix.texts || [];"))
+          sub('style.css',('.panel .txt{margin:12px 0}','.panel .txt{margin:12px 0}\n.long:empty{display:none}\n.steps .fuller{margin:4px 0}\n.steps .fuller summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:4px 0}\n.steps .fuller .txt{margin:4px 0 8px}'))
+          sub('check.mjs',
+           ("ids.add(e.id);","ids.add(e.id); if (e.from !== undefined || e.est) scale.add(e.id);"),
+           ("ids = new Set(), used","ids = new Set(), scale = new Set(), used"),
+           ("if (!ids.has(c.id) || !c.why) bad(id, `compare \"${c.id}\" needs a known event id and a why`)","if (!scale.has(c.id) || !c.why) bad(id, `compare \"${c.id}\" needs the id of an entry on the scale and a why`)"),
+           ("for (const k of keys) if (!used.has(k))","const long = new Map();\nfor (const f of index.texts){\n  for (const m of readFileSync(new URL(`text/${f}.txt`, import.meta.url), 'utf8').matchAll(/^# (\\S+)\\n([^#]*)/gm)){\n    if (!ids.has(m[1])) bad(`text/${f}.txt`, `unknown entry \"${m[1]}\"`);\n    if (long.has(m[1])) bad(`text/${f}.txt`, `\"${m[1]}\" is there twice`);\n    long.set(m[1], m[2].trim().split(/\\s+/).length);\n  }\n}\nfor (const id of ids) if (!(long.get(id) >= 30)) bad(id, 'needs a longer description of at least 30 words in text/');\nfor (const k of keys) if (!used.has(k))"))
+          n=sum(len(v) for v in T.values()); pc=len({i for v in pics.values() for i in v[4]})
+          sub('README.md',('sets fifteen accounts','sets sixteen accounts'),('Ashayana Deane |','Ashayana Deane, Vladimir Pyatibrat |'),
+           ('138 pictures illustrate 308 of the 414 entries',f'{len(pics)} pictures illustrate {pc} of the {n} entries'),
+           ('Every entry has a link, or','Every entry opens with one to three sentences and continues with a longer description. These are in `text/`.\n\nEvery entry has a link, or'),
+           ('check.mjs         checks','text/*.txt        longer descriptions: a line "# id", then the text\ncheck.mjs         checks'),
+           ("- `from` and `to` are","Then add a longer description in one of the files in `text/`: a line with `# cayce-10` and the text below it, without the # sign inside the text.\n\n- `from` and `to` are"))
+          sub('index.html',('sets fifteen accounts','sets sixteen accounts'),('Ashayana Deane and The Atman Files','Ashayana Deane, Vladimir Pyatibrat and The Atman Files'),('content="Fifteen accounts','content="Sixteen accounts'),('>Fifteen accounts<','>Sixteen accounts<'))
+          PY
+          python3 /tmp/add.py
+          node check.mjs
+          test "$(LC_ALL=C sha256sum app.js style.css index.html check.mjs README.md data/*.json text/*.txt | sha256sum | cut -c1-16)" = "391eed600e598f60"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Vladimir Pyatibrat, two threads and longer descriptions for every entry"
+          git push
