@@ -124,6 +124,10 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 .ev.est i,[data-k] .ev.est i{background:var(--surface);border:1.5px dashed var(--k);border-radius:50%;transform:none;width:12px;height:12px;left:-6px;top:calc(var(--rh)/2 - 6px)}
 .ev.est.w1 span{font-weight:400;font-style:italic}
 [data-k] .ev.est.span i{border:0;border-radius:0;width:var(--w);height:4px;left:0;top:auto;background:repeating-linear-gradient(90deg,var(--k) 0 5px,transparent 5px 9px)}
+.ev span{transition:opacity .15s}
+.ev.out span{opacity:0}
+.ev.wrap span{display:block;width:var(--ww);height:auto;white-space:normal;line-height:16px;top:5px}
+.lanes.glide .ev{transition:transform .22s ease-out}
 .ev.nolab span{display:none}
 .ev:hover span,.ev:focus-visible span{text-decoration:underline;text-underline-offset:3px}
 .ev.nolab:hover,.ev.nolab:focus-visible,.ev.sel{z-index:5}
@@ -152,6 +156,7 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 .solo .ev span{height:auto;top:3px;display:block;line-height:16px}
 .solo .ev em{display:block}
 .solo .ev.est.w1 span{font-weight:600;font-style:normal}
+.solo .ev.wrap span{top:3px}
 .solo .ev.span i{top:auto;bottom:3px}
 .solo .ev.span span{height:auto;top:0}
 .solo .ev.flip span{text-align:right}
