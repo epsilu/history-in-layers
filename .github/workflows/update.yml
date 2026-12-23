@@ -1,0 +1,39 @@
+name: Update
+on:
+  push:
+    paths: ['.github/workflows/update.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/add.py <<'PY'
+          import json
+          def sub(f,*r):
+              t=open(f,encoding='utf-8').read()
+              for a,b in r:
+                  assert a in t,(f,a);t=t.replace(a,b)
+              assert 'iction' not in t,f
+              open(f,'w',encoding='utf-8').write(t)
+          sub('app.js',("fiction:   {name:'Fiction', one:'Fiction', note:'Presented by its maker as an AI-generated story.'}","unconfirmed: {name:'Unconfirmed claim', one:'Unconfirmed claim', note:'Its maker says the films come from recovered files. This claim has not been confirmed.'}"),('/claim|fiction/','/claim|unconfirmed/'))
+          sub('style.css',('fiction','unconfirmed'))
+          sub('check.mjs',("'fiction'","'unconfirmed'"))
+          sub('README.md',('| Fiction | The Atman Files |','| Unconfirmed claim | The Atman Files |'),('`claim` or `fiction`','`claim` or `unconfirmed`'))
+          sub('data/atman.json',('"kind": "fiction"','"kind": "unconfirmed"'),
+           ('A film series in found-footage style, labelled by its maker as AI-generated. It retells many of the older layers: Houses','A film series. Its maker says it was converted from 613 files that a crypto-mining program saved in 2018. This claim has not been confirmed. He marks the videos as AI-generated. They echo many of the older layers: Houses'),
+           ('The frame story: unreadable recordings are saved over seven days. This cannot be checked from outside.','The maker says that unreadable recordings were saved over seven days. This claim has not been confirmed.'),
+           ('so a match shows borrowing, not confirmation.','so a match does not confirm either of them.'),
+           (', which is one more sign that the story is woven from separate sources.','.'))
+          json.load(open('data/atman.json',encoding='utf-8'))
+          PY
+          python3 /tmp/add.py
+          node check.mjs
+          test "$(LC_ALL=C sha256sum app.js style.css index.html check.mjs README.md data/*.json | sha256sum | cut -c1-16)" = "43a0cfb9d1497db8"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Label the Atman Files as an unconfirmed claim"
+          git push
