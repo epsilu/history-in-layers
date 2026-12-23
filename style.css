@@ -11,7 +11,7 @@
   --evidence:light-dark(#1f55c9,#5b8af0);
   --tradition:light-dark(#0b8f7b,#17a08b);
   --claim:light-dark(#c46a00,#c97f1e);
-  --fiction:light-dark(#b0379b,#cf62c2);
+  --unconfirmed:light-dark(#b0379b,#cf62c2);
   --lab:196px;--rh:26px;--rs:40px;--pad:clamp(16px,2.4vw,32px);
   --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -70,8 +70,8 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 .sw{width:12px;height:12px;border-radius:50%;flex:none;background:var(--k);border:2px solid var(--k);display:inline-block}
 .sw[data-k=tradition]{border-radius:3px}
 .sw[data-k=claim]{border-radius:2px;transform:rotate(45deg) scale(.85)}
-.sw[data-k=fiction]{background:transparent}
-[data-k=evidence]{--k:var(--evidence)}[data-k=tradition]{--k:var(--tradition)}[data-k=claim]{--k:var(--claim)}[data-k=fiction]{--k:var(--fiction)}
+.sw[data-k=unconfirmed]{background:transparent}
+[data-k=evidence]{--k:var(--evidence)}[data-k=tradition]{--k:var(--tradition)}[data-k=claim]{--k:var(--claim)}[data-k=unconfirmed]{--k:var(--unconfirmed)}
 .sw.dashed{background:transparent;border:1.5px dashed var(--ink)}
 .lsw{width:20px;height:12px;flex:none}.lsw path{fill:none;stroke:var(--ink);stroke-width:1.5}
 .kindbtn[aria-pressed="false"] .lsw{opacity:.4}
@@ -116,7 +116,7 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 .ev i{position:absolute;left:-5px;top:calc(var(--rh)/2 - 5px);width:10px;height:10px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px var(--surface)}
 [data-k=tradition] .ev i{border-radius:2px}
 [data-k=claim] .ev i{border-radius:1px;transform:rotate(45deg) scale(.86)}
-[data-k=fiction] .ev i{background:var(--surface);border:2.5px solid var(--k)}
+[data-k=unconfirmed] .ev i{background:var(--surface);border:2.5px solid var(--k)}
 .ev span{position:absolute;left:10px;top:0;height:var(--rh);display:flex;align-items:center;padding-right:4px;color:var(--ink);text-shadow:0 0 2px var(--surface),0 0 3px var(--surface),0 0 4px var(--surface)}
 .ev.w1 span{font-weight:600}
 .ev.span i{left:0;top:auto;bottom:2px;width:var(--w);height:4px;border-radius:2px;transform:none;box-shadow:none;border:0;background:var(--k)}

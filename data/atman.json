@@ -1,10 +1,10 @@
 {
  "id": "atman",
  "name": "The Atman Files",
- "kind": "fiction",
+ "kind": "unconfirmed",
  "written": "2026",
  "by": "Films by “Sieb Fothers”",
- "about": "A film series in found-footage style, labelled by its maker as AI-generated. It retells many of the older layers: Houses with Sumerian names farm human worlds for a soul-substance.",
+ "about": "A film series. Its maker says it was converted from 613 files that a crypto-mining program saved in 2018. This claim has not been confirmed. He marks the videos as AI-generated. They echo many of the older layers: Houses with Sumerian names farm human worlds for a soul-substance.",
  "limits": "The films give an order but no dates. A story event is on the scale only where another source dates a matching event, and that date is an estimate. The whole story is under “Stories without dates”. Films without speech are described from still frames, so details may be misread.",
  "sources": [
   [
@@ -28,7 +28,7 @@
    "from": 2018.12,
    "ref": "BTCX notes on GitHub",
    "url": "https://github.com/suebtwist/btcx-files",
-   "text": "The frame story: unreadable recordings are saved over seven days. This cannot be checked from outside.",
+   "text": "The maker says that unreadable recordings were saved over seven days. This claim has not been confirmed.",
    "weight": 1
   },
   {
@@ -54,7 +54,7 @@
    ]
   }
  ],
- "sequenceNote": "Thirty-one steps cover all 56 uploads, roughly in the order the site gives them. Clips on one subject stand together, and several placements are uncertain. “Compare with” names older, dated sources that a step echoes. The films came later than all of them, so a match shows borrowing, not confirmation. The estimated dates put some steps out of order, which is one more sign that the story is woven from separate sources.",
+ "sequenceNote": "Thirty-one steps cover all 56 uploads, roughly in the order the site gives them. Clips on one subject stand together, and several placements are uncertain. “Compare with” names older, dated sources that a step echoes. The films came later than all of them, so a match does not confirm either of them. The estimated dates put some steps out of order.",
  "sequence": [
   {
    "id": "atman-s01",

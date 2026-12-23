@@ -5,7 +5,7 @@ const KINDS = {
   evidence:  {name:'Evidence and science', one:'Evidence', note:'Rests on finds and measurements that others can check.'},
   tradition: {name:'Ancient text or tradition', one:'Ancient text or tradition', note:'Shows what people told or wrote. The story itself need not have happened.'},
   claim:     {name:'Modern claim', one:'Modern claim', note:'Rests on the word of its author or channel. No independent evidence supports it.'},
-  fiction:   {name:'Fiction', one:'Fiction', note:'Presented by its maker as an AI-generated story.'}
+  unconfirmed: {name:'Unconfirmed claim', one:'Unconfirmed claim', note:'Its maker says the films come from recovered files. This claim has not been confirmed.'}
 };
 const NOW = 2026, C = 60;
 const baseU = y => { const a = NOW - y; return -Math.sign(a) * Math.log10(1 + Math.abs(a) / C); };
@@ -49,7 +49,7 @@ const link = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="no
 const HOSTED = !/\.github\.io$/.test(location.hostname);
 const commons = (f, w) => `https://commons.wikimedia.org/wiki/${w ? 'Special:FilePath/' : 'File:'}${encodeURIComponent(f)}${w ? '?width=' + w : ''}`;
 const img = (e, w, alt) => { const p = e.pic, far = commons(p[0], w), near = `img/${p.key}.jpg`; return `<img src="${esc(HOSTED ? near : far)}"${HOSTED ? ` data-far="${esc(far)}"` : ''} alt="${esc(alt)}" loading="lazy" decoding="async">`; };
-const figure = e => { const p = e.pic; return p ? `<figure>${img(e, 500, p[1])}<figcaption>${esc(p[1])}.${/claim|fiction/.test(e.layer.kind) ? ' Shown for orientation, not as evidence.' : ''} <a href="${esc(commons(p[0]))}" target="_blank" rel="noopener">${esc(p[2])}, ${esc(p[3])}</a></figcaption></figure>` : ''; };
+const figure = e => { const p = e.pic; return p ? `<figure>${img(e, 500, p[1])}<figcaption>${esc(p[1])}.${/claim|unconfirmed/.test(e.layer.kind) ? ' Shown for orientation, not as evidence.' : ''} <a href="${esc(commons(p[0]))}" target="_blank" rel="noopener">${esc(p[2])}, ${esc(p[3])}</a></figcaption></figure>` : ''; };
 document.addEventListener('error', ev => {
   const i = ev.target; if (i.tagName !== 'IMG') return;
   if (i.dataset.far){ i.src = i.dataset.far; delete i.dataset.far; } else (i.closest('figure') || i).remove();

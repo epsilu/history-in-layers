@@ -3,7 +3,7 @@ import {readFileSync, readdirSync} from 'node:fs';
 const read = f => JSON.parse(readFileSync(new URL(`data/${f}`, import.meta.url)));
 const errors = [], bad = (where, what) => errors.push(`${where}: ${what}`);
 const index = read('index.json'), keys = new Set(index.threads.map(t => t.key)), ids = new Set(), used = new Set();
-const kinds = ['evidence', 'tradition', 'claim', 'fiction'];
+const kinds = ['evidence', 'tradition', 'claim', 'unconfirmed'];
 const files = readdirSync(new URL('data/', import.meta.url)).filter(f => !['index.json', 'images.json', 'links.json'].includes(f)).map(f => f.replace('.json', ''));
 for (const f of files) if (!index.layers.includes(f)) bad(f, 'not listed in data/index.json');
 let events = 0, steps = 0; const compare = [], links = read('links.json'), pics = read('images.json'), pictured = new Set();

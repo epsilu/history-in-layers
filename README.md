@@ -9,7 +9,7 @@ An entry records what a source says. It is not a statement that the event happen
 | Evidence and science | Archaeology and science, Precession of the equinoxes |
 | Ancient text or tradition | Sumerian and Akkadian texts, Other ancient texts, Plato, Hopi tradition |
 | Modern claim | Theosophy, Edgar Cayce, Emerald Tablets of Thoth, Zecharia Sitchin, The Ra Material, UFO literature, Gaia, Ashayana Deane |
-| Fiction | The Atman Files |
+| Unconfirmed claim | The Atman Files |
 
 All summaries are written in our own words. No text or images are copied from the books, films or readings.
 
@@ -83,7 +83,7 @@ If a source gives an order but no dates, put its steps in `sequence` instead of 
 
 ## Add a layer
 
-Copy an existing file in `data/`, change its `id`, set `kind` to `evidence`, `tradition`, `claim` or `fiction`, and add the id to `layers` in `data/index.json`. Run `node check.mjs` before you commit.
+Copy an existing file in `data/`, change its `id`, set `kind` to `evidence`, `tradition`, `claim` or `unconfirmed`, and add the id to `layers` in `data/index.json`. Run `node check.mjs` before you commit.
 
 ## Known limits
 
