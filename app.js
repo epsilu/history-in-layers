@@ -60,7 +60,7 @@ const film = u => (u || '').match(/youtube\.com\/(?:watch\?v=|shorts\/)([\w-]+)$
 const films = (e, sep) => e.films.map(f => link(f[0], f[1])).join(sep);
 const where = e => {
   const m = more(e), v = film(e.url);
-  return `<div><dt>Where it says so</dt><dd>${link(e.ref, e.url)}</dd></div>` + (e.films?.length > 1 ? `<div><dt>Films</dt><dd>${films(e, '<br>')}</dd></div>` : '') + (m.length ? `<div><dt>Read more</dt><dd>${m.map(x => link(x[0], x[1])).join('<br>')}</dd></div>` : e.url ? '' : '<div><dt>Read more</dt><dd>This text is not free to read online. Look it up in the book at the page or entry given.</dd></div>') +
+  return `<div><dt>Where it says so</dt><dd>${link(e.ref, e.url)}</dd></div>` + (e.films?.length > 1 ? `<div><dt>Films</dt><dd>${films(e, '<br>')}</dd></div>` : '') + (m.length ? `<div><dt>Read more</dt><dd>${m.map(x => link(x[0], x[1])).join('<br>')}</dd></div>` : e.url ? '' : '<div><dt>Read more</dt><dd>There is no link for this text. Look it up in the source at the page or entry given.</dd></div>') +
     (v ? `<div class="film"><a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener"${HOSTED ? '' : ` data-film="${v}"`}>${HOSTED ? 'Watch the film on YouTube' : 'Play the film here'}</a></div>` : '');
 };
 const sw = k => `<span class="sw" data-k="${k}"></span>`;

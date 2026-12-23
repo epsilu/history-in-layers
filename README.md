@@ -19,7 +19,7 @@ All summaries are written in our own words. No text or images are copied from th
 
 Every entry opens with one to three sentences and continues with a longer description. These are in `text/`.
 
-Every entry has a link, or the book and the page or entry where it stands if the text is not free to read online.
+Every entry has a link, or the book and the page or entry where it stands.
 
 ## Expand a row
 
