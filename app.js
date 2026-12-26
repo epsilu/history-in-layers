@@ -572,7 +572,6 @@ document.addEventListener('click', ev => {
   else if (d.solo !== undefined){ if (b.closest('#layersPop')){ pop.hidden = true; $('#layersBtn').setAttribute('aria-expanded', 'false'); } setSolo(d.solo); }
   else if (d.about){ S.event = null; panel(true); hash(); draw(); }
   else if (d.thread) follow(d.thread);
-  else if (d.lang) setLang(d.lang);
   else if (d.home) home();
   else if (d.close){ S.event = null; panel(false); hash(); draw(); }
   else if (d.era !== undefined) setView(...eraRange(+d.era), true);
@@ -590,6 +589,7 @@ document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.dataset.tog){ if (S.solo){ S.hidden = new Set(LAYERS.filter(l => l.id !== S.solo).map(l => l.id)); setSolo(null, true); S.event = null; panel(false); hash(); } t.checked ? S.hidden.delete(t.dataset.tog) : S.hidden.add(t.dataset.tog); const id = t.dataset.tog; refresh(); document.querySelector(`[data-tog="${id}"]`)?.focus(); }
   else if (t.id === 'threadSel') t.value ? follow(t.value) : home();
+  else if (t.id === 'langSel') setLang(t.value);
 });
 document.addEventListener('pointerover', ev => {
   if (ev.pointerType !== 'mouse' || S.view !== 'timeline') return;
@@ -697,7 +697,7 @@ function words(){
   document.documentElement.lang = LANG; document.title = T.title;
   for (const n of document.querySelectorAll('[data-t]')) n.textContent = T[n.dataset.t];
   for (const n of document.querySelectorAll('[data-a]')) for (const x of n.dataset.a.split(' ')){ const [a, k] = x.split(':'); n.setAttribute(a, T[k]); }
-  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === LANG);
+  if ($('#langSel')) $('#langSel').value = LANG;
   if (!EV.length) return;
   $('#counts').textContent = T.counts(EV.filter(e => !e.est).length + LAYERS.reduce((n, l) => n + (l.sequence || []).length, 0), LAYERS.length);
   $('#threadSel').innerHTML = `<option value="">${T.follow}</option>` + THREADS.map(t => `<option value="${t.key}">${esc(t.title)}</option>`).join(''); $('#threadSel').value = S.thread || '';
@@ -707,7 +707,7 @@ const fonts = () => { if (document.fonts) (LANG === 'ru' ? document.fonts.load('
 function build(){ translate(); words(); measure(); buildLanes(); lower(); eras(); legend(); status(); TICKS = null; draw(); fonts(); }
 async function setLang(l){
   want = l; if (l === LANG) return;
-  try { await load(l); } catch { if (want === l) $('#status').textContent = T.noLang(L10N.LANGS[l]); return; }
+  try { await load(l); } catch { if (want === l){ $('#status').textContent = T.noLang(L10N.LANGS[l]); $('#langSel').value = want = LANG; } return; }
   if (want !== l) return;
   speak(l); build(); panel($('#panel').classList.contains('open')); if (S.view === 'list') list();
   try { localStorage.setItem('lang', l); } catch {}

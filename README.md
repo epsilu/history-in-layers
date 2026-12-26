@@ -15,7 +15,7 @@ All summaries are written in our own words. No text or images are copied from th
 
 ## Languages
 
-The page is in English, Russian and Spanish, 541 entries in each. The buttons at the top change the language. The page remembers the choice, and a link can carry it: `?lang=ru`, `?lang=es` or `?lang=en`. Without a choice the page follows the language of the browser.
+The page is in English, Russian and Spanish, 541 entries in each. The drop-down under Sources changes the language. The page remembers the choice, and a link can carry it: `?lang=ru`, `?lang=es` or `?lang=en`. Without a choice the page follows the language of the browser.
 
 English is the original. The translations of all entries, stories, source descriptions and picture captions are in `lang/ru` and `lang/es`. `lang.js` holds the words of the page itself and turns dates and page references into both languages by rule. Titles of books, papers and films stay in the original language, and most linked pages are in English.
 

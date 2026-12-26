@@ -31,12 +31,17 @@ p{margin:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .top{padding:28px var(--pad) 16px;display:grid;grid-template-columns:auto minmax(0,58ch);gap:8px 40px;align-items:end;justify-content:space-between}
-.langs{grid-column:1/-1;justify-self:end}
 h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spacing:-.02em}
 .lede{color:var(--ink2);font-size:17px}
 #counts{color:var(--ink);font-weight:600}
 
-.tools{padding:0 var(--pad) 12px;display:grid;gap:10px}
+/* the language sits under Sources, in the last column */
+.tools{padding:0 var(--pad) 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px 8px;align-items:center}
+.tools>.eras{grid-column:1/-2;grid-row:2}
+.tools>.lang{grid-column:-2/-1;grid-row:2;align-self:start;position:relative}
+.tools>.legend,.status{grid-column:1/-1}
+.tools>.eras[hidden]~.legend{grid-column:1/-2}
+.lang svg{position:absolute;left:13px;top:14px;width:16px;height:16px;fill:none;stroke:var(--ink2);stroke-width:1.3;pointer-events:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn,.seg button,.field input,.field select{min-height:44px;border:1px solid var(--line);background:var(--raised);border-radius:8px;padding:0 14px;font-size:15px}
 .btn:hover,.seg button:hover,.field input:hover,.field select:hover{border-color:var(--line2)}
@@ -47,9 +52,10 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 .seg button:last-child{border-radius:0 8px 8px 0}
 [aria-pressed="true"].era,.seg [aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
 .field{display:block;min-width:0}
-.field.grow{flex:1 1 220px}
 .field input,.field select{width:100%}
 .field select{max-width:260px}
+.field.lang select{padding-left:38px;max-width:none}
+.pop .btn[aria-controls]{width:100%}
 .pop{position:relative}
 #layersN{color:var(--ink2);font-variant-numeric:tabular-nums}
 .popbox{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(340px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:var(--raised);border:1px solid var(--line2);border-radius:12px;padding:12px;box-shadow:0 12px 32px rgb(0 0 0/.18)}
@@ -211,7 +217,7 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 .cmp span,.tidx span{font-size:14px;line-height:1.35;color:var(--ink2)}
 .cmp [aria-current=true]{background:var(--surface)}
 .close{display:none}
-@media (min-width:1081px){.field.th{display:none}}
+@media (min-width:1081px){.tools{grid-template-columns:auto minmax(0,1fr) auto}.field.th{display:none}}
 
 .listv{padding:0 0 24px}
 .listv h3{position:sticky;top:0;background:var(--surface);z-index:2;padding:18px var(--pad) 8px;font-size:18px;font-weight:650;border-bottom:1px solid var(--line2)}
@@ -273,7 +279,6 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
 }
 @media (max-width:760px){
   .top{grid-template-columns:minmax(0,1fr);padding-top:16px}
-  .langs{justify-self:start;margin-bottom:6px}
   .lede{font-size:16px}
   .axis,.lane{grid-template-columns:minmax(0,1fr)}
   .axlab{position:absolute;right:0;top:0;z-index:2;padding:4px 8px}
@@ -294,7 +299,9 @@ h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;font-stretch:118%;letter-spa
   .solo .lane{grid-column:1;grid-row:2}
   .srcnav{position:sticky;left:0;top:85px;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:8px var(--pad);background:var(--surface);border-bottom:1px solid var(--line);scrollbar-width:none}
   .srcnav button,.srcnav button:first-child{width:auto;flex:none;white-space:nowrap;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;text-decoration:none;font-size:15px}
-  .pop{order:1;margin-left:auto}.field{order:2}.field.grow{order:3;flex:1 1 130px}.field.th{flex:1 1 170px}
+  .tools{grid-template-columns:minmax(0,1fr) auto}
+  .tools>.seg{grid-row:1;justify-self:start}.pop{grid-column:2;grid-row:1}.field.grow{grid-column:1;grid-row:2}
+  .field.th{grid-column:1/-1;grid-row:3}.tools>.eras{grid-column:1/-1;grid-row:auto}.tools>.eras[hidden]~.legend{grid-column:1/-1}
   .legend{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:0 14px}
   .kindbtn{font-size:14px;line-height:1.25;text-align:left}
   .eras{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scrollbar-width:none}

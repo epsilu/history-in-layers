@@ -13,28 +13,22 @@
 </head>
 <body>
 <header class="top">
-  <div class="seg langs" role="group" aria-label="Language" data-a="aria-label:language">
-    <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
-    <button type="button" data-lang="ru" lang="ru" aria-pressed="false">Русский</button>
-    <button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
-  </div>
   <h1 data-t="title">History in layers</h1>
   <p class="lede"><span id="counts">Sixteen accounts</span><span data-t="lede"> of the human past on one scale. Each entry shows what a source says and where it says it. It is not proof that the event happened.</span></p>
 </header>
 
 <div class="tools" id="tools">
-  <div class="row">
     <div class="seg" role="group" aria-label="View" data-a="aria-label:view">
       <button type="button" data-view="timeline" aria-pressed="true" data-t="timeline">Timeline</button>
       <button type="button" data-view="list" aria-pressed="false" data-t="list">List</button>
     </div>
-    <label class="field grow"><span class="vh" data-t="searchLabel">Search events</span><input id="q" type="search" data-a="placeholder:search" placeholder="Search events and sources" autocomplete="off"></label>
+    <label class="field grow"><span class="vh" data-t="searchLabel">Search events</span><input id="q" type="search" data-a="placeholder:search" placeholder="Search events" autocomplete="off"></label>
     <label class="field th"><span class="vh" data-t="follow">Follow one event</span><select id="threadSel"><option value="">Follow one event</option></select></label>
     <div class="pop">
       <button type="button" id="layersBtn" class="btn" aria-expanded="false" aria-controls="layersPop"><span data-t="sources">Sources</span> <span id="layersN"></span></button>
       <div id="layersPop" class="popbox" hidden></div>
     </div>
-  </div>
+    <label class="field lang"><span class="vh" data-t="language">Language</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c4 4 4 9 0 13M8 1.5c-4 4-4 9 0 13"/></svg><select id="langSel"><option value="en" lang="en">English</option><option value="ru" lang="ru">Русский</option><option value="es" lang="es">Español</option></select></label>
   <div class="row eras" id="eras" role="group" aria-label="Jump to a period" data-a="aria-label:eras"></div>
   <div class="row legend" id="legend" role="group" aria-label="Kinds of source" data-a="aria-label:kinds"></div>
   <p id="status" class="status" role="status" aria-live="polite"></p>

@@ -9,7 +9,7 @@ const few = (n, a, b, c) => { const d = n % 10, h = n % 100; return d === 1 && h
 const UI = {
 en:{
   title:'History in layers', lede:' of the human past on one scale. Each entry shows what a source says and where it says it. It is not proof that the event happened.',
-  counts:(n, m) => `${n} entries from ${m} accounts`, language:'Language', view:'View', timeline:'Timeline', list:'List', searchLabel:'Search events', search:'Search events and sources', follow:'Follow one event', sources:'Sources',
+  counts:(n, m) => `${n} entries from ${m} accounts`, language:'Language', view:'View', timeline:'Timeline', list:'List', searchLabel:'Search events', search:'Search events', follow:'Follow one event', sources:'Sources',
   eras:'Jump to a period', kinds:'Kinds of source', zoomOut:'Zoom out', zoomIn:'Zoom in', axis:'Time axis. Arrow keys move, plus and minus zoom.', listLabel:'List of events', details:'Details',
   undated:'Stories without dates', undatedIntro:'Some accounts give an order of events but no years. Select a source to open or fold its story. Where another source has a matching event, the step also sits on the timeline at an estimated date, drawn with a dashed outline.',
   expandAll:'Expand all', foldAll:'Fold all', limits:'Sources and limits',
