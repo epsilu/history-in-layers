@@ -1,12 +1,9 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KINDS = {
-  evidence:  {name:'Evidence and science', one:'Evidence', note:'Rests on finds and measurements that others can check.'},
-  tradition: {name:'Ancient text or tradition', one:'Ancient text or tradition', note:'Shows what people told or wrote. The story itself need not have happened.'},
-  claim:     {name:'Modern claim', one:'Modern claim', note:'Rests on the word of its author or channel. No independent evidence supports it.'},
-  unconfirmed: {name:'Unconfirmed claim', one:'Unconfirmed claim', note:'Its maker says the films come from recovered files. This claim has not been confirmed.'}
-};
+// the words of the page in the language in use; app.js never holds a word that a reader sees
+let LANG = 'en', T = L10N.UI.en;
+const KINDS = Object.keys(T.kind);
 const NOW = 2026, C = 60;
 const baseU = y => { const a = NOW - y; return -Math.sign(a) * Math.log10(1 + Math.abs(a) / C); };
 const baseY = u => { const a = C * (Math.pow(10, Math.abs(u)) - 1); return NOW + Math.sign(u) * a; };
@@ -30,12 +27,8 @@ function setScale(l){
   }
   for (const e of EV){ e.u0 = uOf(e.from); e.u1 = uOf(e.to ?? e.from); }
 }
-const ERAS = [
-  ['Everything', -950e9, 7550], ['Before humans', -950e9, -1e6], ['First humans', -900000, -30000],
-  ['Ice Age and Atlantis', -62000, -6500], ['Sumer and Egypt', -4300, -1000],
-  ['After AD 1', -60, 1900], ['Since 1850', 1850, 2032], ['Forecasts', 1990, 7600]
-];
-const GROUPS = [[-Infinity,'Before 1 million years ago'],[-999999,'1 million to 50,000 years ago'],[-48000,'50,000 to 10,000 BC'],[-9999,'10,000 to 3000 BC'],[-2999,'3000 BC to AD 1'],[1,'AD 1 to 1800'],[1801,'1800 to today'],[NOW + 1,'Still to come']];
+const ERAS = [[-950e9, 7550], [-950e9, -1e6], [-900000, -30000], [-62000, -6500], [-4300, -1000], [-60, 1900], [1850, 2032], [1990, 7600]];
+const GROUPS = [-Infinity, -999999, -48000, -9999, -2999, 1, 1801, NOW + 1];
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 const narrow = matchMedia('(max-width:1080px)');
 
@@ -49,27 +42,29 @@ const link = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="no
 const HOSTED = !/\.github\.io$/.test(location.hostname);
 const commons = (f, w) => `https://commons.wikimedia.org/wiki/${w ? 'Special:FilePath/' : 'File:'}${encodeURIComponent(f)}${w ? '?width=' + w : ''}`;
 const img = (e, w, alt) => { const p = e.pic, far = commons(p[0], w), near = `img/${p.key}.jpg`; return `<img src="${esc(HOSTED ? near : far)}"${HOSTED ? ` data-far="${esc(far)}"` : ''} alt="${esc(alt)}" loading="lazy" decoding="async">`; };
-const figure = e => { const p = e.pic; return p ? `<figure>${img(e, 500, p[1])}<figcaption>${esc(p[1])}.${/claim|unconfirmed/.test(e.layer.kind) ? ' Shown for orientation, not as evidence.' : ''} <a href="${esc(commons(p[0]))}" target="_blank" rel="noopener">${esc(p[2])}, ${esc(p[3])}</a></figcaption></figure>` : ''; };
+const figure = e => { const p = e.pic; return p ? `<figure>${img(e, 500, p.cap)}<figcaption>${esc(p.cap)}.${/claim|unconfirmed/.test(e.layer.kind) ? ' ' + T.orient : ''} <a href="${esc(commons(p[0]))}" target="_blank" rel="noopener">${esc(L10N.credit(p[2], LANG))}, ${esc(L10N.credit(p[3], LANG))}</a></figcaption></figure>` : ''; };
 document.addEventListener('error', ev => {
   const i = ev.target; if (i.tagName !== 'IMG') return;
   if (i.dataset.far){ i.src = i.dataset.far; delete i.dataset.far; } else (i.closest('figure') || i).remove();
 }, true);
 // where to read on: the source itself, a page about it, or the library record of the book
-const more = e => [READ[e.id], ...BOOKS.filter(b => e.ref.includes(b[0])).map(b => [b[1], b[2]])].filter(Boolean);
+const more = e => [READ[e.id], ...BOOKS.filter(b => e.en.ref.includes(b[0])).map(b => [b[1], b[2]])].filter(Boolean).map(x => [L10N.label(x[0], LANG), x[1]]);
+const sources = l => `<ul>${l.sources.map((s, i) => `<li>${link(s[0], s[1] || BOOKS.find(b => l.en.sources[i].includes(b[0]))?.[2])}</li>`).join('')}</ul>`;
 const film = u => (u || '').match(/youtube\.com\/(?:watch\?v=|shorts\/)([\w-]+)$/)?.[1];
-const films = (e, sep) => e.films.map(f => link(f[0], f[1])).join(sep);
+const films = (e, sep) => e.films.map(f => link(L10N.film(f[0], LANG), f[1])).join(sep);
 const where = e => {
   const m = more(e), v = film(e.url);
-  return `<div><dt>Where it says so</dt><dd>${link(e.ref, e.url)}</dd></div>` + (e.films?.length > 1 ? `<div><dt>Films</dt><dd>${films(e, '<br>')}</dd></div>` : '') + (m.length ? `<div><dt>Read more</dt><dd>${m.map(x => link(x[0], x[1])).join('<br>')}</dd></div>` : e.url ? '' : '<div><dt>Read more</dt><dd>There is no link for this text. Look it up in the source at the page or entry given.</dd></div>') +
-    (v ? `<div class="film"><a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener"${HOSTED ? '' : ` data-film="${v}"`}>${HOSTED ? 'Watch the film on YouTube' : 'Play the film here'}</a></div>` : '');
+  return `<div><dt>${T.where}</dt><dd>${link(e.ref, e.url)}</dd></div>` + (e.films?.length > 1 ? `<div><dt>${T.films}</dt><dd>${films(e, '<br>')}</dd></div>` : '') + (m.length ? `<div><dt>${T.readMore}</dt><dd>${m.map(x => link(x[0], x[1])).join('<br>')}</dd></div>` : e.url ? '' : `<div><dt>${T.readMore}</dt><dd>${T.noLink}</dd></div>`) +
+    (v ? `<div class="film"><a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener"${HOSTED ? '' : ` data-film="${v}"`}>${HOSTED ? T.watch : T.play}</a></div>` : '');
 };
 const sw = k => `<span class="sw" data-k="${k}"></span>`;
 const visible = l => S.solo ? l.id === S.solo : !S.hidden.has(l.id);
 const only = () => LAYERS.find(l => l.id === S.solo);
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const shown = e => visible(e.layer) && (S.est || !e.est);
-const short = e => e.est ? 'Est. ' + e.when.replace(/^About/, 'about') : e.when;
-const when = e => e.est ? 'Estimated: ' + e.when.replace(/^About/, 'about') : e.when;
+const short = e => e.est ? T.estShort(L10N.lower(e.when, LANG)) : e.when;
+const when = e => e.est ? T.estLong(L10N.lower(e.when, LANG)) : e.when;
+// search ignores capitals and accents
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u00a0/g, ' ');
 const activeThread = () => S.hover || S.thread;
 function matches(e){
   const t = activeThread();
@@ -85,12 +80,15 @@ const px = u => (u - S.u0) / (S.u1 - S.u0) * W;
 
 function measure(){
   version++;
+  // names are set a little narrower on the page than on a canvas: compare the two once for each weight
+  const family = getComputedStyle(document.body).fontFamily, p = document.createElement('span'), k = {};
+  p.className = 'probe'; p.textContent = T.hintAll.slice(0, 90); document.body.append(p);
+  for (const w of [400, 600]){ p.style.fontWeight = w; ctx.font = `${w} 13px ${family}`; k[w] = p.getBoundingClientRect().width / ctx.measureText(p.textContent).width || 1; }
+  p.remove();
   for (const e of EV){
-    ctx.font = `${e.weight === 1 ? 600 : 400} 13px Archivo, system-ui, sans-serif`;
-    const k = document.fonts?.check?.('13px Archivo') ? .97 : 1;
-    e.lw = ctx.measureText(e.title).width * k + 18;
-    ctx.font = '400 13px Archivo, system-ui, sans-serif';
-    e.lw2 = Math.max(e.lw, ctx.measureText(short(e)).width * k + 18);
+    const w = e.weight === 1 ? 600 : 400;
+    ctx.font = `${w} 13px ${family}`; e.lw = ctx.measureText(e.title).width * k[w] + 18;
+    ctx.font = `400 13px ${family}`; e.lw2 = Math.max(e.lw, ctx.measureText(short(e)).width * k[400] + 18);
   }
 }
 function buildLanes(){
@@ -99,7 +97,7 @@ function buildLanes(){
   for (const l of LAYERS){
     const d = document.createElement('div');
     d.className = 'lane'; d.dataset.k = l.kind;
-    d.innerHTML = `<button type="button" class="lname" data-solo="${l.id}" title="Open ${esc(l.name)} alone"><b>${esc(l.name)}<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></b><small>${sw(l.kind)}${esc(l.written)}</small></button><div class="lplot"></div><button type="button" class="btn fewer" data-row="${l.id}" hidden>Show fewer</button>`;
+    d.innerHTML = `<button type="button" class="lname" data-solo="${l.id}" title="${esc(T.open(l.name))}"><b>${esc(l.name)}<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></b><small>${sw(l.kind)}${esc(l.written)}</small></button><div class="lplot"></div><button type="button" class="btn fewer" data-row="${l.id}" hidden>${T.fewer}</button>`;
     const plot = d.children[1];
     for (const e of l.events){
       const b = document.createElement('button');
@@ -111,7 +109,7 @@ function buildLanes(){
     LANE[l.id] = {row:d, plot, more:[], fewer:d.lastChild};
     root.append(d);
   }
-  $('#srcnav').innerHTML = `<button type="button" data-solo="">All sources</button>` + LAYERS.map(l => `<button type="button" data-solo="${l.id}">${sw(l.kind)}<span>${esc(l.name)}</span></button>`).join('');
+  $('#srcnav').innerHTML = `<button type="button" data-solo="">${T.all}</button>` + LAYERS.map(l => `<button type="button" data-solo="${l.id}">${sw(l.kind)}<span>${esc(l.name)}</span></button>`).join('');
 }
 const rowsFor = l => l.events.length > 30 ? 4 : l.events.length > 12 ? 3 : 2;
 
@@ -218,7 +216,7 @@ function move(l){
     for (const e of b.list){ e.at = [x, h - 13]; e.on = on; }
     m.hidden = !on; if (!on) return;
     m.style.left = x.toFixed(1) + 'px';
-    const t = '+' + b.list.length; if (m.textContent !== t || m.dataset.row !== l.id){ m.textContent = t; m.dataset.row = l.id; m.title = 'Expand this row to show all of them'; m.setAttribute('aria-label', `${b.list.length} more in ${l.name}. Expand the row.`); }
+    const t = '+' + b.list.length; if (m.textContent !== t || m.dataset.row !== l.id){ m.textContent = t; m.dataset.row = l.id; m.title = T.moreTitle; m.setAttribute('aria-label', T.moreIn(b.list.length, l.name)); }
   });
 }
 function paint(){
@@ -240,15 +238,6 @@ function paint(){
   for (const l of LAYERS) if (!LANE[l.id].row.hidden) move(l);
   axis(); lines();
 }
-function fmtTick(y){
-  if (y === NOW) return 'Today';
-  if (y > 0) return y < 1000 ? 'AD ' + y : String(y);
-  const a = -y;
-  if (a >= 1e12) return (a / 1e12).toLocaleString('en') + ' trillion years ago';
-  if (a >= 1e9) return (a / 1e9).toLocaleString('en') + ' billion years ago';
-  if (a >= 1e6) return (a / 1e6).toLocaleString('en') + ' million years ago';
-  return (a >= 10000 ? a.toLocaleString('en') : a) + ' BC';
-}
 // dates on the axis, worked out for a stretch wider than the screen so that they glide along instead of changing
 let TICKS = null;
 function ticks(){
@@ -257,7 +246,7 @@ function ticks(){
   const out = [], a = S.u0 - d * 1.2, b = S.u1 + d * 1.2, y0 = yOf(a), y1 = yOf(b), pos = y => (uOf(y) - a) / d * W;
   const tryAdd = y => {
     if (y < y0 || y > y1 || y === 0 || (WARP && y > 9000)) return;
-    const x = pos(y), t = fmtTick(y), w = t.length * 7 + 18;
+    const x = pos(y), t = L10N.tick(y, NOW, LANG), w = t.length * (LANG === 'ru' ? 7.6 : 7) + 18;
     if (out.some(o => x < o.x + o.w && o.x < x + w)) return;
     out.push({x, w, y, t, u:uOf(y)});
   };
@@ -404,9 +393,9 @@ function reveal(e){
 function eras(){
   const l = only();
   $('#eras').innerHTML = ERAS.map((e, i) => {
-    if (l && i && !l.events.some(x => shown(x) && x.from <= e[2] && (x.to ?? x.from) >= e[1])) return '';
+    if (l && i && !l.events.some(x => shown(x) && x.from <= e[1] && (x.to ?? x.from) >= e[0])) return '';
     const [a, b] = eraRange(i), on = Math.abs(a - S.u0) < .02 && Math.abs(b - S.u1) < .02;
-    return `<button type="button" class="era" data-era="${i}" aria-pressed="${on}">${e[0]}</button>`;
+    return `<button type="button" class="era" data-era="${i}" aria-pressed="${on}">${T.era[i]}</button>`;
   }).join('');
 }
 // the full extent of one source, with room on the right for the last labels
@@ -416,27 +405,27 @@ function whole(l){
 }
 function eraRange(i){
   if (!i) return S.solo ? whole(only()) : [UMIN, UMAX];
-  let a = uOf(ERAS[i][1]), b = uOf(ERAS[i][2]); const d = b - a; a = Math.max(a - d * .03, UMIN); b = Math.min(b + d * .03, UMAX); return [a, b];
+  let a = uOf(ERAS[i][0]), b = uOf(ERAS[i][1]); const d = b - a; a = Math.max(a - d * .03, UMIN); b = Math.min(b + d * .03, UMAX); return [a, b];
 }
 function legend(){
   const one = only(); $('#legend').hidden = !!one && !one.events.some(e => e.est);
-  $('#legend').innerHTML = (one ? [] : Object.entries(KINDS)).map(([k, v]) => {
+  $('#legend').innerHTML = (one ? [] : KINDS).map(k => {
     const on = LAYERS.some(l => l.kind === k && visible(l));
-    return `<button type="button" class="kindbtn" data-kind="${k}" aria-pressed="${on}">${sw(k)}${v.name}</button>`;
-  }).join('') + `<button type="button" class="kindbtn" data-flag="est" aria-pressed="${S.est}"><span class="sw dashed"></span>Estimated date</button>` + (one ? '' : `<button type="button" class="kindbtn" data-flag="lines" aria-pressed="${S.lines}"><svg class="lsw" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1C1 8 19 4 19 11"/></svg>Lines between parallels</button>`);
+    return `<button type="button" class="kindbtn" data-kind="${k}" aria-pressed="${on}">${sw(k)}${T.kind[k][0]}</button>`;
+  }).join('') + `<button type="button" class="kindbtn" data-flag="est" aria-pressed="${S.est}"><span class="sw dashed"></span>${T.estDate}</button>` + (one ? '' : `<button type="button" class="kindbtn" data-flag="lines" aria-pressed="${S.lines}"><svg class="lsw" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1C1 8 19 4 19 11"/></svg>${T.lines}</button>`);
   const n = LAYERS.filter(visible).length;
-  $('#layersN').textContent = n === LAYERS.length ? '' : `${n} of ${LAYERS.length}`;
-  $('#layersPop').innerHTML = `<div class="acts"><button type="button" class="btn" data-all="1">Show all</button><button type="button" class="btn" data-all="0">Hide all</button></div>` +
-    LAYERS.map(l => `<div class="prow"><label><input type="checkbox" data-tog="${l.id}"${visible(l) ? ' checked' : ''}>${sw(l.kind)}<span>${esc(l.name)} <small>${l.events.filter(e => !e.est).length + (l.sequence || []).length}</small></span></label><button type="button" data-solo="${l.id}" aria-label="Open ${esc(l.name)} alone">Only this</button></div>`).join('');
+  $('#layersN').textContent = n === LAYERS.length ? '' : T.of(n, LAYERS.length);
+  $('#layersPop').innerHTML = `<div class="acts"><button type="button" class="btn" data-all="1">${T.showAll}</button><button type="button" class="btn" data-all="0">${T.hideAll}</button></div>` +
+    LAYERS.map(l => `<div class="prow"><label><input type="checkbox" data-tog="${l.id}"${visible(l) ? ' checked' : ''}>${sw(l.kind)}<span>${esc(l.name)} <small>${l.events.filter(e => !e.est).length + (l.sequence || []).length}</small></span></label><button type="button" data-solo="${l.id}" aria-label="${esc(T.open(l.name))}">${T.only}</button></div>`).join('');
 }
 function status(){
   const el = $('#status'), n = LAYERS.filter(visible).length;
-  const one = only(), all = one ? ' <button type="button" data-solo="">Show all sources</button>' : '';
-  if (!n){ el.innerHTML = 'All sources are hidden. <button type="button" data-all="1">Show all sources</button>'; return; }
+  const one = only(), all = one ? ` <button type="button" data-solo="">${T.showAllSources}</button>` : '';
+  if (!n){ el.innerHTML = `${T.hidden} <button type="button" data-all="1">${T.showAllSources}</button>`; return; }
   if (S.q){
     const m = EV.filter(e => shown(e) && matches(e)).length;
-    el.innerHTML = (m ? `${m} ${m === 1 ? 'event matches' : 'events match'} “${esc($('#q').value.trim())}”` : `No event matches “${esc($('#q').value.trim())}”`) + (one ? ` in ${esc(one.name)}.` : '') + ' <button type="button" data-clear="1">Clear search</button>' + all;
-  } else el.innerHTML = one ? `<b>${esc(one.name)}</b> alone, ${plural(one.events.filter(shown).length, 'event')}.${narrow.matches ? ' <button type="button" data-about="1">About this source</button>' : ''}${all}` : '';
+    el.innerHTML = `${T.found(m, esc($('#q').value.trim()), one && esc(one.name))} <button type="button" data-clear="1">${T.clear}</button>${all}`;
+  } else el.innerHTML = one ? `${T.alone(`<b>${esc(one.name)}</b>`, one.events.filter(shown).length)}${narrow.matches ? ` <button type="button" data-about="1">${T.about}</button>` : ''}${all}` : '';
 }
 function refresh(){ legend(); status(); draw(); if (S.view === 'list') list(); }
 
@@ -445,48 +434,48 @@ function list(){
   const es = EV.filter(e => shown(e) && matches(e)).sort((a, b) => a.from - b.from);
   let html = '', g = -1;
   for (const e of es){
-    let i = GROUPS.length - 1; while (i > 0 && e.from < GROUPS[i][0]) i--;
-    if (i !== g){ g = i; html += `<h3>${GROUPS[i][1]}</h3>`; }
+    let i = GROUPS.length - 1; while (i > 0 && e.from < GROUPS[i]) i--;
+    if (i !== g){ g = i; html += `<h3>${T.group[i]}</h3>`; }
     html += `<button type="button" class="item${e.id === S.event ? ' sel' : ''}" data-ev="${e.id}">${e.pic ? img(e, 120, '') : '<i></i>'}<span class="d">${esc(when(e))}</span><span class="t">${esc(e.title)}<small>${esc(e.ref)}</small></span><span class="s">${sw(e.layer.kind)}${esc(e.layer.name)}</span></button>`;
   }
-  $('#listv').innerHTML = html || '<p class="none">Nothing to list. Clear the search or show more sources.</p>';
+  $('#listv').innerHTML = html || `<p class="none">${T.nothing}</p>`;
 }
 
 /* ---------- panel ---------- */
-let TEXTS = []; const MORE = {}, long = id => `<p class="txt long" data-more="${id}">${esc(MORE[id] || '')}</p>`;
+const MORE = {}, long = id => `<p class="txt long" data-more="${id}">${esc(MORE[id] || '')}</p>`;
 const row = (e, cur) => `<li><button type="button" data-ev="${e.id}"${cur ? ' aria-current="true"' : ''}>${sw(e.layer.kind)}<b>${esc(e.title)}</b><span>${esc(when(e))}</span><span>${esc(e.layer.name)}, ${esc(e.ref)}</span></button></li>`;
-const basis = e => { const b = byId[e.est.basis]; return `<h3>How this date was estimated</h3><p class="muted">The source gives no date. ${esc(e.est.why)}</p><ul class="cmp">${row(b)}</ul>`; };
+const basis = e => { const b = byId[e.est.basis]; return `<h3>${T.how}</h3><p class="muted">${T.noDate} ${esc(e.est.why)}</p><ul class="cmp">${row(b)}</ul>`; };
 // what the other layers place closest to the same date
 const around = e => {
   const es = LAYERS.filter(l => l !== e.layer && (S.solo || visible(l))).map(l => l.events.filter(x => (S.est || !x.est) && x.b1 - x.b0 < .6).map(x => [x, x.b0 <= e.b1 && x.b1 >= e.b0 ? 0 : Math.min(Math.abs(x.b0 - e.b1), Math.abs(x.b1 - e.b0))]).sort((a, b) => a[1] - b[1])[0])
     .filter(x => x && x[1] < .12).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]).sort((a, b) => a.from - b.from);
-  return es.length ? `<h3>Around the same time</h3><ul class="cmp">${es.map(x => row(x)).join('')}</ul>` : '';
+  return es.length ? `<h3>${T.around}</h3><ul class="cmp">${es.map(x => row(x)).join('')}</ul>` : '';
 };
-const echoes = e => ECHO[e.id] ? `<h3>Echoed in a story without dates</h3><ul>${ECHO[e.id].map(([l, s, w]) => `<li>${esc(l.name)}, ${esc(s.ref)}: ${esc(s.title)}. <span class="muted">${esc(w)}</span></li>`).join('')}</ul>` : '';
+const echoes = e => ECHO[e.id] ? `<h3>${T.echoed}</h3><ul>${ECHO[e.id].map(([l, s, c]) => `<li>${esc(l.name)}, ${esc(s.ref)}: ${esc(s.title)}. <span class="muted">${esc(c.why)}</span></li>`).join('')}</ul>` : '';
 const inThread = k => EV.filter(e => (e.threads || []).includes(k) && (S.est || !e.est)).sort((a, b) => a.from - b.from);
 // one entry per other layer: the one closest in time
 const nearest = (k, e) => LAYERS.filter(l => l !== e.layer).map(l => l.events.filter(x => (x.threads || []).includes(k) && (S.est || !x.est)).sort((a, b) => Math.abs(a.b0 - e.b0) - Math.abs(b.b0 - e.b0))[0]).filter(Boolean).sort((a, b) => a.from - b.from);
-const bar = back => `<div class="bar">${!back ? '<span></span>' : S.solo ? (S.event ? '<button type="button" data-about="1">About this source</button>' : '<button type="button" data-solo="">Show all sources</button>') : '<button type="button" data-home="1">All threads</button>'}<button type="button" class="close" data-close="1">Close</button></div>`;
+const bar = back => `<div class="bar">${!back ? '<span></span>' : S.solo ? (S.event ? `<button type="button" data-about="1">${T.about}</button>` : `<button type="button" data-solo="">${T.showAllSources}</button>`) : `<button type="button" data-home="1">${T.threads}</button>`}<button type="button" class="close" data-close="1">${T.close}</button></div>`;
 function panel(open){
   const p = $('#panel'); let h;
   if (S.event){
     const e = byId[S.event], l = e.layer, i = l.events.indexOf(e), ts = (e.threads || []).map(k => THREADS.find(t => t.key === k));
     h = bar(true) + `<div class="src">${sw(l.kind)}<span>${esc(l.name)}</span></div><h2>${esc(e.title)}</h2><p class="when">${esc(when(e))}</p>${figure(e)}<p class="txt">${esc(e.text)}</p>${long(e.id)}${e.est ? basis(e) : ''}
-    <dl>${where(e)}<div><dt>Kind of source</dt><dd>${KINDS[l.kind].one}. ${KINDS[l.kind].note}</dd></div></dl>` + around(e) + echoes(e) +
-    ts.map(t => { let rs = nearest(t.key, e); const own = !rs.length; if (own) rs = inThread(t.key).filter(x => x !== e); return rs.length ? `<h3>${esc(t.title)}${own ? ': other entries' : ' in other layers'}</h3><ul class="cmp">${rs.map(x => row(x)).join('')}</ul>${`<p><button type="button" class="btn" data-thread="${t.key}">Follow this thread</button></p>`}` : ''; }).join('') +
-    `<div class="nav"><button type="button" data-ev="${l.events[i - 1]?.id || ''}"${i ? '' : ' disabled'}>Earlier in this layer</button><button type="button" data-ev="${l.events[i + 1]?.id || ''}"${l.events[i + 1] ? '' : ' disabled'}>Later</button></div>`;
+    <dl>${where(e)}<div><dt>${T.kindOf}</dt><dd>${T.kind[l.kind][1]}. ${T.kind[l.kind][2]}</dd></div></dl>` + around(e) + echoes(e) +
+    ts.map(t => { let rs = nearest(t.key, e); const own = !rs.length; if (own) rs = inThread(t.key).filter(x => x !== e); return rs.length ? `<h3>${esc(own ? T.other(t.title) : T.inOther(t.title))}</h3><ul class="cmp">${rs.map(x => row(x)).join('')}</ul>${`<p><button type="button" class="btn" data-thread="${t.key}">${T.followThis}</button></p>`}` : ''; }).join('') +
+    `<div class="nav"><button type="button" data-ev="${l.events[i - 1]?.id || ''}"${i ? '' : ' disabled'}>${T.earlier}</button><button type="button" data-ev="${l.events[i + 1]?.id || ''}"${l.events[i + 1] ? '' : ' disabled'}>${T.later}</button></div>`;
   } else if (S.solo){
     const l = only();
-    h = bar(true) + `<div class="src">${sw(l.kind)}<span>${KINDS[l.kind].one}</span></div><h2>${esc(l.name)}</h2><p class="when">${esc(l.written)}</p><p class="muted">${esc(l.by)}</p><p class="txt">${esc(l.about)}</p><p class="txt muted">${esc(l.limits)}</p>
-    <h3>Sources</h3><ul>${l.sources.map(s => `<li>${link(s[0], s[1] || BOOKS.find(b => s[0].includes(b[0]))?.[2])}</li>`).join('')}</ul>
-    <h3>Events</h3><ul class="cmp">${l.events.filter(shown).map(x => row(x)).join('')}</ul>`;
+    h = bar(true) + `<div class="src">${sw(l.kind)}<span>${T.kind[l.kind][1]}</span></div><h2>${esc(l.name)}</h2><p class="when">${esc(l.written)}</p><p class="muted">${esc(l.by)}</p><p class="txt">${esc(l.about)}</p><p class="txt muted">${esc(l.limits)}</p>
+    <h3>${T.sources}</h3>${sources(l)}
+    <h3>${T.events}</h3><ul class="cmp">${l.events.filter(shown).map(x => row(x)).join('')}</ul>`;
   } else if (S.thread){
     const t = THREADS.find(x => x.key === S.thread), es = inThread(t.key);
     const sq = LAYERS.flatMap(l => (l.sequence || []).filter(s => (s.threads || []).includes(t.key) && !(s.est && S.est)).map(s => [l, s]));
     h = bar(true) + `<h2>${esc(t.title)}</h2><p class="when">${esc(t.subtitle)}</p><p class="txt">${esc(t.note)}</p><ul class="cmp">${es.map(x => row(x)).join('')}</ul>` +
-      (sq.length ? `<h3>Told without a date</h3><ul>${sq.map(([l, s]) => `<li>${esc(s.title)}. <span class="muted">${esc(l.name)}, ${esc(s.ref)}</span></li>`).join('')}</ul>` : '');
+      (sq.length ? `<h3>${T.told}</h3><ul>${sq.map(([l, s]) => `<li>${esc(s.title)}. <span class="muted">${esc(l.name)}, ${esc(s.ref)}</span></li>`).join('')}</ul>` : '');
   } else {
-    h = `<div class="bar"><h2 style="margin:0">Follow one event</h2><button type="button" class="close" data-close="1">Close</button></div><p class="muted txt" style="margin-top:0">The same event returns in layer after layer with a new date and a new cause.</p><ul class="tidx">${THREADS.map(t => `<li><button type="button" data-thread="${t.key}"><b>${esc(t.title)}</b><span>${esc(t.subtitle)}</span></button></li>`).join('')}</ul>`;
+    h = `<div class="bar"><h2 style="margin:0">${T.follow}</h2><button type="button" class="close" data-close="1">${T.close}</button></div><p class="muted txt" style="margin-top:0">${T.followIntro}</p><ul class="tidx">${THREADS.map(t => `<li><button type="button" data-thread="${t.key}"><b>${esc(t.title)}</b><span>${esc(t.subtitle)}</span></button></li>`).join('')}</ul>`;
   }
   p.innerHTML = h; p.scrollTop = 0; p.classList.toggle('open', !!open);
 }
@@ -517,13 +506,9 @@ function setSolo(id, quiet){
   const was = S.solo, y0 = scrollY; if (!was) S.back = y0;
   S.solo = id; setThread(null); if (S.event && byId[S.event].layer.id !== id && id) S.event = null;
   setScale(only()); cancelAnimationFrame(tween); aim = null; version++;
-  $('#lanes').classList.toggle('solo', !!id); $('#srcnav').hidden = !id;
-  document.querySelectorAll('#srcnav button').forEach(b => b.dataset.solo === (id || '') ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-  document.querySelectorAll('#seqs > [data-l], #srcs > [data-l]').forEach(n => { n.hidden = !!id && n.dataset.l !== id; });
-  $('#undated').hidden = !!id && !only().sequence; $('#foldAll').hidden = !!id;
+  marks();
   // a source opened alone shows its story; afterwards the story is as it was
   for (const n of stories()){ if (n.dataset.l === was) n.open = n.was; if (n.dataset.l === id){ n.was = n.open; n.open = true; } }
-  $('#hint').textContent = id ? HINT.one : HINT.all;
   setView(...(id ? whole(only()) : [UMIN, UMAX])); legend(); status(); if (S.view === 'list') list();
   if (quiet) return;
   if (!id) S.event = null;
@@ -533,10 +518,12 @@ function setSolo(id, quiet){
     const cur = $(`#srcnav [data-solo="${id}"]`); if (S.view === 'timeline'){ if (document.activeElement !== document.body) cur.focus({preventScroll:true}); const n = $('#srcnav'); n.scrollLeft = cur.offsetLeft - 16; }
   } else { scrollTo({top:S.back || 0}); if (S.view === 'timeline') LANE[was].row.firstChild.focus({preventScroll:true}); }
 }
-const HINT = {
-  all:'Select a source name to open it alone. Drag to move. Pinch, or hold Ctrl or ⌘ and scroll, to zoom. The scale is compressed: each step to the left covers far more time than the one before it. Thin lines join parallel events. Select an event to see its own. A number such as +5 counts events that did not fit: select it to expand the row.',
-  one:'Drag to move. Pinch, or hold Ctrl or ⌘ and scroll, to zoom. The scale is stretched where this source has many events, so equal distances are not equal spans of time. Select an event for its text, its page and its parallels in other sources.'
-};
+function marks(){
+  const id = S.solo; $('#lanes').classList.toggle('solo', !!id); $('#srcnav').hidden = !id; $('#hint').textContent = id ? T.hintOne : T.hintAll;
+  document.querySelectorAll('#srcnav button').forEach(b => b.dataset.solo === (id || '') ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  document.querySelectorAll('#seqs > [data-l], #srcs > [data-l]').forEach(n => { n.hidden = !!id && n.dataset.l !== id; });
+  $('#undated').hidden = !!id && !only().sequence; $('#foldAll').hidden = !!id; $('#sources').hidden = false;
+}
 function setThread(k){ S.thread = k || null; $('#threadSel').value = k || ''; }
 function follow(k){
   if (S.solo) setSolo(null, true);
@@ -553,16 +540,18 @@ function setMode(v){
 }
 
 /* ---------- lower sections ---------- */
-const compare = s => s.compare ? `<div class="like"><span>Compare with</span>${s.compare.map(c => `<p><button type="button" data-ev="${c.id}">${esc(byId[c.id].title)}</button>${esc(byId[c.id].when)}. ${esc(c.why)}</p>`).join('')}</div>` : '';
+const compare = s => s.compare ? `<div class="like"><span>${T.compare}</span>${s.compare.map(c => `<p><button type="button" data-ev="${c.id}">${esc(byId[c.id].title)}</button>${esc(byId[c.id].when)}. ${esc(c.why)}</p>`).join('')}</div>` : '';
 function lower(){
-  $('#seqs').innerHTML = LAYERS.filter(l => l.sequence).map(l => `<details class="seq" data-l="${l.id}"><summary><svg class="tw" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>${sw(l.kind)}<h3>${esc(l.name)}</h3><span>${l.sequence.length} steps</span></summary><p>${esc(l.sequenceNote)}</p><ol class="steps">${l.sequence.map(s => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><details class="fuller"><summary>More</summary>${long(s.id)}</details><p class="ref">${s.films ? 'Films: ' + films(s, ', ') : link(s.ref, s.url)}</p>${s.est ? `<p class="estd"><button type="button" data-ev="${s.id}">Estimated: ${esc(s.est.when.replace(/^About/, 'about'))}</button></p>` : ''}${compare(s)}</li>`).join('')}</ol></details>`).join('');
-  $('#srcs').innerHTML = LAYERS.map(l => `<article data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.about)}</p><p class="muted">${esc(l.limits)}</p><ul>${l.sources.map(s => `<li>${link(s[0], s[1] || BOOKS.find(b => s[0].includes(b[0]))?.[2])}</li>`).join('')}</ul></article>`).join('');
-  $('#undated').hidden = $('#sources').hidden = false;
+  const kept = Object.fromEntries(stories().map(n => [n.dataset.l, [n.open, n.was]]));
+  $('#seqs').innerHTML = LAYERS.filter(l => l.sequence).map(l => `<details class="seq" data-l="${l.id}"><summary><svg class="tw" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>${sw(l.kind)}<h3>${esc(l.name)}</h3><span>${T.steps(l.sequence.length)}</span></summary><p>${esc(l.sequenceNote)}</p><ol class="steps">${l.sequence.map(s => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><details class="fuller"><summary>${T.more}</summary>${long(s.id)}</details><p class="ref">${s.films ? T.films + ': ' + films(s, ', ') : link(s.ref, s.url)}</p>${s.est ? `<p class="estd"><button type="button" data-ev="${s.id}">${esc(T.estLong(L10N.lower(s.est.when, LANG)))}</button></p>` : ''}${compare(s)}</li>`).join('')}</ol></details>`).join('');
+  $('#srcs').innerHTML = LAYERS.map(l => `<article data-l="${l.id}"><h3>${sw(l.kind)}${esc(l.name)}</h3><p>${esc(l.about)}</p><p class="muted">${esc(l.limits)}</p>${sources(l)}</article>`).join('');
+  for (const n of stories()) if (kept[n.dataset.l]) [n.open, n.was] = kept[n.dataset.l];
+  foldLabel(); marks();
 }
 
 // each story folds on its own, and one button does all of them
 const stories = () => [...document.querySelectorAll('#seqs > details')];
-const foldLabel = () => { $('#foldAll').textContent = stories().every(n => n.open) ? 'Fold all' : 'Expand all'; };
+const foldLabel = () => { $('#foldAll').textContent = stories().every(n => n.open) ? T.foldAll : T.expandAll; };
 document.addEventListener('toggle', foldLabel, true);
 
 /* ---------- input ---------- */
@@ -572,7 +561,7 @@ document.addEventListener('click', ev => {
   // a long story folds from its fixed heading: keep that heading where it is
   if (h && h.parentNode.open){ const y = h.getBoundingClientRect().top; requestAnimationFrame(() => scrollBy(0, h.getBoundingClientRect().top - y)); }
   const f = ev.target.closest('[data-film]');
-  if (f){ ev.preventDefault(); f.parentNode.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.film}?autoplay=1" title="Film" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`; return; }
+  if (f){ ev.preventDefault(); f.parentNode.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.film}?autoplay=1" title="${T.film}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`; return; }
   const b = ev.target.closest('button'); const pop = $('#layersPop');
   if (!ev.target.closest('.pop') && !pop.hidden){ pop.hidden = true; $('#layersBtn').setAttribute('aria-expanded', 'false'); }
   if (!b) return;
@@ -583,6 +572,7 @@ document.addEventListener('click', ev => {
   else if (d.solo !== undefined){ if (b.closest('#layersPop')){ pop.hidden = true; $('#layersBtn').setAttribute('aria-expanded', 'false'); } setSolo(d.solo); }
   else if (d.about){ S.event = null; panel(true); hash(); draw(); }
   else if (d.thread) follow(d.thread);
+  else if (d.lang) setLang(d.lang);
   else if (d.home) home();
   else if (d.close){ S.event = null; panel(false); hash(); draw(); }
   else if (d.era !== undefined) setView(...eraRange(+d.era), true);
@@ -615,7 +605,7 @@ document.addEventListener('keydown', ev => {
 });
 function bind(){
   let t; $('#q').addEventListener('input', ev => { clearTimeout(t); t = setTimeout(() => {
-    S.q = ev.target.value.trim().toLowerCase(); if (S.q && S.thread) setThread(null); S.event = null; refresh();
+    S.q = norm(ev.target.value.trim()); if (S.q && S.thread) setThread(null); S.event = null; refresh();
     const m = S.q ? EV.filter(e => shown(e) && matches(e)) : []; if (m.length && S.view === 'timeline') fit(m);
   }, 180); });
   $('#axplot').addEventListener('keydown', ev => {
@@ -660,7 +650,6 @@ function bind(){
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   }
   new ResizeObserver(() => draw()).observe($('#axplot'));
-  document.fonts?.ready.then(() => { measure(); draw(); });
   narrow.addEventListener('change', () => { panel(false); draw(); });
   addEventListener('hashchange', fromHash);
 }
@@ -672,36 +661,84 @@ function fromHash(){
   if (byId[h]) pick(h); else if (t) follow(t.key);
 }
 
+/* ---------- languages ---------- */
+let IX, PIC = {}, want = 'en', LONG = null; const TR = {}; // the translations loaded so far
+const grab = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p + ': ' + r.status); return r; };
+const get = async p => (await grab(p)).json();
+const load = async l => { if (l !== 'en' && !TR[l]) TR[l] = new Map((await Promise.all(IX.lang.map(f => grab(`lang/${l}/${f}.txt`).then(r => r.text())))).flatMap(t => [...L10N.parse(L10N.nb(t))])); };
+// the longer descriptions in English come last, so the timeline does not wait for them
+const longer = () => LONG ??= (LONG = {}, Promise.all(IX.texts.map(f => fetch(`text/${f}.txt`).then(r => r.ok ? r.text() : '').then(t => {
+  for (const m of t.matchAll(/^# (\S+)\n([^#]*)/gm)){ LONG[m[1]] = m[2].trim(); if (!TR[LANG]?.has(m[1])) MORE[m[1]] = LONG[m[1]]; }
+  for (const p of document.querySelectorAll('[data-more]')) p.textContent = MORE[p.dataset.more] || '';
+}).catch(() => {}))), LONG);
+// put every text of the data into one language. The English original stays in .en; a text without a translation stays English.
+function translate(){
+  const tr = TR[LANG] || new Map(), keep = (o, ...ks) => o.en ??= Object.fromEntries(ks.map(k => [k, o[k]]));
+  for (const l of LAYERS){
+    const v = tr.get('layer.' + l.id) || [], ks = ['name', 'written', 'by', 'about', 'limits'], o = keep(l, ...ks, 'sequenceNote'), plus = v.filter(x => x.startsWith('+ '));
+    o.sources ??= l.sources.map(s => s[0]);
+    ks.forEach((k, i) => { l[k] = v[i] || o[k]; }); l.sources.forEach((s, i) => { s[0] = plus[i]?.slice(2) || o.sources[i]; });
+    if (o.sequenceNote) l.sequenceNote = v[5 + plus.length] || o.sequenceNote;
+  }
+  for (const t of THREADS){ const v = tr.get('thread.' + t.key) || [], ks = ['title', 'subtitle', 'note'], o = keep(t, ...ks); ks.forEach((k, i) => { t[k] = v[i] || o[k]; }); }
+  for (const k in PIC) PIC[k].cap = PIC[k][1];
+  for (const x of tr.get('pics') || []){ const i = x.indexOf(' | '), p = PIC[x.slice(0, i)]; if (p) p.cap = x.slice(i + 3); }
+  for (const l of LAYERS) for (const e of new Set([...l.events, ...(l.sequence || [])])){
+    const v = tr.get(e.id) || [], o = keep(e, 'title', 'text', 'ref', 'when'), why = v.filter(x => x.startsWith('= '));
+    e.title = v[0] || o.title; e.text = v[1] || o.text; MORE[e.id] = v[2] || LONG?.[e.id] || ''; e.ref = L10N.ref(o.ref, LANG); e.when = L10N.when(o.when, LANG);
+    if (e.est){ const n = keep(e.est, 'when', 'why'); e.est.when = L10N.when(n.when, LANG); e.est.why = v.find(x => x.startsWith('~ '))?.slice(2) || n.why; }
+    (e.compare || []).forEach((c, i) => { const n = keep(c, 'why'); c.why = why[i]?.slice(2) || n.why; });
+    e.hay = norm([e.title, o.title, e.when, e.text, e.ref, o.ref, l.name, l.en.name, ...(e.films || []).map(f => f[0])].join(' '));
+  }
+  if (LANG === 'en') longer();
+}
+// the fixed words of the page: data-t holds the key of a text, data-a those of attributes
+function words(){
+  document.documentElement.lang = LANG; document.title = T.title;
+  for (const n of document.querySelectorAll('[data-t]')) n.textContent = T[n.dataset.t];
+  for (const n of document.querySelectorAll('[data-a]')) for (const x of n.dataset.a.split(' ')){ const [a, k] = x.split(':'); n.setAttribute(a, T[k]); }
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === LANG);
+  if (!EV.length) return;
+  $('#counts').textContent = T.counts(EV.filter(e => !e.est).length + LAYERS.reduce((n, l) => n + (l.sequence || []).length, 0), LAYERS.length);
+  $('#threadSel').innerHTML = `<option value="">${T.follow}</option>` + THREADS.map(t => `<option value="${t.key}">${esc(t.title)}</option>`).join(''); $('#threadSel').value = S.thread || '';
+}
+const speak = l => { LANG = l; T = L10N.UI[l]; };
+const fonts = () => { if (document.fonts) (LANG === 'ru' ? document.fonts.load('13px "Roboto Flex"', 'Жя') : document.fonts.ready).then(() => { measure(); draw(); }).catch(() => {}); };
+function build(){ translate(); words(); measure(); buildLanes(); lower(); eras(); legend(); status(); TICKS = null; draw(); fonts(); }
+async function setLang(l){
+  want = l; if (l === LANG) return;
+  try { await load(l); } catch { if (want === l) $('#status').textContent = T.noLang(L10N.LANGS[l]); return; }
+  if (want !== l) return;
+  speak(l); build(); panel($('#panel').classList.contains('open')); if (S.view === 'list') list();
+  try { localStorage.setItem('lang', l); } catch {}
+  try { const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); } catch {}
+}
+// ?lang= in the address, then the last choice, then the language of the browser
+function firstLang(){
+  let saved = ''; try { saved = localStorage.getItem('lang'); } catch {}
+  return [new URLSearchParams(location.search).get('lang'), saved, ...(navigator.languages || [])].map(x => String(x || '').slice(0, 2).toLowerCase()).find(x => x in L10N.LANGS) || 'en';
+}
+
 /* ---------- start ---------- */
-const get = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); };
 (async () => {
+  speak(want = firstLang()); if (LANG !== 'en') $('#counts').textContent = '…'; words();
   try {
-    const ix = await get('data/index.json');
-    THREADS = ix.threads; TEXTS = ix.texts || [];
-    const [pics, links, ...ls] = await Promise.all(['images', 'links', ...ix.layers].map(id => get(`data/${id}.json`)));
-    LAYERS = ls; READ = links.read; BOOKS = links.books;
+    IX = await get('data/index.json'); THREADS = IX.threads;
+    const [pics, links, , ...ls] = await Promise.all([get('data/images.json'), get('data/links.json'), load(LANG).catch(() => speak(want = 'en')), ...IX.layers.map(id => get(`data/${id}.json`))]);
+    LAYERS = ls; READ = links.read; BOOKS = links.books; PIC = pics;
     for (const [key, p] of Object.entries(pics)) for (const id of p[4]) PICS[id] = Object.assign(p, {key});
   } catch (err){
-    $('#stage').innerHTML = `<p class="fail">The data files could not be loaded (${esc(err.message)}). Reload the page. If you opened index.html straight from a folder, start a local web server first, as the README describes.</p>`;
+    $('#stage').innerHTML = `<p class="fail">${T.fail(esc(err.message))}</p>`;
     return;
   }
   for (const l of LAYERS){
     for (const s of l.sequence || []) if (s.est) l.events.push({...s, ...s.est, est:s.est, weight:1});
     for (const e of l.events){
-      e.layer = l; e.pic = PICS[e.id]; e.weight ??= 2; e.u0 = e.b0 = baseU(e.from); e.u1 = e.b1 = baseU(e.to ?? e.from);
-      e.hay = [e.title, e.when, e.text, e.ref, l.name, ...(e.films || []).map(f => f[0])].join(' ').toLowerCase(); byId[e.id] = e; EV.push(e);
+      e.layer = l; e.pic = PICS[e.id]; e.weight ??= 2; e.u0 = e.b0 = baseU(e.from); e.u1 = e.b1 = baseU(e.to ?? e.from); byId[e.id] = e; EV.push(e);
     }
     l.events.sort((a, b) => a.from - b.from);
   }
-  for (const l of LAYERS) for (const s of l.sequence || []) for (const c of s.compare || []) (ECHO[c.id] ??= []).push([l, s, c.why]);
-  const steps = LAYERS.reduce((n, l) => n + (l.sequence || []).length, 0);
-  $('#counts').textContent = `${EV.filter(e => !e.est).length + steps} entries from ${LAYERS.length} accounts`;
-  $('#threadSel').insertAdjacentHTML('beforeend', THREADS.map(t => `<option value="${t.key}">${esc(t.title)}</option>`).join(''));
+  for (const l of LAYERS) for (const s of l.sequence || []) for (const c of s.compare || []) (ECHO[c.id] ??= []).push([l, s, c]);
   S.u0 = UMIN; S.u1 = UMAX;
-  measure(); buildLanes(); eras(); legend(); panel(false); lower(); bind(); draw(); fromHash();
-  // The longer descriptions come last, so the timeline does not wait for them.
-  for (const f of TEXTS) fetch(`text/${f}.txt`).then(r => r.ok ? r.text() : '').then(t => {
-    for (const m of t.matchAll(/^# (\S+)\n([^#]*)/gm)) MORE[m[1]] = m[2].trim();
-    for (const p of document.querySelectorAll('[data-more]')) p.textContent = MORE[p.dataset.more] || '';
-  }).catch(() => {});
+  build(); panel(false); bind(); fromHash();
 })();

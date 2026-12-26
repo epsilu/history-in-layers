@@ -157,5 +157,15 @@
   "claims",
   "deane",
   "pyatibrat"
+ ],
+ "lang": [
+  "site",
+  "ancient",
+  "modern",
+  "deane-1",
+  "deane-2",
+  "pyatibrat-1",
+  "pyatibrat-2",
+  "atman"
  ]
 }

@@ -13,6 +13,12 @@ An entry records what a source says. It is not a statement that the event happen
 
 All summaries are written in our own words. No text or images are copied from the books, films or readings.
 
+## Languages
+
+The page is in English, Russian and Spanish, 541 entries in each. The buttons at the top change the language. The page remembers the choice, and a link can carry it: `?lang=ru`, `?lang=es` or `?lang=en`. Without a choice the page follows the language of the browser.
+
+English is the original. The translations of all entries, stories, source descriptions and picture captions are in `lang/ru` and `lang/es`. `lang.js` holds the words of the page itself and turns dates and page references into both languages by rule. Titles of books, papers and films stay in the original language, and most linked pages are in English.
+
 ## Pictures and links
 
 155 pictures illustrate 387 of the 541 entries. They show a real place, object, map or artwork that the entry names or that is close to it. They are not evidence that the event happened. All come from Wikimedia Commons, are in the public domain or under a free licence, and carry their author, licence and a link to the file page. Entries about treaties, energies or beings that nobody can photograph have no picture.
@@ -47,12 +53,15 @@ To put it online with GitHub Pages, go to Settings, Pages, choose "Deploy from a
 index.html        page structure
 style.css         layout, light and dark colours
 app.js            drawing, zoom, search, threads, details
-data/index.json   order of the layers, and the threads that link them
+lang.js           words of the page in three languages, rules for dates and references
+data/index.json   order of the layers, the threads that link them, the text and language files
 data/<layer>.json one file per source
 data/images.json  pictures: file on Wikimedia Commons, caption, author, licence, entries
 data/links.json   pages to read on, for entries whose own source is a printed book
 text/*.txt        longer descriptions: a line "# id", then the text
-check.mjs         checks the data files: node check.mjs
+lang/ru, lang/es  translations: a line "# id", then the lines described below
+lang/source.json  remembers which English text each translation was made from
+check.mjs         checks the data files and the translations: node check.mjs
 ```
 
 ## Add an event
@@ -76,6 +85,21 @@ Add an object to `events` in the layer's file:
 
 Then add a longer description in one of the files in `text/`: a line with `# cayce-10` and the text below it, without the # sign inside the text.
 
+Then translate it. **A new or changed entry is not complete until it is in Russian and in Spanish.** Add a part with the same id to a file in `lang/ru` and to one in `lang/es`:
+
+```
+# cayce-10
+Title
+The text of one to three sentences, on one line
+The longer description, on one line
+~ why the date was estimated (only if the entry has "est")
+= why it is compared (one line for each item in "compare", in the same order)
+```
+
+Source descriptions, threads and picture captions are in `site.txt`, under `# layer.<id>`, `# thread.<key>` and `# pics`.
+
+Then run `node check.mjs --stamp`. It refuses an entry that has no translation, that has other numbers than the English text, or whose English text changed while a translation did not. If a date or a reference uses new words, it says which list in `lang.js` needs them. `node check.mjs` alone finds the same problems without storing anything.
+
 - `from` and `to` are calendar years. Negative means BC. For "years ago", subtract from 2000. Leave out `to` for a single date.
 - `when` is the date as the source gives it.
 - `threads` uses the `key` values in `data/index.json`.
@@ -88,7 +112,7 @@ If a source gives an order but no dates, put its steps in `sequence` instead of 
 
 ## Add a layer
 
-Copy an existing file in `data/`, change its `id`, set `kind` to `evidence`, `tradition`, `claim` or `unconfirmed`, and add the id to `layers` in `data/index.json`. Run `node check.mjs` before you commit.
+Copy an existing file in `data/`, change its `id`, set `kind` to `evidence`, `tradition`, `claim` or `unconfirmed`, add the id to `layers` in `data/index.json`, and add its description to `lang/ru/site.txt` and `lang/es/site.txt`. Run `node check.mjs --stamp` before you commit.
 
 ## Known limits
 
