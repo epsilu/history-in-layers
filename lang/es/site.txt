@@ -1,0 +1,397 @@
+# layer.record
+Arqueología y ciencia
+Consenso actual
+Trabajos revisados por pares e historias de referencia
+La base de comparación. Las fechas vienen de pruebas materiales: datación radiométrica, anillos de árboles, estratigrafía y documentos escritos en la época.
+Las fechas de Oriente Próximo siguen la cronología media. Antes de 2350 a. C. pueden desviarse decenios o más.
++ Planck Collaboration, Planck 2018 results VI (2020)
++ Hublin y otros, New fossils from Jebel Irhoud, Nature 546 (2017)
++ Lista del Patrimonio Mundial de la UNESCO: Göbekli Tepe
++ Smithsonian Magazine: los papiros de Wadi al-Jarf
++ Van De Mieroop, A History of the Ancient Near East
+# layer.precession
+Precesión de los equinoccios
+Medida desde hacia 130 a. C.
+Astronomía
+El eje de la Tierra gira despacio como una peonza, una vez en unos 25 772 años. Este ciclo real está detrás de la mayoría de los ciclos de “26 000 años” de las otras capas.
+Las dos barras de ciclo se calculan hacia atrás desde 2000 d. C. con la velocidad actual. El punto de partida es arbitrario: no pasa nada cuando termina un ciclo.
++ Capitaine y otros, Expressions for IAU 2000 precession quantities (2003)
+# layer.sumer
+Textos sumerios y acadios
+Hacia 2700 a 1100 a. C.
+Reyes, escribas y escuelas de Mesopotamia
+Lo que dicen las propias tablillas de arcilla. Las inscripciones reales son de su época, pero parciales. Los mitos y las listas de reyes son en su mayoría copias escolares posteriores.
+Cada texto está en la fecha en que se escribió, no en la de los sucesos que describe. El pasado mítico figura en las historias sin fechas.
++ Corpus electrónico de literatura sumeria, Oxford
++ La Lista de Reyes sumeria, traducción
++ Jacobsen, The Sumerian King List (1939)
++ Frayne y Edzard, Royal Inscriptions of Mesopotamia, períodos tempranos
+La Lista de Reyes y los poemas de la creación describen un pasado anterior a cualquier fecha comprobable. Las estimaciones toman la fecha del hallazgo más cercano.
+# layer.texts
+Otros textos antiguos
+Hacia 1800 a. C. a 400 d. C.
+Autores babilonios, egipcios, hebreos, griegos, indios y gnósticos
+Textos más antiguos que prestan nombres y escenas a las capas modernas, sobre todo a los Archivos de Atman.
+Cada texto está en la fecha aproximada en que se escribió o se copió por primera vez. Varios son en parte más antiguos, y la mayoría de las fechas son estimaciones de estudiosos.
++ Epopeya de Gilgamesh, resumen
++ UCL Digital Egypt: Libro de los Muertos, capítulo 125
++ Libro de Enoc, resumen
++ Norea, resumen
+# layer.plato
+Platón
+Hacia 370 a 360 a. C.
+Platón de Atenas
+La única fuente antigua sobre la Atlántida. Todo relato posterior de la isla se remonta a dos de sus diálogos.
+Platón presenta la historia como verdadera dentro de un diálogo. La mayoría de los clasicistas la lee como una parábola sobre Atenas.
++ Platón, Timeo 25, Perseus Digital Library
++ Platón, Critias, traducción inglesa de Benjamin Jowett
+# layer.hopi
+Tradición hopi
+Oral, impresa en 1963
+Contada por ancianos hopi y escrita por Frank Waters y Oswald White Bear Fredericks
+Relatos de surgimiento en los que este es el cuarto mundo, después de tres que acabaron destruidos.
+Los clanes cuentan la historia de formas distintas, y algunos hopi y estudiosos discuten la versión de Waters. La tradición no da fechas, así que los autores posteriores que fechan los mundos añaden las suyas.
++ Waters, Book of the Hopi (1963)
++ Resumen del diluvio del tercer mundo
+Los mundos se siguen en orden, sin fechas. Las estimaciones son nuestras y no forman parte de la tradición.
+# layer.theosophy
+Teosofía
+1888
+Helena Blavatsky y sus sucesores
+La doctrina secreta convirtió Lemuria y la Atlántida en hogares de sucesivas “razas raíz”. Es la fuente de esa idea en todas las capas posteriores.
+El esquema clasifica a los pueblos por “raza”. Esa jerarquía no tiene base en la biología y alimentó después ideologías racistas. Las fechas varían entre los autores teosóficos.
++ Blavatsky, The Secret Doctrine, vol. 2 (1888)
++ Arther, Occult Chronology, las razas humanas
++ Raza raíz, resumen
+# layer.cayce
+Edgar Cayce
+1923 a 1944
+Lecturas en trance de Edgar Cayce, Virginia Beach
+Miles de lecturas dadas en trance. Fijaron 10 500 a. C. como fecha de Guiza y dieron a la Atlántida una “Ley del Uno”.
+Las fechas de las tres destrucciones siguen el resumen que hizo Joscelyn Godwin de muchas lecturas distintas.
++ A.R.E. de Edgar Cayce: la Gran Pirámide, 10 490 a 10 390 a. C.
++ Godwin, Atlantis and the Cycles of Time
+# layer.doreal
+Tablas Esmeralda de Thoth
+Década de 1930 a principios de la de 1950
+Maurice Doreal
+Un texto moderno presentado como tablillas de Thoth, un rey sacerdote atlante. La fuente de los “Salones de Amenti” de Deane. No es la Tabla Esmeralda medieval de Hermes.
+Las fuentes no coinciden sobre cuándo apareció: unas dicen que hacia 1930, otras que en la década de 1940 o a principios de la de 1950. Nadie más ha visto las tablillas.
++ Prefacio de Doreal a las Tablas Esmeralda
++ Tablas Esmeralda de Thoth el Atlante, resumen
+# layer.sitchin
+Zecharia Sitchin
+1976 a 2010
+Zecharia Sitchin, Crónicas de la Tierra
+Lee a los dioses sumerios como astronautas de un planeta Nibiru. Aquí empieza la idea moderna de los anunnaki como raza visitante.
+Los especialistas en sumerio rechazan sus traducciones. Todas las entradas de aquí vienen de su propia cronología publicada.
++ Crónicas de la Tierra: cronología
++ Sitchin, The Wars of Gods and Men (1985)
++ Zecharia Sitchin, resumen
+# layer.ra
+El Material Ra
+1981 a 1984
+L/L Research: Don Elkins, Carla Rueckert, Jim McCarty
+Sesiones canalizadas con un ser llamado Ra. Une el ciclo de 25 000 años a una “cosecha” de almas, la idea central de los Archivos de Atman.
+Los números de las referencias son sesión y pregunta. Los compiladores señalan que algunas fechas de Ra se contradicen.
++ Cronología de sucesos en La Ley del Uno
++ Sesión 21
+# layer.ufo
+Literatura ovni
+1952 a 1992
+Contactados, investigadores y autores de teorías de la conspiración
+Nombres y episodios de la literatura ovni estadounidense y suiza que reaparecen, casi sin cambios, en Deane.
+Las entradas marcadas “según se cuenta” están en la fecha que se da para el suceso. Las demás son fechas de publicación.
++ Experimento Filadelfia, resumen
++ Nichols y Moon, The Montauk Project (1992)
++ Archivo del FBI: Majestic 12
++ Ashtar, cronología
+# layer.gaia
+Gaia
+2011 hasta hoy
+Gaia, Inc., un servicio de vídeo por suscripción de Colorado, y los presentadores de sus programas
+Gaia (gaia.com) ofrece cientos de horas sobre estas ideas. Sus programas reúnen muchas afirmaciones más antiguas de este mapa, sobre todo de Sitchin, Cayce, Doreal y el Material Ra, y añaden otras nuevas de presentadores como Corey Goode y Matías De Stefano.
+Leído en páginas públicas de los programas, resúmenes de episodios y artículos de la propia Gaia. Los episodios requieren suscripción y no se vieron. Muchos resúmenes hacen una pregunta y no afirman un hecho, y los presentadores no coinciden entre sí. Las fechas de Corey Goode vienen de un informe sobre sus episodios. No se ha publicado ninguna prueba de su historia. “Hace … años” se cuenta desde 2000 d. C.
++ Gaia, Ancient Civilizations, resúmenes de episodios, temporadas 1 a 8
++ Cosmic Disclosure, resúmenes de episodios, 2015 a 2021
++ Initiation con Matías De Stefano, resúmenes de episodios, 2019 a 2021
++ Informe sobre los episodios de Corey Goode de la Antártida, julio de 2017
++ Gaia, The History of Lemuria, 2025
++ Gaia, The Epic Showdown Between Atlantis and Lemuria, 2025
++ Gaia, The History of the Anunnaki, 2025
++ Historia de la empresa: Gaia, Inc.
+Estos episodios no dan ningún año. Donde otra fuente fecha un suceso parecido, o el episodio nombra una era zodiacal, el paso se pone también en la línea del tiempo como estimación.
+# layer.deane
+Ashayana Deane
+1999 a 2013
+Ashayana Deane, publicada primero como Anna Hayes
+Los libros Voyagers, manuales y charlas, presentados como mensajes de una “Alianza Guardiana” y traducciones de discos de 246 000 a. C. La cronología más detallada de todas las capas.
+Los discos nunca se han mostrado. Los libros afirman también que linajes ocultos gobiernan el mundo. Esa idea no tiene ninguna prueba y sí una larga historia de uso contra pueblos reales, así que aquí se omite. También se omiten las afirmaciones de que grupos ocultos causaron las guerras mundiales, los bombardeos atómicos, el 11 de septiembre de 2001, epidemias y terremotos y huracanes concretos. “Hace … años” se cuenta desde 2000 d. C.
++ Deane, Voyagers I (2001): The Sleeping Abductees, 2.ª ed., buscado en la transcripción automática de un audiolibro
++ Deane, Voyagers II: The Secrets of Amenti, 2.ª ed. (2002), buscadas las fechas en todo el libro
++ Deane, manual APIN Systems, Sarasota (2011)
++ Deane, manual Masters Templar Stewardship Initiative (2001), 294 páginas escaneadas leídas con reconocimiento de texto
++ Deane, manual Dance For (2002) y manual Dance for Life (2002), dos archivos del mismo curso
++ Deane, manual Kathara Level 1 (impresión de 2002) y manual Sliders-2 (2008)
++ Diapositivas de talleres: Preparation for Ascension (1999) y Ascension Mechanics (2009 a 2010), leídas con reconocimiento de texto
++ Deane, Angelic Realities (2001)
++ Deane, The Real Christmas Story (2001)
++ Deane, manuales Doorways Through Time (2009), Sliders-4 (2009), Ascension Mechanics (2009) y Kathara Level 4 (2005)
++ Popovich, Keylontic Dictionary (2009), índice de los términos de Deane hecho por una alumna
++ MCEO Master Study Sequence, guía de los talleres
++ Project Camelot, entrevista con Ashayana Deane, transcripción, mayo de 2010
+# layer.pyatibrat
+Vladimir Pyatibrat
+Hacia 2000 a 2010
+Vladimir Pyatibrat, Gelendzhik, Rusia
+“El Libro Profundo” (Glubinnaya kniga) es una obra rusa que salió en internet en 2003. Une relatos del Cáucaso, rusos, nórdicos, indios y bíblicos en una sola historia: la Luna es una nave, su tripulación se divide en una guerra y la Atlántida está alrededor del mar Negro. Las cuatro partes se cuentan aquí con palabras nuevas, junto con una entrevista, sus mensajes en foros y dos libros guardados en la misma carpeta.
+Da un orden pero pocas fechas. El libro repite viejas mentiras sobre los judíos, entre ellas el libelo de sangre, y habla bien del ascenso de Hitler. También hace afirmaciones hostiles sobre las mujeres y otros grupos reales y los culpa de guerras y enfermedades. Todo eso es falso y se omite. También se omiten sus consejos sobre comida y salud. Su villano lleva nombres del Dios bíblico. Los resúmenes lo llaman Yago, uno de los nombres que usa el libro.
++ El Libro Profundo, edición abreviada en internet en cuatro partes, 30 de agosto y 1 de septiembre de 2003 (en ruso)
++ “Cuando la gente y los animales hablaban una misma lengua”, entrevista con V. Nikolishin, Gelendzhik, 20 de agosto de 2004 (en ruso)
++ Foro Stezya, 2005 a 2007, y foro Lozhki, 2007 a 2008, archivos guardados con el libro (en ruso)
++ Cartas, su última respuesta de 2010 y un artículo sobre los dólmenes, guardados con el libro (en ruso)
++ V. A. Rybnikov, La Atlántida del mar Negro, Amrita, Moscú 2013 (en ruso), guardado con el libro
++ Perminov, atlas histórico de 17 millones a. C. a 1600 d. C., PDF de 2014 (en ruso), guardado con el libro
+Cuarenta y nueve pasos en el orden del libro. Las páginas se cuentan desde el comienzo de cada una de sus cuatro partes. Una fecha estimada viene de sus propias fechas anteriores y posteriores a un paso, o de otra fuente que fecha un suceso parecido.
+# layer.atman
+Los Archivos de Atman
+2026
+Películas de “Sieb Fothers”
+Una serie de películas. Su autor dice que se convirtió a partir de 613 archivos que un programa de criptominería guardó en 2018. Esta afirmación no se ha confirmado. Marca los vídeos como generados con IA. Tienen ecos de muchas de las capas más antiguas: Casas con nombres sumerios cultivan mundos humanos por una sustancia del alma.
+Las películas dan un orden pero no fechas. Un suceso de la historia está en la escala solo donde otra fuente fecha uno parecido, y esa fecha es una estimación. Toda la historia está en “Historias sin fechas”. Las películas sin voz se describen a partir de fotogramas, así que puede haber detalles mal leídos.
++ atmanfiles.com
++ YouTube: Sieb Fothers
++ GitHub: btcx-files
+Treinta y un pasos cubren las 56 publicaciones, más o menos en el orden de la página. Los clips sobre un mismo tema van juntos, y varias posiciones son inciertas. “Comparar con” nombra fuentes más antiguas y con fecha de las que un paso es eco. Las películas llegaron después de todas ellas, así que una coincidencia no confirma ni a unas ni a otras. Las fechas estimadas dejan algunos pasos fuera de orden.
+# thread.pyramid
+La Gran Pirámide
+De 46 459 a. C. a los papiros de 2600 a. C.
+Los papiros, las marcas de cuadrillas, el radiocarbono y la ciudad de los constructores dan todos hacia 2600 a 2560 a. C. La fecha de 10 500 a. C. empieza con Cayce en 1932, y autores posteriores la mueven o la repiten.
+# thread.atlantis
+La Atlántida se hunde
+De hace 850 000 años a 7600 a. C.
+Platón es la única fuente antigua. La teosofía, Cayce, Ra y Deane añaden hundimientos anteriores, pero casi todos conservan uno último cerca de su 9600 a. C. No hay ningún continente hundido en el Atlántico.
+# thread.flood
+El gran diluvio
+Limo local, una historia mundial
+Varias crecidas de ríos sepultaron ciudades sumerias en siglos distintos. El nivel del mar subió más de 100 metros tras la glaciación, pero a lo largo de miles de años. No existe ninguna capa de un único diluvio mundial.
+# thread.humans
+La creación de los humanos
+Hallados, modelados, criados o sembrados
+Los fósiles muestran una línea gradual en África. En los poemas sumerios los dioses modelan trabajadores con arcilla. Sitchin convierte la arcilla en genética, y Deane multiplica el suceso en tres siembras.
+# thread.lemuria
+Lemuria se pierde
+La conjetura de un zoólogo que se volvió continente
+El nombre es de 1864. La teosofía la pobló en 1888, y capas posteriores trasladaron su fin de hace 4 millones de años a hacia 50 000 a. C.
+# thread.thoth
+Thoth
+Constructor, rey, sabio o traidor
+En Egipto es el dios de la escritura. Doreal lo hace un rey atlante que construye la pirámide, Deane un ladrón que cambia de bando y los Archivos de Atman un maestro condenado a muerte.
+# thread.anunnaki
+Los anunnaki
+De “descendencia de An” a casas rivales de las estrellas
+En las tablillas la palabra es un nombre colectivo de los grandes dioses. Como raza visitante aparecen por primera vez en Sitchin en 1976. Gaia repite sus fechas, Deane los divide en facciones y los Archivos de Atman los convierten en Casas.
+# thread.sumer
+Los primeros reyes de Sumeria
+Lo que se escribió entonces y se afirmó después
+Desde hacia 2700 a. C. aparecen reyes con nombre en objetos. La Lista de Reyes se reunió unos 600 años después como texto político. Sitchin y Deane llevan los comienzos muy atrás.
+# thread.babel
+Babel y la lengua única
+3470, 3450 o ninguna fecha
+En un poema sumerio Enki confunde el habla humana. Sitchin fecha el suceso en 3450 a. C., y Deane, que escribió después, en 3470 a. C. Nunca hubo un momento en que toda la gente hablara una misma lengua registrada.
+# thread.falls
+La caída de Ur y 2024 a. C.
+Una ciudad, veinte años, dos armas
+Ur cayó ante un ejército elamita en 2004 a. C. Sitchin lee sus lamentos como lluvia radiactiva de un ataque nuclear en 2024 a. C. Deane usa ese mismo año para Sodoma.
+# thread.akhenaten
+Akenatón
+Un rey, tres causas
+Su reinado está bien fechado por registros egipcios. Ra y Deane explican ambos su religión por un contacto exterior.
+# thread.jesus
+Jesús y la Iglesia primitiva
+Fechas reales, causas añadidas
+Deane conserva las fechas de Nicea y los cátaros, pero les da un fin oculto que ningún documento de esas épocas respalda.
+# thread.cycle
+El ciclo de 26 000 años
+Un movimiento real convertido en plazo
+La precesión dura unos 25 772 años y no tiene principio ni fin. Ra la redondea a 25 000 años y Deane da 26 556. En 2009 Deane explicó la diferencia: tres aceleraciones artificiales, la última de las cuales llega a 25 772.
+# thread.harvest
+Cosecha y ascensión
+La fecha no deja de moverse
+Ra esperaba hacia 2011. Deane dio de 2012 a 2017, luego 3333 y 4230. Los Archivos de Atman toman la cosecha al pie de la letra y omiten la fecha.
+# thread.contact
+Nombres ovni que viajan
+Ashtar, Semjase, Montauk, Majestic 12
+Cada nombre puede seguirse desde su primera aparición en la literatura ovni hasta su lugar en los libros de Deane y en Gaia.
+# thread.maldek
+Maldek, el planeta que se rompió
+Tres fuentes, tres fechas
+Las sesiones de Ra de 1981 dicen que un planeta se destruyó a sí mismo hace 705 000 años. Deane sitúa su pérdida en una guerra de 848 000 a. C. En Gaia, Corey Goode dice hace 500 000 años. Todo el cinturón de asteroides pesa cerca del 3 por ciento de la Luna, demasiado poco para un planeta perdido.
+# thread.apin
+Las redes APIN
+León, Águila, Dragón, Serpiente, Paloma, Rostros, Bueyes, Halcón, Fénix
+APIN son las siglas de Atlantean Pylon Implant Network, red de pilones implantados de la Atlántida. Deane dice que grupos rivales plantaron estas redes de cristales en la Tierra y que cada una forma una figura al dibujarla en un mapa. Es la única fuente de ellas, y no se han hallado cristales así.
+# thread.moon
+La Luna como nave o refugio
+Una teoría soviética en broma de 1970 y lo que creció de ella
+Dos autores soviéticos sugirieron en 1970 que la Luna fue construida. Pyatibrat la hace la nave de los ángeles, y los ponentes de Gaia la convierten en un refugio que alguien puso en su lugar. Sus rocas tienen hasta 4,5 mil millones de años.
+# thread.shift
+La Tierra se da la vuelta
+Cambios de polos contados, prometidos y medidos
+En varios relatos el globo se vuelca en un día. En rocas y hielos solo los polos magnéticos han cambiado de lugar, a lo largo de miles de años, y la última vez fue hace unos 773 000 años. El cambio previsto de 2003 a 2008 no llegó.
+# pics
+cmb | La luz más antigua del universo, cartografiada por el satélite Planck
+hudf | Galaxias lejanas en el campo ultraprofundo del Hubble
+disk | Dibujo artístico de un disco de polvo alrededor de una estrella joven
+stromatolite | Estromatolito, roca en capas formada por microbios
+dickinsonia | Fósil de Dickinsonia, uno de los primeros animales grandes
+herrerasaurus | Esqueleto de Herrerasaurus, un dinosaurio temprano
+chicxulub | Mapa del cráter enterrado de Chicxulub en la costa de Yucatán
+sahel | Cráneo de Sahelanthropus tchadensis, hallado en Chad
+javaman | Hombre de Java, los primeros fósiles hallados de Homo erectus
+earthcut | Capas de la Tierra hasta el núcleo interno
+irhoud | El yacimiento de Jebel Irhoud, Marruecos, con Jean-Jacques Hublin
+uluru | Uluru, centro de Australia
+iceage | Dibujo de la Tierra en el máximo de la última glaciación
+doggerland | Mapa de Doggerland, tierra hoy bajo el mar del Norte
+yd | Cambio de temperatura calculado en el Dryas Reciente
+gobekli | Göbekli Tepe, Turquía
+jericho | Tell es-Sultan, el montículo de la antigua Jericó
+eridu | Ruinas del zigurat de Eridu, Irak
+tablet | Tablilla de arcilla con signos tempranos, hacia 3300 a 3100 a. C., Museo Británico
+narmer | La paleta de Narmer, hacia 3100 a. C., ambas caras
+stonehenge | Stonehenge, Inglaterra
+djoser | Pirámide escalonada de Zoser en Saqqara
+khufu | La Gran Pirámide de Keops en Guiza
+giza | Las pirámides de Guiza
+sphinx | La Gran Esfinge, con la pirámide de Micerino detrás
+standard | El estandarte de Ur, hacia 2500 a. C., Museo Británico
+naramsin | Estela de la victoria de Naram-Sin de Acad, Louvre
+urziggurat | El zigurat de Ur, Irak
+hammurabimap | Mapa del reino de Hammurabi, con Larsa en el sur
+hammurabi | La estela con las leyes de Hammurabi, Louvre
+hyksos | “Abisha el hicso”, pintura de tumba de hacia 1900 a. C.
+akhenaten | Estatua de Akenatón, Museo Egipcio, El Cairo
+jerusalem | La caída de Jerusalén, dibujo de una Biblia de 1896
+christ | Icono de Cristo, monasterio de Santa Catalina, Sinaí, siglo VI
+nicaea | El Concilio de Nicea, icono de Miguel Damasceno, 1591
+montsegur | El castillo de Montségur, Francia
+templars | Templarios en la hoguera, miniatura medieval
+behistun | La inscripción de Behistún, Irán, clave para leer el cuneiforme
+eldridge | El USS Eldridge navegando, hacia 1944
+plates | Mapa de las placas tectónicas
+quirigua | Estela C de Quiriguá, Guatemala, dibujada por Alfred Maudslay
+precession | Cómo gira el eje de la Tierra, una vez en unos 25 800 años
+hipparchus | Hiparco, grabado de una gema del siglo XIX
+principia | Portada de los Principia de Newton, 1687
+mebaragesi | Dibujo de un fragmento de vasija que nombra a Mebaragesi, rey de Kish
+urnanshe | Placa de Ur-Nanshe, rey de Lagash, Louvre
+vultures | La estela de los buitres, Louvre, foto compuesta
+sargon | Sargón de Acad en su estela de la victoria, Louvre
+enheduanna | Disco de Enheduanna, sacerdotisa en Ur, Museo Penn
+gudea | Estatua de Gudea de Lagash, Louvre
+utuhegal | Utu-hegal reza por la victoria, ilustración moderna
+urnamma | Tablilla con las leyes de Ur-Namma, Estambul
+kinglist | El prisma Weld-Blundell con la Lista de Reyes sumeria, hacia 1800 a. C.
+floodtablet | La tablilla del diluvio, tablilla XI de Gilgamesh, Museo Británico
+chaos | Un dios ataca a un monstruo, relieve de Nimrud, dibujado en 1853
+enki | Ea, llamado Enki en sumerio, detalle del sello de Adda, hacia 2300 a. C.
+ea | El sello de Adda, hacia 2300 a. C.: Ea con corrientes de agua, a la derecha del dios del sol naciente
+lament | Tablilla con el Lamento por Ur, Louvre
+aratta | Tablilla con Enmerkar y el señor de Aratta, Museo Ashmolean
+seal | Sello cilíndrico y su impresión, Louvre
+nippur | Ruinas del templo de Nippur, Irak
+hunefer | Juicio de los muertos, papiro de Hunefer, hacia 1275 a. C.
+matsya | Vishnu como el pez Matsya, estampa india
+babel | La torre de Babel, de Pieter Brueghel el Viejo, 1563
+socrates | La muerte de Sócrates, de Jacques-Louis David, 1787
+enochms | Manuscrito etíope del Libro de Enoc, Biblioteca Británica
+naghammadi | Páginas del Códice II de Nag Hammadi
+ark | El arca de Noé, de Edward Hicks, 1846
+atlantis | Mapa imaginado de la Atlántida por Athanasius Kircher; el sur está arriba
+solon | Busto conocido como Solón, Nápoles
+thoth | Thoth, dios egipcio de la escritura, dibujo moderno
+plato | Cabeza de Platón, Museos Capitolinos, Roma
+oraibi | Oraibi, Arizona, hacia 1898
+kachina | Palahiko Mana, dibujada por un artista hopi en 1899
+canyon | El Gran Cañón, Arizona
+blavatsky | Helena Blavatsky
+cayce | Edgar Cayce en 1910
+bimini | Las islas Bimini desde el espacio
+sodom | La destrucción de Sodoma y Gomorra, de John Martin, 1852
+abraham | Abraham, detalle de un cuadro de Guercino, 1657
+belt | Mapa del cinturón de asteroides, entre Marte y Júpiter
+ida | El asteroide Ida, fotografiado por la sonda Galileo
+mars | Marte
+moon | La Luna llena
+integratron | El Integratron, construido por George Van Tassel en California
+montauk | El antiguo radar de Camp Hero, Montauk, Nueva York
+roswell | Roswell Daily Record, 8 de julio de 1947
+moai | Estatuas de Ahu Tongariki, isla de Pascua
+dwarka | Templo Dwarkadhish, Dwarka, India
+swabia | Mapa de la Antártida con Nueva Suabia en rojo
+antarctica | La Antártida en el globo
+sirius | Can Mayor, la constelación de Sirio
+reticulum | La constelación Retículo, con el par de estrellas Zeta Reticuli
+scorpius | La constelación de Escorpio
+virgo | La constelación de Virgo
+orion | La constelación de Orión
+pleiades | El cúmulo estelar de las Pléyades
+flare | Una fuerte llamarada solar en 2012
+sunspots | Manchas solares en septiembre de 2011
+andromeda | La galaxia de Andrómeda
+milkyway | La Vía Láctea sobre el Very Large Telescope, Chile
+blackhole | El agujero negro de la galaxia M87
+lens | Una galaxia cuya gravedad curva la luz en un anillo
+wormhole | Modelo de un agujero de gusano, una idea de la física nunca observada
+bluemarble | La Tierra desde el Apolo 17, 1972
+abydos | Templo de Seti I en Abidos, Egipto
+arkcov | El Arca de la Alianza, pintada por James Tissot, hacia 1900
+caucasus | El Cáucaso visto desde el monte Elbrús
+machu | Machu Picchu, Perú
+templarflag | Estandarte de los caballeros templarios medievales, dibujo moderno
+danta | La Danta, pirámide maya en El Mirador, Guatemala
+chichen | El Castillo de Chichén Itzá, Yucatán
+enochtaken | Dios se lleva a Enoc, estampa bíblica, 1728
+melchizedek | Abraham y Melquisedec, cuadro del siglo XVII
+hatshepsut | Templo de Hatshepsut en Luxor
+amarna | Restos del Pequeño Templo de Atón en Amarna
+tut | Máscara de oro de Tutankamón, El Cairo
+horemheb | Estatua de Horemheb, Viena
+qumran | Cuevas de Qumrán, donde se hallaron los rollos del mar Muerto
+temple | El templo de Salomón como lo imaginaba el siglo XVI
+baptist | Juan el Bautista, de José Leonardo, siglo XVII
+arthur | El rey Arturo en un tapiz de hacia 1385
+grail | La doncella del Santo Grial, de Dante Gabriel Rossetti, 1874
+kauai | Kauai, Hawái, desde el espacio
+agartha | Agartha dentro de una Tierra hueca, dibujada por Raymond Bernard
+glacier | Glaciar en Groenlandia
+horus | Horus, dios egipcio del cielo, dibujo moderno
+rahorakhty | Ra, dios egipcio del sol, dibujo moderno
+ptah | Ptah, dios creador egipcio, dibujo moderno
+set | Seth, dios egipcio del caos, dibujo moderno
+baikal | El lago Baikal, Siberia, desde el espacio
+colosseum | El Coliseo de Roma, empezado hacia 72 d. C.
+shasta | El monte Shasta, California
+dendera | El zodiaco del templo de Dendera, Louvre
+ferrassie | Cráneo neandertal de La Ferrassie, Francia
+hermes | Hermes Trismegisto, suelo de la catedral de Siena, década de 1480
+mu | Mapa del continente imaginado de Mu por James Churchward, década de 1920
+omo | Reconstrucción de un cráneo de Omo Kibish, Homo sapiens temprano
+dolmen | Un dolmen en el valle del río Zhane, cerca de Gelendzhik
+mohenjodaro | El Gran Baño de Mohenjo-Daro, Pakistán
+crab | La nebulosa del Cangrejo, lo que queda de la estrella que explotó en 1054
+sophia | Santa Sofía en Estambul, construida en 537
+scythians | Arqueros escitas en una placa de oro de Kerch, 475 a 450 a. C.
+crusade | La Cruzada de los Niños, grabado de Gustave Doré
+forge | La forja del Sampo, 1893
+sampo | La defensa del Sampo, escena del Kalevala, 1896
+thor | La lucha de Thor con los gigantes, 1872
+sirens | Ulises y las sirenas, 1891
+tartary | Mapa de la Gran Tartaria, impreso en 1683
+troy | Las murallas de Troya en Hisarlik, Turquía
+silbo | Monumento al lenguaje silbado de La Gomera
+gelendzhik | La bahía de Gelendzhik en el mar Negro
+venus | Venus sin sus nubes, cartografiada por radar
+plague | La séptima plaga de Egipto, 1823
+jupiter | Júpiter, fotografiado por la sonda Cassini en 2000
